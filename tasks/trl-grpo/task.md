@@ -54,12 +54,13 @@ The config names its rewards in `reward_funcs`, a reward model in
   `python_path`. The function receives the batch's `prompts` and `completions`
   and every other dataset column as keyword arguments of the same name, and
   returns one number per completion.
-- **TRL's built-ins** `think_format_reward`, which rewards an answer that
-  reasons inside `<think>…</think>` first, and `get_soft_overlong_punishment`,
-  which penalises answers that run long. They read chat-format completions, so
-  the dataset's `prompt` must be a list of messages. TRL's `accuracy_reward` and
-  `reasoning_accuracy_reward` need the `math-verify` package, which this image
-  does not carry: a config that names them stops with an `ImportError`.
+- **TRL's built-ins**: `accuracy_reward` compares the final answer with the
+  dataset's `solution` column, checking maths with `math-verify`, and
+  `reasoning_accuracy_reward` does the same for the answer after a reasoning
+  block; `think_format_reward` rewards an answer that reasons inside
+  `<think>…</think>` first; `get_soft_overlong_punishment` penalises answers
+  that run long. The first three read chat-format completions, so the
+  dataset's `prompt` must be a list of messages.
 - **A reward model**: a Hub repo id or a local directory holding a
   sequence-classification model, such as the output of `swaleio/trl-reward`,
   LoRA adapter included.

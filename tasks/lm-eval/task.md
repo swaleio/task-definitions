@@ -14,6 +14,9 @@ inputs:
   token:
     description: Hugging Face access token for gated or private models (pass a secret). Omit for public models and local model directories.
     default: ""
+  prefix_caching:
+    description: Whether vLLM reuses the prompt text it already processed across requests. "false" keeps repeated runs' scores close to identical; "true" can be faster on multiple-choice tasks, but scores can vary slightly between runs.
+    default: "false"
 exec:
   # docker.io/swaleio/lm-eval:0.4.13
   image: docker.io/swaleio/lm-eval@sha256:20a63af385c5c743d95d076fd54b4b25607939873f4d0163c87ee78eba92e987
@@ -24,7 +27,7 @@ exec:
     - "--model"
     - vllm
     - "--model_args"
-    - pretrained=${{inputs.model_dir}}
+    - pretrained=${{inputs.model_dir}},enable_prefix_caching=${{inputs.prefix_caching}}
     - "--tasks"
     - ${{inputs.tasks}}
     - "--batch_size"
@@ -51,6 +54,13 @@ datasets are downloaded from the Hub at run time.
 | `tasks` | yes | — | Comma-separated lm-eval task names, e.g. `mmlu,gsm8k` — passed as one value, no word-splitting. |
 | `output_path` | yes | — | Absolute path the results are written under. Point it at the mounted workspace (e.g. `${{env.WORKFLOW_STORAGE}}/eval`) to share them with later tasks. |
 | `token` | no | — | HF access token for gated/private models (pass a secret). |
+| `prefix_caching` | no | `false` | Whether vLLM reuses prompt text it already processed. `false` keeps repeated runs' scores close to identical; `true` can be faster on multiple-choice tasks, but scores can vary slightly between runs. |
+
+`prefix_caching` stays `false` so that evaluating the same model twice gives
+the same scores. With it on, vLLM reuses prompt text it has already processed,
+which can speed up multiple-choice tasks, since they repeat each question for
+every answer option. The cost is small numeric differences that can change a
+close answer, and with it the score.
 
 ## Outputs
 

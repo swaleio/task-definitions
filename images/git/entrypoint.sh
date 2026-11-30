@@ -10,19 +10,25 @@ if [ -n "$INPUT_GIT_TOKEN" ]; then
 fi
 git config --global --add safe.directory '*'
 
-# A requested revision is fetched rather than cloned: `git clone --branch` takes
-# only branches and tags, and exec.args cannot drop `--branch` when the input is
-# empty. A branch, a tag or a full commit SHA is fetched at depth 1 and checked
-# out detached. With no revision, the git command from exec.args runs as is.
+# exec.args cannot drop `--branch` when the revision input is empty, so the
+# entrypoint adds it. `git clone --branch` checks out a branch as a local branch
+# tracking the remote one, and a tag detached. It refuses a commit SHA, so a
+# full SHA is fetched at depth 1 and checked out detached instead.
 if [ "$1" = "clone" ] && [ -n "$INPUT_REVISION" ]; then
-  if [ -e "$INPUT_DEST" ] && [ -n "$(ls -A "$INPUT_DEST")" ]; then
-    printf "fatal: destination path '%s' already exists and is not an empty directory.\n" "$INPUT_DEST" >&2
-    exit 128
+  shift
+  if printf '%s' "$INPUT_REVISION" | grep -Eq '^[0-9a-f]{40}$'; then
+    if [ -e "$INPUT_DEST" ] && [ -n "$(ls -A "$INPUT_DEST")" ]; then
+      printf "fatal: destination path '%s' already exists and is not an empty directory.\n" "$INPUT_DEST" >&2
+      exit 128
+    fi
+    git init --quiet "$INPUT_DEST"
+    git -C "$INPUT_DEST" remote add origin "$INPUT_REPOSITORY_URL"
+    git -C "$INPUT_DEST" fetch --depth=1 origin "$INPUT_REVISION"
+    git -C "$INPUT_DEST" checkout --quiet --detach FETCH_HEAD
+  else
+    git clone --branch "$INPUT_REVISION" "$@"
   fi
-  git init --quiet "$INPUT_DEST"
-  git -C "$INPUT_DEST" remote add origin "$INPUT_REPOSITORY_URL"
-  git -C "$INPUT_DEST" fetch --depth=1 origin "$INPUT_REVISION"
-  git -C "$INPUT_DEST" checkout --quiet --detach FETCH_HEAD
+  set -- clone
 else
   git "$@"
 fi

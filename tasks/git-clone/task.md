@@ -49,11 +49,17 @@ the resolved `commit_sha` for downstream tasks.
 
 ## Revisions
 
-With `revision` empty, the task clones the repository's default branch, only
-its latest commit. With `revision` set, it fetches just that branch, tag or
-commit and checks it out detached, so the working tree has no local branch.
-Give a commit by its full SHA: a shortened one fails with `couldn't find
-remote ref`, as does a branch or tag that does not exist.
+The task clones only the latest commit of what it checks out:
+
+- **`revision` empty:** the repository's default branch.
+- **A branch:** a local branch of that name, tracking the remote one, as
+  `git clone --branch` leaves it.
+- **A tag:** the tagged commit, with no branch checked out.
+- **A commit:** give its full 40-character SHA. The commit is checked out with
+  no branch.
+
+A shortened SHA, or a branch or tag that does not exist, fails with `Remote
+branch <revision> not found in upstream origin`.
 
 ## Compute
 

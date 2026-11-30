@@ -6,7 +6,7 @@ inputs:
     description: HTTPS URL of the repository to clone.
     required: true
   revision:
-    description: Branch, tag, or commit to check out. Defaults to the repository's default branch.
+    description: Branch, tag, or full commit SHA to check out. Empty checks out the repository's default branch.
     default: ""
   dest:
     description: Absolute path inside the container. Point it at the mounted workspace (e.g. ${{env.WORKFLOW_STORAGE}}/repo) to share the result with later tasks, or any other container-local path.
@@ -37,7 +37,7 @@ the resolved `commit_sha` for downstream tasks.
 | Input | Required | Default | Description |
 |-------|----------|---------|-------------|
 | `repository_url` | yes | — | HTTPS URL of the repository. |
-| `revision` | no | default branch | Branch, tag, or commit to check out. |
+| `revision` | no | default branch | Branch, tag, or full commit SHA to check out. |
 | `dest` | yes | — | Absolute clone path inside the container. Point it at the mounted workspace (e.g. `${{env.WORKFLOW_STORAGE}}/repo`) to share the clone with later tasks, or any other container-local path. |
 | `git_token` | no | — | Token for private repos (pass a project/account secret). |
 
@@ -46,6 +46,14 @@ the resolved `commit_sha` for downstream tasks.
 | Output | Description |
 |--------|-------------|
 | `commit_sha` | The resolved HEAD commit SHA. |
+
+## Revisions
+
+With `revision` empty, the task clones the repository's default branch, only
+its latest commit. With `revision` set, it fetches just that branch, tag or
+commit and checks it out detached, so the working tree has no local branch.
+Give a commit by its full SHA: a shortened one fails with `couldn't find
+remote ref`, as does a branch or tag that does not exist.
 
 ## Compute
 
@@ -66,6 +74,7 @@ blocks:
         uses: swaleio/git-clone
         args:
           repository_url: https://github.com/acme/app.git
+          revision: v1.4.0
           dest: ${{env.WORKFLOW_STORAGE}}/repo
           git_token: ${{secrets.github_token}}
 ```

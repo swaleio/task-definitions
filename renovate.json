@@ -232,6 +232,19 @@
       "automerge": false
     },
     {
+      "description": "Docling releases several times a week, and a release can change how documents convert, so its update opens at most once a week, on Monday, and waits for review.",
+      "matchFileNames": [
+        "images/docling/**"
+      ],
+      "matchPackageNames": [
+        "docling"
+      ],
+      "schedule": [
+        "before 6am on monday"
+      ],
+      "automerge": false
+    },
+    {
       "description": "Each Blender image stays on its own LTS line.",
       "matchFileNames": [
         "images/blender-4-5/**"

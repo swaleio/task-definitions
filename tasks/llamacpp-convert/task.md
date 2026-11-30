@@ -9,11 +9,11 @@ inputs:
     description: Absolute path inside the container for the converted .gguf file. Point it at the mounted workspace (e.g. ${{env.WORKFLOW_STORAGE}}/model-f16.gguf) to share it with later tasks, or any other container-local path.
     required: true
   outtype:
-    description: "GGUF tensor type to write: f16, bf16, or q8_0. Defaults to auto, which writes bf16 for a bf16 model and f16 otherwise, but keeps the FP8 weights of an FP8 checkpoint with one scale per tensor."
+    description: "GGUF tensor type to write: f16, bf16, or q8_0. Defaults to auto, which writes bf16 for a bf16 model and f16 otherwise, keeps the FP8 weights of an FP8 checkpoint scaled per tensor or per output channel, and fails on one with block scales: set bf16 for that."
     default: "auto"
 exec:
-  # ghcr.io/ggml-org/llama.cpp:full-b12723
-  image: ghcr.io/ggml-org/llama.cpp@sha256:7dc505aa28b5b95c62a1884bf7606f9ce1d446e670b3ad81b9b1944006604006
+  # ghcr.io/ggml-org/llama.cpp:full-b12855
+  image: ghcr.io/ggml-org/llama.cpp@sha256:e39fcf42662a2b8238df7dc57a7ef9d9ac97dd5f341c9b081255ea169d469a0e
   args:
     - "--convert"
     - ${{inputs.model_dir}}
@@ -45,7 +45,7 @@ the same path to the next task.
 |-------|----------|---------|-------------|
 | `model_dir` | yes | — | Absolute path of the Hugging Face format model directory to convert. Point it at the mounted workspace (e.g. `${{env.WORKFLOW_STORAGE}}/model-hf`) where an earlier task placed the model, or any other container-local path. |
 | `outfile` | yes | — | Absolute path for the converted `.gguf` file. Point it at the mounted workspace (e.g. `${{env.WORKFLOW_STORAGE}}/model-f16.gguf`) to share it with later tasks, or any other container-local path. |
-| `outtype` | no | `auto` | GGUF tensor type: `f16`, `bf16`, or `q8_0`. The default `auto` writes `bf16` for a bf16 model and `f16` otherwise, but keeps the FP8 weights of an FP8 checkpoint with one scale per tensor. |
+| `outtype` | no | `auto` | GGUF tensor type: `f16`, `bf16`, or `q8_0`. The default `auto` writes `bf16` for a bf16 model and `f16` otherwise, keeps the FP8 weights of an FP8 checkpoint scaled per tensor or per output channel, and fails on one with block scales: set `bf16` for that. |
 
 `model_dir` and `outfile` are required — they are the paths you choose and the
 next task reads. `outtype` is optional and defaults to `auto`, which is what
@@ -55,9 +55,16 @@ otherwise. Pass it explicitly to override that heuristic — `f16` for a fixed
 full-precision baseline whatever the source is, `bf16` to force bfloat16, or
 `q8_0` to get an 8-bit file directly from conversion.
 
-An FP8 checkpoint with one scale per tensor converts only with `auto`, which
-keeps those weights in FP8 (`F8_E4M3`). Older llama.cpp builds cannot load the
-result, or the files quantized from it, correctly.
+FP8 checkpoints depend on how their weights are scaled:
+
+- **One scale per tensor or per output channel:** `auto` keeps the weights in
+  FP8 (`F8_E4M3`). A checkpoint scaled per tensor converts only with `auto`.
+  Older llama.cpp builds cannot load the result, or the files quantized from
+  it, correctly.
+- **Block scales**, as in Qwen's `-FP8` models: `auto` fails with an
+  "unsupported block/group scale" error. Set `outtype` to `bf16`, which writes
+  the weights as bfloat16. The `--fp8-as-q8` the error suggests is not one of
+  this task's inputs.
 
 ## Compute
 

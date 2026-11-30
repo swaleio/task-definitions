@@ -15,8 +15,8 @@ inputs:
     description: Hugging Face access token for gated or private models (pass a secret). Omit for public models and local model directories.
     default: ""
 exec:
-  # docker.io/swaleio/vllm:0.32.0
-  image: docker.io/swaleio/vllm@sha256:938e56f5fedcf8a3bb86aefa807829db1cf4dcdf4e30113018dfdfd59c16f3d3
+  # docker.io/swaleio/vllm:0.34.0
+  image: docker.io/swaleio/vllm@sha256:5f8478afb521dafcb5d2255e9c4bd742fd34322ee5a6da29094e65cce673fbbb
   env:
     HF_TOKEN: ${{inputs.token}}
   args:

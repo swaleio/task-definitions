@@ -1,14 +1,16 @@
 # trl
 
-Swale-built image backing the `trl-sft` task definition. It layers Hugging
-Face [TRL](https://huggingface.co/docs/trl) and the training stack it drives on
-top of the official PyTorch CUDA runtime, so a workflow can run supervised
-fine-tuning from a config file without a build step.
+Swale-built image backing the TRL task definitions: `trl-sft`, `trl-dpo`,
+`trl-reward`, `trl-kto`, `trl-grpo`, `trl-rloo` and `trl-distillation`. It
+layers Hugging Face [TRL](https://huggingface.co/docs/trl) and the training
+stack it drives on top of the official PyTorch CUDA runtime, so a workflow can
+run any of TRL's trainers from a config file without a build step.
 
 - **Base:** the official PyTorch CUDA runtime image (`pytorch/pytorch`, CUDA
   13.0, cuDNN 9)
-- **Installed:** TRL, Transformers, Accelerate, Datasets, PEFT, SentencePiece
-  and the Hugging Face Hub client, at the versions pinned in
+- **Installed:** TRL, Transformers, Accelerate, Datasets, PEFT, SentencePiece,
+  the Hugging Face Hub client, and math-verify for TRL's accuracy rewards, at
+  the versions pinned in
   [`requirements.txt`](https://github.com/swaleio/task-definitions/blob/main/images/trl/requirements.txt)
 - **User:** non-root `swale` (uid 1000)
 - **`WORKDIR /mnt/workspace`**, **no `ENTRYPOINT`**
@@ -16,8 +18,8 @@ fine-tuning from a config file without a build step.
 ## Invocation
 
 The image declares **no entrypoint** (the PyTorch base leaves it unset), so a
-task definition's `exec.args` are the **full** command line:
-`["trl", "sft", "--config", "${{inputs.config}}"]`.
+task definition's `exec.args` are the **full** command line, such as
+`["trl", "dpo", "--config", "${{inputs.config}}"]`.
 
 Hugging Face authentication is not the image's job: a definition that needs it
 maps its `token` input to `HF_TOKEN` via its own `exec.env` (an omitted token

@@ -12,8 +12,8 @@ inputs:
     description: "GGUF tensor type to write: f16, bf16, or q8_0. Defaults to auto, which writes bf16 for a bf16 model and f16 otherwise, but keeps the FP8 weights of an FP8 checkpoint with one scale per tensor."
     default: "auto"
 exec:
-  # ghcr.io/ggml-org/llama.cpp:full-b12723
-  image: ghcr.io/ggml-org/llama.cpp@sha256:7dc505aa28b5b95c62a1884bf7606f9ce1d446e670b3ad81b9b1944006604006
+  # ghcr.io/ggml-org/llama.cpp:full-b12855
+  image: ghcr.io/ggml-org/llama.cpp@sha256:e39fcf42662a2b8238df7dc57a7ef9d9ac97dd5f341c9b081255ea169d469a0e
   args:
     - "--convert"
     - ${{inputs.model_dir}}

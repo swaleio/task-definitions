@@ -49,7 +49,10 @@ Each input file becomes one output file in `output_dir`, with the same name and
 the output format's extension.
 
 The models Docling's standard pipeline runs are in the image, under the
-licenses its Docker Hub page lists, so conversion downloads nothing.
+licenses its Docker Hub page lists, so conversion downloads nothing. With
+`to: chunks`, Docling counts each chunk's tokens with a tokenizer it downloads
+from the Hugging Face Hub, `sentence-transformers/all-MiniLM-L6-v2` (Apache-2.0)
+unless configured otherwise.
 
 ## Inputs
 

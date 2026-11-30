@@ -7,7 +7,7 @@ inputs:
     required: true
 exec:
   # docker.io/library/rust:1.100.0-slim-trixie
-  image: docker.io/library/rust@sha256:3b199fd6db7d709274df56565b8f4003f9e30d7bfcff9d53148c86053b7855e2
+  image: docker.io/library/rust@sha256:24516ae4487ab804e3db145c93f7240e58e225587ab9b7c62ea31a218727bf67
   args:
     - bash
     - -c

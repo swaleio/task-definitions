@@ -23,6 +23,9 @@ inputs:
   retry_on_connrefused:
     description: When true, also retry on connection-refused — use it to poll a runner that is reachable but not yet accepting connections.
     default: "true"
+  retry_delay:
+    description: Seconds to wait between retries. Empty waits 1 second before the first retry and doubles the wait after each one; set it to check a starting server at a steady pace.
+    default: ""
   expected_status:
     description: If set, the task fails unless the final response status code equals this value. Empty means accept any status.
     default: ""
@@ -62,6 +65,7 @@ workspace, and to poll a not-yet-ready runner until it starts answering.
 | `body_file` | no | — | Workspace path whose contents are sent as the body; wins over `body`. |
 | `retry` | no | `3` | Retries for transient 5xx and connection errors, with backoff. |
 | `retry_on_connrefused` | no | `true` | Also retry connection-refused — for polling a runner that isn't up yet. |
+| `retry_delay` | no | — | Seconds between retries. Empty waits 1 second, then doubles the wait after each retry. |
 | `expected_status` | no | any | If set, the task fails unless the response code matches this value. |
 | `response_path` | no | `response.json` | Where the response body is written; a relative path lands in the working directory — pass an absolute workspace path to share it downstream. |
 
@@ -107,10 +111,20 @@ status code as `${{tasks.submit.outputs.status}}`.
 ## Polling a runner
 
 To wait for a long-running runner task to become ready, point `url` at its
-health endpoint and keep `retry` and `retry_on_connrefused` at their defaults —
-curl retries connection-refused until the server accepts connections, so the
-task succeeds once the runner is up. List the runner in the polling task's
-`start_on`, and read the runner address as `${{tasks.<runner-id>.ip-address}}`.
+health endpoint and set `retry: "360"` and `retry_delay: "5"`: the task checks
+every 5 seconds for up to 30 minutes and succeeds once the server answers.
+`retry_on_connrefused` keeps its default, so a server that is still starting
+and refusing connections is retried too. Raise `retry` for a server that takes
+longer to start, such as one that first downloads a large model.
+
+The defaults are not enough for this. With `retry: "3"` and no delay, curl
+gives up about 7 seconds after the first refused connection, and without a
+delay the wait doubles after every retry, so a check can come minutes after the
+server is up.
+
+List the runner in the polling task's `start_on`, and read the runner address
+as `${{tasks.<runner-id>.ip-address}}`. The `vllm-serve` and `ollama-serve`
+examples poll their servers this way.
 
 ---
 

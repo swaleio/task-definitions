@@ -27,6 +27,7 @@ response the request leaves in the workspace.
 | `INPUT_BODY_FILE` | no | — | Path to a body file (sent with `--data-binary @<path>`); takes precedence over `INPUT_BODY`. |
 | `INPUT_RETRY` | no | `3` | Retry count passed to curl `--retry`. |
 | `INPUT_RETRY_ON_CONNREFUSED` | no | `true` | When `true`, adds `--retry-connrefused`. |
+| `INPUT_RETRY_DELAY` | no | — | Seconds to wait between retries, passed to curl `--retry-delay`. When empty, curl waits 1 second and doubles the wait after each retry. |
 | `INPUT_RESPONSE_PATH` | no | `response.json` | Where the response body is written (relative paths land in the working directory; pass an absolute path to place it elsewhere). |
 | `INPUT_EXPECTED_STATUS` | no | — | If set and the actual status differs, the task exits non-zero. |
 
@@ -42,7 +43,8 @@ Appended to `$WORKFLOW_TASK_OUTPUT` as `key=value` lines:
 ## Behavior notes
 
 - A transport-level failure (DNS, connection, TLS) exits non-zero and fails the
-  task; retries are governed by `INPUT_RETRY` / `INPUT_RETRY_ON_CONNREFUSED`.
+  task; retries are governed by `INPUT_RETRY`, `INPUT_RETRY_ON_CONNREFUSED` and
+  `INPUT_RETRY_DELAY`.
 - An HTTP error status (4xx/5xx) is captured and emitted normally -- curl is not
   run with `--fail`. Use `INPUT_EXPECTED_STATUS` to turn an unexpected status
   into a task failure.

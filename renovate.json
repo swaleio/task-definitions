@@ -208,6 +208,23 @@
       "minimumReleaseAge": "2 days"
     },
     {
+      "description": "whisper.cpp names each release v1.9.6, and also publishes a release for many builds, as b5907; only the versioned releases are offered.",
+      "matchDepNames": [
+        "ggml-org/whisper.cpp"
+      ],
+      "extractVersion": "^v(?<version>\\d+\\.\\d+\\.\\d+)$"
+    },
+    {
+      "description": "mergekit has changed its license twice, from LGPL-3.0 to the Business Source License and back, so every update waits for a review that reads its LICENSE file again before the image publishes.",
+      "matchFileNames": [
+        "images/mergekit/**"
+      ],
+      "matchPackageNames": [
+        "mergekit"
+      ],
+      "automerge": false
+    },
+    {
       "description": "Each Blender image stays on its own LTS line.",
       "matchFileNames": [
         "images/blender-4-5/**"

@@ -76,7 +76,8 @@ usable speed on a CPU compute type; larger models want a GPU.
   the address only exists once the runner task has started.
 - **Readiness**: the address is available at pod start, before the model is
   loaded. Poll `GET /health` until it returns `200`, with `swaleio/http-request`
-  and a `retry` high enough to cover the load.
+  and `retry: "360"`, `retry_delay: "5"`: a check every 5 seconds for up to 30
+  minutes.
 
 ## Example
 
@@ -112,7 +113,8 @@ blocks:
         start_on: [serve]
         args:
           url: http://${{tasks.serve.ip-address}}:9931/health
-          retry: "10"
+          retry: "360"
+          retry_delay: "5"
           expected_status: "200"
 
       ask:

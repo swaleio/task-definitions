@@ -81,8 +81,9 @@ throughput is what the server is for.
 - **Ordering**: every consumer MUST list the runner in its own `start_on` —
   the address only exists once the runner task has started.
 - **Readiness**: the address is available at pod start, which is *before* the
-  model is loaded. Consumers poll `GET /health` until it returns `200`;
-  `swaleio/http-request` retries connection refusals by default.
+  model is loaded. Consumers poll `GET /health` until it returns `200`, with
+  `swaleio/http-request` and `retry: "360"`, `retry_delay: "5"`: a check every
+  5 seconds for up to 30 minutes.
 
 ## Example
 
@@ -112,7 +113,8 @@ blocks:
         start_on: [serve]
         args:
           url: http://${{tasks.serve.ip-address}}:8080/health
-          retry: "10"
+          retry: "360"
+          retry_delay: "5"
           expected_status: "200"
 
       embed:

@@ -125,6 +125,14 @@
       "versioning": "regex:^full-b(?<patch>\\d+)$"
     },
     {
+      "description": "llama.cpp tags each build of its CUDA 13 image full-cuda13-b<number>; a definition on that image stays on it.",
+      "matchDepNames": [
+        "ghcr.io/ggml-org/llama.cpp"
+      ],
+      "matchCurrentValue": "/^full-cuda13-b/",
+      "versioning": "regex:^full-cuda13-b(?<patch>\\d+)$"
+    },
+    {
       "description": "A swale-built image is tagged with its tool's version, plus -r<N> for each rebuild on that version. Renovate's Docker versioning would read -r1 as a different variant and never offer it.",
       "matchDepNames": [
         "docker.io/swaleio/**"

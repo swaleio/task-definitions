@@ -1,4 +1,4 @@
-FROM alpine/git:2.54.1@sha256:29cff25811f790b9f72fc266bf8009a5a911714c0e03c31c47339c50909d9aef
+FROM alpine/git:2.54.1@sha256:27279f417b0d0f6267fe22468fb12ecc2dd84783e6b44a6642d1c31f61e174b7
 
 RUN apk add --no-cache git-lfs openssh-client ca-certificates \
  && git lfs install --system \

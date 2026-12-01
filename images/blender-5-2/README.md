@@ -70,5 +70,18 @@ references an image, see the
 in the [Swale documentation](https://docs.swale.io).
 
 The Dockerfile and entrypoint are covered by the
-[MIT License](https://github.com/swaleio/task-definitions/blob/main/LICENSE). Blender is
-[GPL-2.0-or-later](https://www.blender.org/about/license/) and keeps its own license, which ships inside the image.
+[MIT License](https://github.com/swaleio/task-definitions/blob/main/LICENSE).
+Blender is
+[GPL-3.0-or-later](https://www.blender.org/about/license/); its license and
+those of the libraries it bundles ship inside the image in `/opt/blender/license`.
+
+This image also contains software from other projects, each under its own
+license. The license texts its Ubuntu packages ship are inside the image, in
+`/usr/share/doc/<package>/copyright`. Source code for its GPL and LGPL components:
+
+- Ubuntu packages:
+  `https://launchpad.net/ubuntu/+source/<source-package>/<version>`
+- Blender: <https://download.blender.org/source/>
+
+We also provide that source code on request: see
+[Third-party software](https://github.com/swaleio/task-definitions#third-party-software).

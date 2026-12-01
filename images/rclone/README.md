@@ -98,5 +98,22 @@ references an image, see the
 in the [Swale documentation](https://docs.swale.io).
 
 The Dockerfile and entrypoint are covered by the
-[MIT License](https://github.com/swaleio/task-definitions/blob/main/LICENSE). The software this image packages keeps
-its own licenses, which ship inside the image.
+[MIT License](https://github.com/swaleio/task-definitions/blob/main/LICENSE).
+rclone is MIT-licensed.
+
+This image also contains software from other projects, each under its own
+license: `apk list -I` inside the image names every Alpine package with its
+version and license, and rclone builds in sddl (`github.com/cloudsoda/sddl`),
+a Go module under LGPL-3.0. Source code for its GPL and LGPL components:
+
+- Alpine packages: build files at
+  <https://gitlab.alpinelinux.org/alpine/aports> and upstream sources at
+  <https://distfiles.alpinelinux.org/>
+- sddl: <https://github.com/cloudsoda/sddl>, at the version rclone's `go.mod`
+  names
+- rclone, which builds sddl in:
+  `https://github.com/rclone/rclone/tree/v<version>`, at the rclone version
+  the image's tag names
+
+We also provide that source code on request: see
+[Third-party software](https://github.com/swaleio/task-definitions#third-party-software).

@@ -21,8 +21,7 @@ exec:
 
 # Axolotl train
 
-Runs `axolotl train` on the official Axolotl image against the config file you
-point it at. Everything about the run — base model, dataset, adapter type
+Runs `axolotl train` against the config file you point it at. Everything about the run — base model, dataset, adapter type
 (full fine-tune, LoRA, QLoRA), hyperparameters, and where artifacts are
 written — lives in that one Axolotl config YAML, so the task itself takes a
 single required input.
@@ -36,7 +35,7 @@ single required input.
 
 ## Training artifacts
 
-This task declares no outputs — the vendor image has no wrapper to emit them.
+This task declares no outputs — the image has no wrapper to emit them.
 Everything the run produces (adapter weights or full checkpoints, tokenizer
 files, training logs) is written to the config's `output_dir`. Point
 `output_dir` at a path a later task can consume — e.g.
@@ -44,6 +43,14 @@ files, training logs) is written to the config's `output_dir`. Point
 as `swaleio/axolotl-merge-lora` or a publish task — `swaleio/swale-push`
 (the platform's own store) or `swaleio/hf-upload` — can pick the artifacts up
 from there.
+
+## Optimizers
+
+Every optimizer Axolotl offers is available except APOLLO (`optimizer:
+apollo_adamw` or `apollo_adamw_layerwise`). The package that provides it,
+apollo-torch, is licensed for non-commercial use only, so the image leaves it
+out. A config that selects it fails when training starts, with
+``ImportError: You need to install `apollo_torch` in order to use APOLLO optimizers``.
 
 ## Compute
 

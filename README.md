@@ -93,6 +93,9 @@ The corresponding source code is published at:
   <https://ffmpeg.org/releases/>, in the release OpenCV's build files name for
   that wheel.
 - Blender: <https://download.blender.org/source/>
+- rclone: `https://github.com/rclone/rclone/tree/v<version>`. It builds in
+  sddl, a Go module under LGPL-3.0: <https://github.com/cloudsoda/sddl>, at the
+  version rclone's `go.mod` names.
 
 **Written offer.** We also provide that source code ourselves. For as long as we
 distribute an image, and for at least three years after we last did, anyone may
@@ -129,7 +132,8 @@ source. Intel licenses both under the
 and by pulling or using one of these images you accept it. Among other things,
 it allows using and redistributing the libraries only without modification,
 does not allow reverse engineering them, and says they are not intended for
-systems in which a failure may cause injury or death. In the docling, mergekit
-and trl images the license text is at `/usr/share/licenses/intel-onemkl/LICENSE`.
+systems in which a failure may cause injury or death. In the axolotl, docling,
+mergekit and trl images the license text is at
+`/usr/share/licenses/intel-onemkl/LICENSE`.
 In the docling, vllm and lm-eval images, OpenCV carries it for the Integrated
 Performance Primitives in its `LICENSE-3RD-PARTY.txt`.

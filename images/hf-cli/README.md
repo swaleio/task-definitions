@@ -70,5 +70,18 @@ references an image, see the
 in the [Swale documentation](https://docs.swale.io).
 
 The Dockerfile and entrypoint are covered by the
-[MIT License](https://github.com/swaleio/task-definitions/blob/main/LICENSE). The software this image packages keeps
-its own licenses, which ship inside the image.
+[MIT License](https://github.com/swaleio/task-definitions/blob/main/LICENSE).
+The Hugging Face CLI is Apache-2.0-licensed.
+
+This image also contains software from other projects, each under its own
+license. The license texts those projects ship are inside the image:
+`/usr/share/doc/<package>/copyright` for Debian packages,
+`/usr/local/lib/python3.13/LICENSE.txt` for Python itself and the `*.dist-info`
+directory of each Python package. Source code for its GPL and LGPL components:
+
+- Debian packages:
+  `https://snapshot.debian.org/package/<source-package>/<version>/`
+- Python packages: `https://pypi.org/project/<name>/<version>/#files`
+
+We also provide that source code on request: see
+[Third-party software](https://github.com/swaleio/task-definitions#third-party-software).

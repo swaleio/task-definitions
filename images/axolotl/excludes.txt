@@ -1,0 +1,4 @@
+# Packages the image must never contain, passed to uv as --excludes.
+# apollo-torch: licensed CC BY-NC 4.0, for non-commercial use only. Axolotl's
+# `optimizers` extra pulls it in for its APOLLO optimizers.
+apollo-torch

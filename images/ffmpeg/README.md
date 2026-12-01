@@ -54,5 +54,13 @@ references an image, see the
 in the [Swale documentation](https://docs.swale.io).
 
 The Dockerfile is covered by the
-[MIT License](https://github.com/swaleio/task-definitions/blob/main/LICENSE). FFmpeg as Debian builds it is
-GPL-2.0-or-later and keeps its own license, which ships inside the image.
+[MIT License](https://github.com/swaleio/task-definitions/blob/main/LICENSE).
+FFmpeg as Debian builds it is GPL-2.0-or-later.
+
+This image also contains software from other projects, each under its own
+license. The license texts its Debian packages ship, FFmpeg's among them, are
+inside the image, in `/usr/share/doc/<package>/copyright`. Source code for its
+GPL and LGPL components, FFmpeg among them:
+`https://snapshot.debian.org/package/<source-package>/<version>/`.
+We also provide that source code on request: see
+[Third-party software](https://github.com/swaleio/task-definitions#third-party-software).

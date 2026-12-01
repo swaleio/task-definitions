@@ -7,3 +7,5 @@ sentencepiece==0.2.3
 huggingface_hub[hf_xet]==2.5.0
 # datasets reads http(s) files through fsspec, which needs aiohttp.
 aiohttp==3.14.5
+# The accuracy rewards of trl grpo and trl rloo check answers with math-verify.
+math-verify==0.9.0

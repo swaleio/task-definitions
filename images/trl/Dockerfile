@@ -10,6 +10,13 @@ RUN pip install --no-cache-dir --break-system-packages -r /tmp/requirements.txt 
  && rm /tmp/requirements.txt \
  && (userdel --remove ubuntu || true) && useradd --create-home --uid 1000 swale
 
+# The ANTLR runtime and python-etcd ship no license file in their packages, so
+# the image carries each project's license, taken from its repository.
+# PyTorch has Intel's Math Kernel Library built in but ships no license text for
+# it, so the image also carries Intel's, taken unchanged from Intel's mkl
+# package at the version PyTorch reports.
+COPY third-party-licenses/ /usr/share/licenses/
+
 # The Hub cache stays at its default under the user's home; the image does not
 # force a location.
 
@@ -32,7 +39,7 @@ WORKDIR /mnt/workspace
 # The description also becomes the Docker Hub short description, which the
 # registry does not read from labels at all.
 LABEL org.opencontainers.image.title="TRL"
-LABEL org.opencontainers.image.description="Hugging Face TRL on PyTorch CUDA for Swale GPU tasks. Backs the trl-sft task."
+LABEL org.opencontainers.image.description="Hugging Face TRL on PyTorch CUDA for Swale GPU tasks. Backs the trl-* tasks."
 LABEL org.opencontainers.image.source="https://github.com/swaleio/task-definitions"
 LABEL org.opencontainers.image.documentation="https://github.com/swaleio/task-definitions/blob/main/images/trl/README.md"
 LABEL org.opencontainers.image.licenses="Apache-2.0"

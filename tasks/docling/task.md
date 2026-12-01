@@ -19,7 +19,7 @@ inputs:
     default: "auto"
 exec:
   # docker.io/swaleio/docling:2.155.0
-  image: docker.io/swaleio/docling@sha256:0000000000000000000000000000000000000000000000000000000000000000
+  image: docker.io/swaleio/docling@sha256:ffffa0bf5b64a4ce34a2e7d0b8d64eb3e1101569cbeb8595dff02d91ec49ffb1
   args:
     - docling
     - convert

@@ -16,7 +16,7 @@ inputs:
     default: ""
 exec:
   # docker.io/swaleio/mergekit:0.1.5
-  image: docker.io/swaleio/mergekit@sha256:0000000000000000000000000000000000000000000000000000000000000000
+  image: docker.io/swaleio/mergekit@sha256:da81157e2a6d3e643603e661a875d53d94c675a512b1bb5f15edb42165533e7b
   env:
     HF_TOKEN: ${{inputs.token}}
   args:

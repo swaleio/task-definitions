@@ -16,7 +16,7 @@ inputs:
     default: "en"
 exec:
   # docker.io/swaleio/whisper-cpp:1.9.6
-  image: docker.io/swaleio/whisper-cpp@sha256:0000000000000000000000000000000000000000000000000000000000000000
+  image: docker.io/swaleio/whisper-cpp@sha256:43debd7c99945e75189c9d6b573d7d66db05531f0ce5c6aca7fe3fb160a1ba9a
   args:
     - whisper-cli
     - "--model"

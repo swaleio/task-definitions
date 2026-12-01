@@ -12,8 +12,8 @@ inputs:
     description: Hugging Face access token for gated or private models and datasets (pass a secret). Delivered as HF_TOKEN via the definition's exec.env; omit for public repos.
     default: ""
 exec:
-  # docker.io/swaleio/trl:1.19.0
-  image: docker.io/swaleio/trl@sha256:9de6603b0c3baab81bf50973dc833a4237e3d322bf7017031b401edc82465eb5
+  # docker.io/swaleio/trl:1.19.0-r1
+  image: docker.io/swaleio/trl@sha256:03c3f98c5676c81cc0194e077053f5725a4b71e2ceec2f394be22a4161700c3f
   env:
     HF_TOKEN: ${{inputs.token}}
     PYTHONPATH: ${{inputs.python_path}}

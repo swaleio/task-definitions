@@ -13,7 +13,7 @@ inputs:
     default: ""
 exec:
   # docker.io/swaleio/tei:1.10.0
-  image: docker.io/swaleio/tei@sha256:0000000000000000000000000000000000000000000000000000000000000000
+  image: docker.io/swaleio/tei@sha256:4c234582db34231cd1fa95d653f3b9306eb65a968d9533189ceb9cf1f8c7c43e
   env:
     HF_TOKEN: ${{inputs.token}}
   args:

@@ -19,7 +19,7 @@ inputs:
     default: "txt"
 exec:
   # docker.io/swaleio/tesseract:5.5.0
-  image: docker.io/swaleio/tesseract@sha256:0000000000000000000000000000000000000000000000000000000000000000
+  image: docker.io/swaleio/tesseract@sha256:0462edfe8207ea58cb468c9454e38f7bf7853f53c5be069233ac681db08986ed
   args:
     - tesseract
     - ${{inputs.image}}

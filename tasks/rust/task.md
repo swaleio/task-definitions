@@ -6,8 +6,8 @@ inputs:
     description: The shell script to run. cargo and rustc are on PATH. Parameterize it by interpolating a trusted workflow expression into the script text, or by reading a run-level environment variable inside it.
     required: true
 exec:
-  # docker.io/library/rust:1.100.0-slim-trixie
-  image: docker.io/library/rust@sha256:24516ae4487ab804e3db145c93f7240e58e225587ab9b7c62ea31a218727bf67
+  # docker.io/library/rust:1.100.1-slim-trixie
+  image: docker.io/library/rust@sha256:391b75c3f92c9be38199a8c5b93a4e05394f1b33e288aac99f327706f918a578
   args:
     - bash
     - -c

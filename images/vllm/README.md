@@ -60,5 +60,35 @@ references an image, see the
 in the [Swale documentation](https://docs.swale.io).
 
 The Dockerfile is covered by the
-[MIT License](https://github.com/swaleio/task-definitions/blob/main/LICENSE). The software this image packages keeps
-its own licenses, which ship inside the image.
+[MIT License](https://github.com/swaleio/task-definitions/blob/main/LICENSE).
+vLLM is Apache-2.0-licensed.
+
+This image also contains software from other projects, each under its own
+license. The license texts those projects ship are inside the image:
+`/usr/share/doc/<package>/copyright` for Ubuntu packages and the `*.dist-info`
+directory of each Python package. Source code for its GPL and LGPL components:
+
+- Ubuntu packages:
+  `https://launchpad.net/ubuntu/+source/<source-package>/<version>`
+- Python packages: `https://pypi.org/project/<name>/<version>/#files`. The
+  compiler runtime libraries inside some wheels (libgfortran, libgomp,
+  libquadmath) are part of [GCC](https://gcc.gnu.org/).
+- FFmpeg 8.1.1, which PyNvVideoCodec bundles: in the image, at
+  `/usr/local/external/ffmpeg/src`
+
+We also provide that source code on request: see
+[Third-party software](https://github.com/swaleio/task-definitions#third-party-software).
+
+It also contains NVIDIA software, which is not open source. NVIDIA licenses it
+under the
+[NVIDIA Deep Learning Container License](https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license),
+a copy of which is at `/NGC-DL-CONTAINER-LICENSE`, and licenses the NVIDIA
+Python packages inside under their own agreements. You accept those terms by
+pulling or using this image: see
+[Third-party software](https://github.com/swaleio/task-definitions#third-party-software).
+
+It also contains Intel software, which is not open source: Intel's Math Kernel
+Library, built into PyTorch, and its Integrated Performance Primitives, built
+into OpenCV. Intel licenses them under its own terms, which you accept by
+pulling or using this image: see
+[Third-party software](https://github.com/swaleio/task-definitions#third-party-software).

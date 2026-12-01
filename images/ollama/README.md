@@ -81,5 +81,17 @@ references an image, see the
 in the [Swale documentation](https://docs.swale.io).
 
 The Dockerfile and entrypoint are covered by the
-[MIT License](https://github.com/swaleio/task-definitions/blob/main/LICENSE). The software this image packages keeps
-its own licenses, which ship inside the image.
+[MIT License](https://github.com/swaleio/task-definitions/blob/main/LICENSE).
+Ollama is MIT-licensed. The licenses of the libraries it bundles ship inside the
+image in `/usr/lib/ollama`.
+
+This image also contains software from other projects, each under its own
+license. The license texts its Ubuntu packages ship are inside the image, in
+`/usr/share/doc/<package>/copyright`. Source code for its GPL and LGPL
+components: `https://launchpad.net/ubuntu/+source/<source-package>/<version>`.
+We also provide that source code on request: see
+[Third-party software](https://github.com/swaleio/task-definitions#third-party-software).
+
+It also contains NVIDIA software, which is not open source. NVIDIA licenses it
+under its own terms, which you accept by pulling or using this image: see
+[Third-party software](https://github.com/swaleio/task-definitions#third-party-software).

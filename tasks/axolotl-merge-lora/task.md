@@ -35,7 +35,7 @@ upload.
 
 ## Merged model location
 
-This task declares no outputs — the vendor image has no wrapper to emit them.
+This task declares no outputs — the image has no wrapper to emit them.
 Per Axolotl's convention the merged model is written to a `merged/`
 subdirectory alongside the adapter: with
 `adapter_dir: ${{env.WORKFLOW_STORAGE}}/lora-out`, downstream tasks read the merged
@@ -54,9 +54,8 @@ makes the merge faster. The workflow selects the compute type via
 ## Gated base models
 
 Merging re-reads the base model from the Hugging Face Hub, so a gated base
-needs a token here just like during training. This task runs a vendor image
-and cannot take the token as an input; publish it as a **run-level environment
-variable** instead — an earlier task appends `HF_TOKEN=...` to the file at
+needs a token here just like during training. This task takes no token input;
+publish it as a **run-level environment variable** instead — an earlier task appends `HF_TOKEN=...` to the file at
 `$WORKFLOW_ENV`, and every later container (including this one) receives it.
 See `swaleio/axolotl-train` for a ready-made snippet.
 

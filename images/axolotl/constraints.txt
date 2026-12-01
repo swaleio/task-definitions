@@ -1,0 +1,5 @@
+# Versions held below the newest release, passed to uv as --constraints.
+# xformers: 0.0.36 needs mslk from PyTorch's own package index. From PyPI it gets
+# an empty mslk 0.0.0, and its memory-efficient attention no longer loads.
+# 0.0.35 is the version Axolotl's own 0.21.1 image ships.
+xformers==0.0.35

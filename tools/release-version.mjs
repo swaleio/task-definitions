@@ -28,10 +28,11 @@ export function pinnedImage(text) {
 
 // The tool's version in an image tag: a dotted version at its start, with an
 // optional leading `v` (`v0.25.0-cu129-ubuntu2404`), or llama.cpp's build
-// number (`full-b9976`). Anything after the version names a variant or, on a
-// swale-built image, a rebuild (`2.54.0-r1`).
+// number, in its CPU or CUDA image (`full-b9976`, `full-cuda13-b9976`).
+// Anything after the version names a variant or, on a swale-built image, a
+// rebuild (`2.54.0-r1`).
 export function toolVersion(tag) {
-  const build = /^full-(b\d+)$/.exec(tag);
+  const build = /^full(?:-cuda\d+)?-(b\d+)$/.exec(tag);
   if (build) {
     return build[1];
   }

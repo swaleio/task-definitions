@@ -105,7 +105,8 @@ own terms, and by pulling or using one of these images you accept them:
 - Images built on NVIDIA's CUDA image: the
   [NVIDIA Deep Learning Container License](https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license).
   A copy is inside the image at `/NGC-DL-CONTAINER-LICENSE`.
-- Images that get NVIDIA's libraries with PyTorch or Ollama: the
+- Images that get NVIDIA's libraries with PyTorch or Ollama: NVIDIA's license
+  agreements for those libraries, chiefly the
   [license agreement for the CUDA Toolkit](https://docs.nvidia.com/cuda/eula/index.html)
   and the
   [license agreement for cuDNN](https://docs.nvidia.com/deeplearning/cudnn/latest/reference/eula.html).

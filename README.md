@@ -89,6 +89,9 @@ The corresponding source code is published at:
 - Python packages: `https://pypi.org/project/<name>/<version>/#files`. The
   compiler runtime libraries inside some wheels (libgfortran, libgomp,
   libquadmath) are part of GCC: <https://gcc.gnu.org/>
+- FFmpeg, which OpenCV's Python package bundles:
+  <https://ffmpeg.org/releases/>, in the release OpenCV's build files name for
+  that wheel.
 - Blender: <https://download.blender.org/source/>
 
 **Written offer.** We also provide that source code ourselves. For as long as we

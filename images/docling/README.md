@@ -77,6 +77,9 @@ and LGPL components:
 - Python packages: `https://pypi.org/project/<name>/<version>/#files`. The
   compiler runtime libraries inside some wheels (libgfortran, libgomp,
   libquadmath) are part of [GCC](https://gcc.gnu.org/).
+- FFmpeg, which OpenCV's Python package bundles:
+  <https://ffmpeg.org/releases/>, in the release OpenCV's build files name for
+  that wheel.
 
 We also provide that source code on request: see
 [Third-party software](https://github.com/swaleio/task-definitions#third-party-software).

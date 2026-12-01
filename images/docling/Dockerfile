@@ -25,6 +25,10 @@ RUN docling-tools models download --output-dir "$DOCLING_ARTIFACTS_PATH" \
  && cp /usr/share/common-licenses/Apache-2.0 /usr/share/licenses/docling-models/Apache-2.0.txt \
  && chmod -R u=rwX,go=rX /usr/share/licenses/docling-models
 
+# latex2mathml and python-etcd ship no license file in their packages, so the
+# image carries each project's license, taken from its repository.
+COPY third-party-licenses/ /usr/share/licenses/
+
 # Loading models from the Hub reports usage to huggingface.co unless this is set.
 ENV HF_HUB_DISABLE_TELEMETRY=1
 

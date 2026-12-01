@@ -65,3 +65,9 @@ license. The license texts its Ubuntu packages ship are inside the image, in
 components: `https://launchpad.net/ubuntu/+source/<source-package>/<version>`.
 We also provide that source code on request: see
 [Third-party software](https://github.com/swaleio/task-definitions#third-party-software).
+
+It also contains NVIDIA software, which is not open source. NVIDIA licenses it
+under the
+[NVIDIA Deep Learning Container License](https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license),
+which you accept by pulling or using this image; a copy is at
+`/NGC-DL-CONTAINER-LICENSE`.

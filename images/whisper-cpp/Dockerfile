@@ -45,11 +45,14 @@ ENV PATH=/opt/whisper.cpp/bin:$PATH
 
 # The CPU backends use OpenMP, whose runtime the CUDA runtime base lacks.
 # Ubuntu 24.04 bases ship a default `ubuntu` user at uid 1000; replace it with
-# the non-root `swale` user the container runs as.
+# the non-root `swale` user the container runs as. NVIDIA's license for the
+# CUDA libraries comes with the base; the README names its path, so fail if it
+# is gone.
 RUN apt-get update \
  && apt-get install -y --no-install-recommends libgomp1 \
  && rm -rf /var/lib/apt/lists/* \
- && (userdel --remove ubuntu || true) && useradd --create-home --uid 1000 swale
+ && (userdel --remove ubuntu || true) && useradd --create-home --uid 1000 swale \
+ && test -s /NGC-DL-CONTAINER-LICENSE
 
 # The CUDA base's entrypoint prints NVIDIA's banner before every command. Reset
 # it to empty so a task definition's exec.args are the full command line

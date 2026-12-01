@@ -18,6 +18,10 @@ RUN mkdir -p /usr/share/licenses/mergekit \
  && cp "$(python3 -c "import importlib.metadata as m; print(m.distribution('mergekit').locate_file('mergekit-' + m.version('mergekit') + '.dist-info/licenses/LICENSE'))")" /usr/share/licenses/mergekit/LGPL-3.0.txt \
  && cp /usr/share/common-licenses/GPL-3 /usr/share/licenses/mergekit/GPL-3.0.txt
 
+# python-etcd ships no license file in its package, so the image carries the
+# project's license, taken from its repository.
+COPY third-party-licenses/ /usr/share/licenses/
+
 # Loading models from the Hub reports usage to huggingface.co unless this is set.
 ENV HF_HUB_DISABLE_TELEMETRY=1
 

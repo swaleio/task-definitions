@@ -83,7 +83,8 @@ The corresponding source code is published at:
 - Ubuntu packages:
   `https://launchpad.net/ubuntu/+source/<source-package>/<version>`
 - Alpine packages: build files at
-  <https://gitlab.alpinelinux.org/alpine/aports>, upstream sources at
+  <https://gitlab.alpinelinux.org/alpine/aports>, mirrored at
+  <https://github.com/alpinelinux/aports>, and upstream sources at
   <https://distfiles.alpinelinux.org/>
 - Python packages: `https://pypi.org/project/<name>/<version>/#files`. The
   compiler runtime libraries inside some wheels (libgfortran, libgomp,
@@ -96,3 +97,21 @@ write to legal@swale.io, naming the image, its tag or digest and the component,
 and we will supply a complete machine-readable copy of the corresponding source
 code of any GPL- or LGPL-licensed component in it, by download or on a physical
 medium, for no more than our cost of physically performing the distribution.
+
+**NVIDIA software.** The GPU images also contain NVIDIA software, such as the
+CUDA and cuDNN libraries. It is not open source. NVIDIA licenses it under its
+own terms, and by pulling or using one of these images you accept them:
+
+- Images built on NVIDIA's CUDA image: the
+  [NVIDIA Deep Learning Container License](https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license).
+  A copy is inside the image at `/NGC-DL-CONTAINER-LICENSE`.
+- Images that get NVIDIA's libraries with PyTorch or Ollama: the
+  [license agreement for the CUDA Toolkit](https://docs.nvidia.com/cuda/eula/index.html)
+  and the
+  [license agreement for cuDNN](https://docs.nvidia.com/deeplearning/cudnn/latest/reference/eula.html).
+  In the PyTorch-based images, most of the `nvidia-*` Python packages carry
+  NVIDIA's license text in their `*.dist-info` directories.
+
+Among other things, those terms license the NVIDIA software to run only on
+systems with NVIDIA GPUs, and they do not allow reverse engineering it or
+distributing it on its own.

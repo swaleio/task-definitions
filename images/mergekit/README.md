@@ -67,7 +67,9 @@ inside the image in `/usr/share/licenses/mergekit`.
 This image also contains software from other projects, each under its own
 license. The license texts those projects ship are inside the image:
 `/usr/share/doc/<package>/copyright` for Ubuntu packages and the `*.dist-info`
-directory of each Python package. Source code for its GPL and LGPL components:
+directory of each Python package. `/usr/share/licenses` adds that of
+python-etcd, whose package ships none. Source code for its GPL and LGPL
+components:
 
 - Ubuntu packages:
   `https://launchpad.net/ubuntu/+source/<source-package>/<version>`
@@ -77,4 +79,8 @@ directory of each Python package. Source code for its GPL and LGPL components:
   libquadmath) are part of [GCC](https://gcc.gnu.org/).
 
 We also provide that source code on request: see
+[Third-party software](https://github.com/swaleio/task-definitions#third-party-software).
+
+It also contains NVIDIA software, which is not open source. NVIDIA licenses it
+under its own terms, which you accept by pulling or using this image: see
 [Third-party software](https://github.com/swaleio/task-definitions#third-party-software).

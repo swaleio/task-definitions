@@ -20,6 +20,9 @@ RUN mkdir -p /usr/share/licenses/mergekit \
 
 # python-etcd ships no license file in its package, so the image carries the
 # project's license, taken from its repository.
+# PyTorch has Intel's Math Kernel Library built in but ships no license text for
+# it, so the image also carries Intel's, taken unchanged from Intel's mkl
+# package at the version PyTorch reports.
 COPY third-party-licenses/ /usr/share/licenses/
 
 # Loading models from the Hub reports usage to huggingface.co unless this is set.

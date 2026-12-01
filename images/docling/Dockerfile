@@ -27,6 +27,9 @@ RUN docling-tools models download --output-dir "$DOCLING_ARTIFACTS_PATH" \
 
 # latex2mathml and python-etcd ship no license file in their packages, so the
 # image carries each project's license, taken from its repository.
+# PyTorch has Intel's Math Kernel Library built in but ships no license text for
+# it, so the image also carries Intel's, taken unchanged from Intel's mkl
+# package at the version PyTorch reports.
 COPY third-party-licenses/ /usr/share/licenses/
 
 # Loading models from the Hub reports usage to huggingface.co unless this is set.

@@ -116,3 +116,16 @@ own terms, and by pulling or using one of these images you accept them:
 Among other things, those terms license the NVIDIA software to run only on
 systems with NVIDIA GPUs, and they do not allow reverse engineering it or
 distributing it on its own.
+
+**Intel software.** The images that contain PyTorch also contain Intel's oneAPI
+Math Kernel Library, which is built into PyTorch, and the docling image contains
+Intel's Integrated Performance Primitives, which are built into OpenCV. Neither
+is open source. Intel licenses both under the
+[Intel Simplified Software License](images/trl/third-party-licenses/intel-onemkl/LICENSE),
+and by pulling or using one of these images you accept it. Among other things,
+it allows using and redistributing the libraries only without modification,
+does not allow reverse engineering them, and says they are not intended for
+systems in which a failure may cause injury or death. In the docling, mergekit
+and trl images the license text is at `/usr/share/licenses/intel-onemkl/LICENSE`;
+in the docling image, OpenCV also carries it for the Integrated Performance
+Primitives, in its `LICENSE-3RD-PARTY.txt`.

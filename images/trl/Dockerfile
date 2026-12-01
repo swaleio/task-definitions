@@ -12,6 +12,9 @@ RUN pip install --no-cache-dir --break-system-packages -r /tmp/requirements.txt 
 
 # The ANTLR runtime and python-etcd ship no license file in their packages, so
 # the image carries each project's license, taken from its repository.
+# PyTorch has Intel's Math Kernel Library built in but ships no license text for
+# it, so the image also carries Intel's, taken unchanged from Intel's mkl
+# package at the version PyTorch reports.
 COPY third-party-licenses/ /usr/share/licenses/
 
 # The Hub cache stays at its default under the user's home; the image does not

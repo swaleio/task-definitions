@@ -65,7 +65,8 @@ This image also contains software from other projects, each under its own
 license. The license texts those projects ship are inside the image:
 `/usr/share/doc/<package>/copyright` for Ubuntu packages and the `*.dist-info`
 directory of each Python package. `/usr/share/licenses` adds those of the ANTLR
-runtime and python-etcd, whose packages ship none. Source code for its GPL and
+runtime and python-etcd, whose packages ship none, and Intel's for the Math
+Kernel Library built into PyTorch. Source code for its GPL and
 LGPL components:
 
 - Ubuntu packages:
@@ -77,6 +78,7 @@ LGPL components:
 We also provide that source code on request: see
 [Third-party software](https://github.com/swaleio/task-definitions#third-party-software).
 
-It also contains NVIDIA software, which is not open source. NVIDIA licenses it
-under its own terms, which you accept by pulling or using this image: see
+It also contains NVIDIA and Intel software, which is not open source. Each
+licenses its software under its own terms, which you accept by pulling or using
+this image: see
 [Third-party software](https://github.com/swaleio/task-definitions#third-party-software).

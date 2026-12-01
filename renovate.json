@@ -216,6 +216,43 @@
       "minimumReleaseAge": "2 days"
     },
     {
+      "description": "whisper.cpp names each release v1.9.6, and also publishes a release for many builds, as b5907; only the versioned releases are offered.",
+      "matchDepNames": [
+        "ggml-org/whisper.cpp"
+      ],
+      "extractVersion": "^v(?<version>\\d+\\.\\d+\\.\\d+)$"
+    },
+    {
+      "description": "Text Embeddings Inference tags its image for every GPU generation as cuda-1.10.0; the image under images/tei stays on that form.",
+      "matchDepNames": [
+        "ghcr.io/huggingface/text-embeddings-inference"
+      ],
+      "versioning": "regex:^cuda-(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$"
+    },
+    {
+      "description": "mergekit has changed its license twice, from LGPL-3.0 to the Business Source License and back, so every update waits for a review that reads its LICENSE file again before the image publishes.",
+      "matchFileNames": [
+        "images/mergekit/**"
+      ],
+      "matchPackageNames": [
+        "mergekit"
+      ],
+      "automerge": false
+    },
+    {
+      "description": "Docling releases several times a week, and a release can change how documents convert, so its update opens at most once a week, on Monday, and waits for review.",
+      "matchFileNames": [
+        "images/docling/**"
+      ],
+      "matchPackageNames": [
+        "docling"
+      ],
+      "schedule": [
+        "before 6am on monday"
+      ],
+      "automerge": false
+    },
+    {
       "description": "Each Blender image stays on its own LTS line.",
       "matchFileNames": [
         "images/blender-4-5/**"

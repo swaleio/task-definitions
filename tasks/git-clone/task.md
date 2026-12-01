@@ -18,8 +18,8 @@ outputs:
   commit_sha:
     description: The resolved HEAD commit SHA after cloning.
 exec:
-  # docker.io/swaleio/git:2.54.1-r1
-  image: docker.io/swaleio/git@sha256:0511ecc772fdef28554a6db9371b8e8312c038f36ada9e1f02f7da6db1f2b611
+  # docker.io/swaleio/git:2.54.1-r2
+  image: docker.io/swaleio/git@sha256:2ebfc63b5a2809719aafb33c40afcf8aeaf01a013c74780639b59b8a0fa63fec
   args:
     - clone
     - "--depth=1"

@@ -38,8 +38,8 @@ outputs:
   body_file:
     description: Path of the written response body (equals response_path).
 exec:
-  # docker.io/swaleio/curl-jq:8.14.1
-  image: docker.io/swaleio/curl-jq@sha256:920b38af34c544b6f80d21e3273e9a8f8acd98a876db799114e1a1cea0927ef3
+  # docker.io/swaleio/curl-jq:8.14.1-r1
+  image: docker.io/swaleio/curl-jq@sha256:5c502ca48317c348f7a0ab434960e6419f863a51de2a2a73ffb2ec9251fd1496
   args: []
 ---
 

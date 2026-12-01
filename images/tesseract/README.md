@@ -46,5 +46,13 @@ references an image, see the
 in the [Swale documentation](https://docs.swale.io).
 
 The Dockerfile is covered by the
-[MIT License](https://github.com/swaleio/task-definitions/blob/main/LICENSE). Tesseract and its language data are
-Apache-2.0 and keep their own licenses, which ship inside the image.
+[MIT License](https://github.com/swaleio/task-definitions/blob/main/LICENSE).
+Tesseract and its language data are Apache-2.0-licensed.
+
+This image also contains software from other projects, each under its own
+license. The license texts its Debian packages ship, Tesseract's among them,
+are inside the image, in `/usr/share/doc/<package>/copyright`. Source code for
+its GPL and LGPL components:
+`https://snapshot.debian.org/package/<source-package>/<version>/`.
+We also provide that source code on request: see
+[Third-party software](https://github.com/swaleio/task-definitions#third-party-software).

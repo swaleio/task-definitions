@@ -60,5 +60,21 @@ references an image, see the
 in the [Swale documentation](https://docs.swale.io).
 
 The Dockerfile is covered by the
-[MIT License](https://github.com/swaleio/task-definitions/blob/main/LICENSE). The software this image packages keeps
-its own licenses, which ship inside the image.
+[MIT License](https://github.com/swaleio/task-definitions/blob/main/LICENSE).
+mergekit is licensed under the GNU LGPL 3.0; the LGPL 3.0 and GPL 3.0 texts ship
+inside the image in `/usr/share/licenses/mergekit`.
+
+This image also contains software from other projects, each under its own
+license. The license texts those projects ship are inside the image:
+`/usr/share/doc/<package>/copyright` for Ubuntu packages and the `*.dist-info`
+directory of each Python package. Source code for its GPL and LGPL components:
+
+- Ubuntu packages:
+  `https://launchpad.net/ubuntu/+source/<source-package>/<version>`
+- Python packages, mergekit among them:
+  `https://pypi.org/project/<name>/<version>/#files`. The
+  compiler runtime libraries inside some wheels (libgfortran, libgomp,
+  libquadmath) are part of [GCC](https://gcc.gnu.org/).
+
+We also provide that source code on request: see
+[Third-party software](https://github.com/swaleio/task-definitions#third-party-software).

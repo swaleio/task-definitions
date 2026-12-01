@@ -13,6 +13,12 @@ COPY --chmod=755 entrypoint.sh /usr/local/bin/swale-tei-entrypoint.sh
 # the non-root `swale` user the container runs as.
 RUN (userdel --remove ubuntu || true) && useradd --create-home --uid 1000 swale
 
+# Text Embeddings Inference is licensed under the Apache License 2.0. The vendor
+# image holds its router binaries without a copy of that license, so keep one
+# next to the other tools' licenses.
+RUN mkdir -p /usr/share/licenses/text-embeddings-inference \
+ && cp /usr/share/common-licenses/Apache-2.0 /usr/share/licenses/text-embeddings-inference/Apache-2.0.txt
+
 # The version of the tool this image is built around. Publishing tags the image
 # with it, adding -r1, -r2, ... when that version is already published. The
 # router binaries load the CUDA driver library at start, which a build has

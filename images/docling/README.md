@@ -60,5 +60,20 @@ references an image, see the
 in the [Swale documentation](https://docs.swale.io).
 
 The Dockerfile is covered by the
-[MIT License](https://github.com/swaleio/task-definitions/blob/main/LICENSE). Docling is MIT-licensed; it and the
-models keep their own licenses, which ship inside the image.
+[MIT License](https://github.com/swaleio/task-definitions/blob/main/LICENSE).
+Docling is MIT-licensed, and its models keep their own licenses, listed with
+their texts in `/usr/share/licenses/docling-models`.
+
+This image also contains software from other projects, each under its own
+license. The license texts those projects ship are inside the image:
+`/usr/share/doc/<package>/copyright` for Ubuntu packages and the `*.dist-info`
+directory of each Python package. Source code for its GPL and LGPL components:
+
+- Ubuntu packages:
+  `https://launchpad.net/ubuntu/+source/<source-package>/<version>`
+- Python packages: `https://pypi.org/project/<name>/<version>/#files`. The
+  compiler runtime libraries inside some wheels (libgfortran, libgomp,
+  libquadmath) are part of [GCC](https://gcc.gnu.org/).
+
+We also provide that source code on request: see
+[Third-party software](https://github.com/swaleio/task-definitions#third-party-software).

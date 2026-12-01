@@ -54,5 +54,13 @@ references an image, see the
 in the [Swale documentation](https://docs.swale.io).
 
 The Dockerfile is covered by the
-[MIT License](https://github.com/swaleio/task-definitions/blob/main/LICENSE). whisper.cpp is MIT-licensed; its
-license ships inside the image at `/opt/whisper.cpp/LICENSE`.
+[MIT License](https://github.com/swaleio/task-definitions/blob/main/LICENSE).
+whisper.cpp is MIT-licensed; its license ships inside the image at
+`/opt/whisper.cpp/LICENSE`.
+
+This image also contains software from other projects, each under its own
+license. The license texts its Ubuntu packages ship are inside the image, in
+`/usr/share/doc/<package>/copyright`. Source code for its GPL and LGPL
+components: `https://launchpad.net/ubuntu/+source/<source-package>/<version>`.
+We also provide that source code on request: see
+[Third-party software](https://github.com/swaleio/task-definitions#third-party-software).

@@ -55,5 +55,13 @@ references an image, see the
 in the [Swale documentation](https://docs.swale.io).
 
 The Dockerfile and entrypoint are covered by the
-[MIT License](https://github.com/swaleio/task-definitions/blob/main/LICENSE). Text Embeddings Inference is
-Apache-2.0 and keeps its own license.
+[MIT License](https://github.com/swaleio/task-definitions/blob/main/LICENSE).
+Text Embeddings Inference is Apache-2.0-licensed; its license text ships inside
+the image in `/usr/share/licenses/text-embeddings-inference`.
+
+This image also contains software from other projects, each under its own
+license. The license texts its Ubuntu packages ship are inside the image, in
+`/usr/share/doc/<package>/copyright`. Source code for its GPL and LGPL
+components: `https://launchpad.net/ubuntu/+source/<source-package>/<version>`.
+We also provide that source code on request: see
+[Third-party software](https://github.com/swaleio/task-definitions#third-party-software).

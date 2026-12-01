@@ -27,8 +27,8 @@ outputs:
   path:
     description: The local directory the content was downloaded to, i.e. the value of the dest input.
 exec:
-  # docker.io/swaleio/hf-cli:2.4.0-r1
-  image: docker.io/swaleio/hf-cli@sha256:923b4b170e1bc04a49b881820e07d215160b6bb1dbe8330dc26cb5dbebfb6995
+  # docker.io/swaleio/hf-cli:2.5.0
+  image: docker.io/swaleio/hf-cli@sha256:e9da92f8f24b19117c842abef0843bebbce564b6765c894e86512ec0dd74c3ff
   env:
     HF_TOKEN: ${{inputs.token}}
   args:

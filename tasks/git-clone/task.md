@@ -6,7 +6,7 @@ inputs:
     description: HTTPS URL of the repository to clone.
     required: true
   revision:
-    description: Branch, tag, or commit to check out. Defaults to the repository's default branch.
+    description: Branch, tag, or full commit SHA to check out. Empty checks out the repository's default branch.
     default: ""
   dest:
     description: Absolute path inside the container. Point it at the mounted workspace (e.g. ${{env.WORKFLOW_STORAGE}}/repo) to share the result with later tasks, or any other container-local path.
@@ -18,8 +18,8 @@ outputs:
   commit_sha:
     description: The resolved HEAD commit SHA after cloning.
 exec:
-  # docker.io/swaleio/git:2.54.1-r1
-  image: docker.io/swaleio/git@sha256:0511ecc772fdef28554a6db9371b8e8312c038f36ada9e1f02f7da6db1f2b611
+  # docker.io/swaleio/git:2.54.1-r2
+  image: docker.io/swaleio/git@sha256:2ebfc63b5a2809719aafb33c40afcf8aeaf01a013c74780639b59b8a0fa63fec
   args:
     - clone
     - "--depth=1"
@@ -37,7 +37,7 @@ the resolved `commit_sha` for downstream tasks.
 | Input | Required | Default | Description |
 |-------|----------|---------|-------------|
 | `repository_url` | yes | — | HTTPS URL of the repository. |
-| `revision` | no | default branch | Branch, tag, or commit to check out. |
+| `revision` | no | default branch | Branch, tag, or full commit SHA to check out. |
 | `dest` | yes | — | Absolute clone path inside the container. Point it at the mounted workspace (e.g. `${{env.WORKFLOW_STORAGE}}/repo`) to share the clone with later tasks, or any other container-local path. |
 | `git_token` | no | — | Token for private repos (pass a project/account secret). |
 
@@ -46,6 +46,20 @@ the resolved `commit_sha` for downstream tasks.
 | Output | Description |
 |--------|-------------|
 | `commit_sha` | The resolved HEAD commit SHA. |
+
+## Revisions
+
+The task clones only the latest commit of what it checks out:
+
+- **`revision` empty:** the repository's default branch.
+- **A branch:** a local branch of that name, tracking the remote one, as
+  `git clone --branch` leaves it.
+- **A tag:** the tagged commit, with no branch checked out.
+- **A commit:** give its full 40-character SHA. The commit is checked out with
+  no branch.
+
+A shortened SHA, or a branch or tag that does not exist, fails with `Remote
+branch <revision> not found in upstream origin`.
 
 ## Compute
 
@@ -66,6 +80,7 @@ blocks:
         uses: swaleio/git-clone
         args:
           repository_url: https://github.com/acme/app.git
+          revision: v1.4.0
           dest: ${{env.WORKFLOW_STORAGE}}/repo
           git_token: ${{secrets.github_token}}
 ```

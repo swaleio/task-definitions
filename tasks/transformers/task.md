@@ -6,8 +6,8 @@ inputs:
     description: The Python program to run. Parameterize it by interpolating a trusted workflow expression into the program text, or by reading a run-level environment variable via os.environ inside it.
     required: true
 exec:
-  # docker.io/swaleio/transformers-gpu:5.24.1
-  image: docker.io/swaleio/transformers-gpu@sha256:9166799678ae2b14b1ed15aca552600d39625d4a2a46b91c57f891d60143ef9e
+  # docker.io/swaleio/transformers-gpu:5.24.1-r1
+  image: docker.io/swaleio/transformers-gpu@sha256:ceac9eb357df0af974aa0305547b7724350315fef88f9d023dd75805a20b4400
   args:
     - bash
     - -lc

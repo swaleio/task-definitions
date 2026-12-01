@@ -66,6 +66,63 @@ FP8 checkpoints depend on how their weights are scaled:
   the weights as bfloat16. The `--fp8-as-q8` the error suggests is not one of
   this task's inputs.
 
+## Models saved by Transformers 5
+
+The converter runs Transformers 4.57.6, the version llama.cpp's own converter
+requires. A model saved by Transformers 5, such as one fine-tuned with
+`trl-sft` or saved by the `transformers` task, lists `extra_special_tokens` in
+`tokenizer_config.json` in a form Transformers 4 cannot read, and conversion
+fails with `AttributeError: 'list' object has no attribute 'keys'`.
+
+Delete that key before converting. The tokens it lists are also in
+`tokenizer.json`, so the converted model keeps them. A `python-3-13` step
+between the task that saved the model and `convert` does it:
+
+```yaml
+name: llama.cpp convert - Transformers 5 model
+compute_type: cpu-4
+entry_point: main
+
+blocks:
+  main:
+    tasks:
+      train:
+        name: Fine-tune
+        uses: swaleio/transformers
+        compute_type: a100-1   # any GPU compute type whose VRAM fits the model
+        args:
+          script: |
+            # Fine-tune a model and save it, with its tokenizer, to
+            # $WORKFLOW_STORAGE/model-hf using save_pretrained.
+            ...
+      fix_tokenizer:
+        name: Fix tokenizer config
+        uses: swaleio/python-3-13
+        start_on:
+          - train
+        args:
+          script: |
+            import json, os
+            path = os.path.join(os.environ["WORKFLOW_STORAGE"], "model-hf", "tokenizer_config.json")
+            with open(path) as f:
+                config = json.load(f)
+            if isinstance(config.get("extra_special_tokens"), list):
+                del config["extra_special_tokens"]
+                with open(path, "w") as f:
+                    json.dump(config, f, indent=2, ensure_ascii=False)
+      convert:
+        name: Convert to GGUF
+        uses: swaleio/llamacpp-convert
+        start_on:
+          - fix_tokenizer
+        args:
+          model_dir: ${{env.WORKFLOW_STORAGE}}/model-hf
+          outfile: ${{env.WORKFLOW_STORAGE}}/model-16bit.gguf
+```
+
+A model downloaded from the Hub that was saved by Transformers 4 converts
+without this step.
+
 ## Compute
 
 **CPU.** Conversion is CPU- and RAM-bound — no CUDA is involved, so a GPU

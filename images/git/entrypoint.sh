@@ -10,8 +10,28 @@ if [ -n "$INPUT_GIT_TOKEN" ]; then
 fi
 git config --global --add safe.directory '*'
 
-# Run the requested git command (args come from the task definition's exec.args).
-git "$@"
+# exec.args cannot drop `--branch` when the revision input is empty, so the
+# entrypoint adds it. `git clone --branch` checks out a branch as a local branch
+# tracking the remote one, and a tag detached. It refuses a commit SHA, so a
+# full SHA is fetched at depth 1 and checked out detached instead.
+if [ "$1" = "clone" ] && [ -n "$INPUT_REVISION" ]; then
+  shift
+  if printf '%s' "$INPUT_REVISION" | grep -Eq '^[0-9a-f]{40}$'; then
+    if [ -e "$INPUT_DEST" ] && [ -n "$(ls -A "$INPUT_DEST")" ]; then
+      printf "fatal: destination path '%s' already exists and is not an empty directory.\n" "$INPUT_DEST" >&2
+      exit 128
+    fi
+    git init --quiet "$INPUT_DEST"
+    git -C "$INPUT_DEST" remote add origin "$INPUT_REPOSITORY_URL"
+    git -C "$INPUT_DEST" fetch --depth=1 origin "$INPUT_REVISION"
+    git -C "$INPUT_DEST" checkout --quiet --detach FETCH_HEAD
+  else
+    git clone --branch "$INPUT_REVISION" "$@"
+  fi
+  set -- clone
+else
+  git "$@"
+fi
 
 # Emit the declared `commit_sha` output after a clone, for downstream tasks.
 # INPUT_DEST is the full consumer-supplied clone path; resolve the repo from it.

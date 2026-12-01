@@ -10,6 +10,7 @@ url="$INPUT_URL"
 method="${INPUT_METHOD:-GET}"
 retry="${INPUT_RETRY:-3}"
 retry_connrefused="${INPUT_RETRY_ON_CONNREFUSED:-true}"
+retry_delay="${INPUT_RETRY_DELAY:-}"
 response_path="${INPUT_RESPONSE_PATH:-response.json}"
 
 if [ -z "$url" ]; then
@@ -31,6 +32,12 @@ set -- curl --silent --show-error \
 
 if [ "$retry_connrefused" = "true" ]; then
   set -- "$@" --retry-connrefused
+fi
+
+# Without a delay, curl waits 1 s before the first retry and doubles the wait
+# each time, so its checks drift minutes apart while a server is still starting.
+if [ -n "$retry_delay" ]; then
+  set -- "$@" --retry-delay "$retry_delay"
 fi
 
 # INPUT_HEADERS is newline-separated "Key: Value" lines -> one repeated --header

@@ -72,9 +72,11 @@ at submission — it fails at runtime with CUDA errors when vLLM finds no GPU.
 - **Readiness**: the address is available at pod start, which is *before* the
   server is ready — vLLM still has to download/load weights and warm up, which
   can take minutes for large models. Consumers must poll readiness first:
-  `GET /health` returns `200` once the server is ready. `swaleio/http-request`
-  does this out of the box — its `retry_on_connrefused` input defaults to
-  `true`, so it retries until the server accepts connections.
+  `GET /health` returns `200` once the server is ready. vLLM refuses
+  connections until then. Poll it with `swaleio/http-request`, setting
+  `retry: "360"` and `retry_delay: "5"` as the example does: a check every 5
+  seconds for up to 30 minutes. Its defaults give up after about 7 seconds.
+  Raise `retry` for a model that takes longer to download and load.
 
 ## Gated models
 
@@ -126,6 +128,8 @@ blocks:
         args:
           url: http://${{tasks.serve.ip-address}}:8000/health
           expected_status: "200"
+          retry: "360"
+          retry_delay: "5"
 
       generate:
         name: Chat completion

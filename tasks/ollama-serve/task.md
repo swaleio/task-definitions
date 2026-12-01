@@ -67,10 +67,11 @@ definition.
 
 ## Readiness
 
-Poll the API with `swaleio/http-request` — `retry_on_connrefused` defaults to
-`true`, so a `GET` against `/api/tags` with `expected_status: "200"` retries
-until the port opens and succeeds once the server answers (see the example
-below).
+Poll the API with `swaleio/http-request`: a `GET` against `/api/tags` with
+`expected_status: "200"`, `retry: "360"` and `retry_delay: "5"` checks every 5
+seconds for up to 30 minutes and succeeds once the server answers (see the
+example below). `retry_on_connrefused` defaults to `true`, so the checks
+continue while the port is still closed.
 
 **Pull-time caveat.** The wrapper starts the server, waits for the API to
 answer, and only then pulls `model` — so `/api/tags` can return `200` while a
@@ -113,7 +114,8 @@ blocks:
         args:
           url: http://${{tasks.llm.ip-address}}:11434/api/tags
           expected_status: "200"
-          retry: "30"
+          retry: "360"
+          retry_delay: "5"
           response_path: ${{env.WORKFLOW_STORAGE}}/ollama-tags.json
 
       generate:

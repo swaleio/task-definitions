@@ -110,8 +110,8 @@ own terms, and by pulling or using one of these images you accept them:
   [license agreement for the CUDA Toolkit](https://docs.nvidia.com/cuda/eula/index.html)
   and the
   [license agreement for cuDNN](https://docs.nvidia.com/deeplearning/cudnn/latest/reference/eula.html).
-  In the PyTorch-based images, most of the `nvidia-*` Python packages carry
-  NVIDIA's license text in their `*.dist-info` directories.
+  In the PyTorch-based images, the `nvidia-*` Python packages carry NVIDIA's
+  license texts.
 
 Among other things, those terms license the NVIDIA software to run only on
 systems with NVIDIA GPUs, and they do not allow reverse engineering it or

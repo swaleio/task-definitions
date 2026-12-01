@@ -75,6 +75,9 @@ directory of each Python package. Source code for its GPL and LGPL components:
   libquadmath) are part of [GCC](https://gcc.gnu.org/).
 - FFmpeg 8.1.1, which PyNvVideoCodec bundles: in the image, at
   `/usr/local/external/ffmpeg/src`
+- FFmpeg, which OpenCV's Python package bundles:
+  <https://ffmpeg.org/releases/>, in the release OpenCV's build files name for
+  that wheel
 
 We also provide that source code on request: see
 [Third-party software](https://github.com/swaleio/task-definitions#third-party-software).

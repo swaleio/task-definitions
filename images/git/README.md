@@ -4,9 +4,12 @@ Swale-built image backing the `git-clone` task definition. It wraps `git` with
 Git LFS and non-interactive HTTPS token authentication, and emits the resolved
 commit SHA as a task output.
 
-- **Base:** `alpine/git`, whose tag is the Git version
-- **Installed:** `git`, `git-lfs`, `openssh-client`, `ca-certificates`
-- **User:** non-root `swale` (uid 1000)
+- **Base:** `ubuntu:26.04`
+- **Installed:** Ubuntu's `git`, `git-lfs`, `openssh-client` and
+  `ca-certificates` packages, so Git follows Ubuntu's updates for that release
+  rather than each new Git release
+- **User:** non-root `swale` (uid 1000; replaces the Ubuntu base image's
+  default uid-1000 user)
 - **`WORKDIR /mnt/workspace`**, **`ENTRYPOINT ["/opt/git/entrypoint.sh"]`**
 
 ## Invocation
@@ -34,7 +37,7 @@ to `$WORKFLOW_TASK_OUTPUT`.
 
 ## Tags
 
-Each tag is the version of Git the image packages, such as `2.54.0`. A
+Each tag is the version of Git the image packages, such as `2.53.0`. A
 rebuild that keeps that version, to pick up a fixed base image or wrapper,
 adds `-r1`, `-r2`, and so on. A tag is never reused; `latest` follows the
 newest publish.
@@ -59,5 +62,13 @@ references an image, see the
 in the [Swale documentation](https://docs.swale.io).
 
 The Dockerfile and entrypoint are covered by the
-[MIT License](https://github.com/swaleio/task-definitions/blob/main/LICENSE). The software this image packages keeps
-its own licenses, which ship inside the image.
+[MIT License](https://github.com/swaleio/task-definitions/blob/main/LICENSE).
+Git is GPL-2.0-only and Git LFS is MIT-licensed.
+
+This image also contains software from other projects, each under its own
+license. The license texts its Ubuntu packages ship, Git's and Git LFS's among
+them, are inside the image, in `/usr/share/doc/<package>/copyright`. Source code
+for its GPL and LGPL components, Git among them:
+`https://launchpad.net/ubuntu/+source/<source-package>/<version>`.
+We also provide that source code on request: see
+[Third-party software](https://github.com/swaleio/task-definitions#third-party-software).

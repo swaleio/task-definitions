@@ -68,8 +68,8 @@ rclone copy "$INPUT_SOURCE" "$INPUT_DEST" $INPUT_FLAGS
 - `flags` is optional extra rclone flags (e.g. `--dry-run --progress`), passed
   through verbatim.
 
-The image is Alpine-based and runs as the base image's non-root `rclone` user
-(UID 1009) with `ca-certificates` already installed.
+The image is rclone's own release build on `ubuntu:26.04`, with
+`ca-certificates`, and runs as the non-root `swale` user (uid 1000).
 
 ## Tags
 
@@ -98,5 +98,21 @@ references an image, see the
 in the [Swale documentation](https://docs.swale.io).
 
 The Dockerfile and entrypoint are covered by the
-[MIT License](https://github.com/swaleio/task-definitions/blob/main/LICENSE). The software this image packages keeps
-its own licenses, which ship inside the image.
+[MIT License](https://github.com/swaleio/task-definitions/blob/main/LICENSE).
+rclone is MIT-licensed.
+
+This image also contains software from other projects, each under its own
+license. Their license texts are inside the image:
+`/usr/share/doc/<package>/copyright` for Ubuntu packages, and
+`/usr/share/licenses` for rclone and for sddl (`github.com/cloudsoda/sddl`), an
+LGPL-3.0 Go module built into rclone, beside the GPL-3.0 text the LGPL builds
+on. Source code for its GPL and LGPL components:
+
+- Ubuntu packages:
+  `https://launchpad.net/ubuntu/+source/<source-package>/<version>`
+- rclone, which builds sddl in:
+  `https://github.com/rclone/rclone/tree/v<version>`, at the rclone version
+  the image's tag names
+
+We also provide that source code on request: see
+[Third-party software](https://github.com/swaleio/task-definitions#third-party-software).

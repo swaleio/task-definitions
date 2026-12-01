@@ -1,8 +1,14 @@
-FROM alpine/git:2.54.1@sha256:27279f417b0d0f6267fe22468fb12ecc2dd84783e6b44a6642d1c31f61e174b7
+FROM ubuntu:26.04@sha256:d66b366dac61b575bee2aef07e9c26e8070096fbe84a3d4d3eb0da069b5d76db
 
-RUN apk add --no-cache git-lfs openssh-client ca-certificates \
+# Ubuntu's own Git and Git LFS packages, so Git follows Ubuntu's updates for
+# this release and every package's license file ships in
+# /usr/share/doc/<package>/copyright. Ubuntu bases ship a default `ubuntu` user
+# at uid 1000; replace it with the non-root `swale` user the container runs as.
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends git git-lfs openssh-client ca-certificates \
+ && rm -rf /var/lib/apt/lists/* \
  && git lfs install --system \
- && adduser -D -u 1000 swale
+ && (userdel --remove ubuntu || true) && useradd --create-home --uid 1000 swale
 
 COPY entrypoint.sh /opt/git/entrypoint.sh
 RUN chmod +x /opt/git/entrypoint.sh

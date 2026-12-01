@@ -1,7 +1,13 @@
-FROM alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f
+FROM ubuntu:26.04@sha256:d66b366dac61b575bee2aef07e9c26e8070096fbe84a3d4d3eb0da069b5d76db
 
-RUN apk add --no-cache curl jq ca-certificates \
- && adduser -D -u 1000 swale
+# Ubuntu's own curl and jq packages, so both follow Ubuntu's updates for this
+# release and every package's license file ships in
+# /usr/share/doc/<package>/copyright. Ubuntu bases ship a default `ubuntu` user
+# at uid 1000; replace it with the non-root `swale` user the container runs as.
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends curl jq ca-certificates \
+ && rm -rf /var/lib/apt/lists/* \
+ && (userdel --remove ubuntu || true) && useradd --create-home --uid 1000 swale
 
 COPY entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod +x /usr/local/bin/entrypoint.sh

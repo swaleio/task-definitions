@@ -1,6 +1,6 @@
 # curl-jq
 
-A small Alpine-based image bundling **curl**, **jq**, and CA certificates, with an
+An image bundling **curl**, **jq**, and CA certificates from Ubuntu 26.04, with an
 entry point that performs a single HTTP request and reports its outcome the way
 the Swale container contract expects. It is the swale-built image behind Swale's
 **`http-request`** task and is not intended to be run standalone.
@@ -78,5 +78,13 @@ references an image, see the
 in the [Swale documentation](https://docs.swale.io).
 
 The Dockerfile and entrypoint are covered by the
-[MIT License](https://github.com/swaleio/task-definitions/blob/main/LICENSE). The software this image packages keeps
-its own licenses, which ship inside the image.
+[MIT License](https://github.com/swaleio/task-definitions/blob/main/LICENSE).
+curl is under its own MIT-style license, and jq is MIT-licensed.
+
+This image also contains software from other projects, each under its own
+license. The license texts its Ubuntu packages ship, curl's and jq's among them,
+are inside the image, in `/usr/share/doc/<package>/copyright`. Source code for
+its GPL and LGPL components:
+`https://launchpad.net/ubuntu/+source/<source-package>/<version>`.
+We also provide that source code on request: see
+[Third-party software](https://github.com/swaleio/task-definitions#third-party-software).

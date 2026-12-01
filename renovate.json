@@ -151,16 +151,6 @@
       "automerge": true
     },
     {
-      "description": "swaleio/git moved from an Alpine build at Git 2.54 to Ubuntu's Git package at 2.53. Its Alpine tags read as newer, so git-clone never moves back to them.",
-      "matchFileNames": [
-        "tasks/**"
-      ],
-      "matchDepNames": [
-        "docker.io/swaleio/git"
-      ],
-      "allowedVersions": "!/^2\\.54\\.(0|1(-r[12])?)$/"
-    },
-    {
       "description": "Merging an image change publishes the image. A rebuilt base or a patch release merges itself once the image builds; a minor or major release waits for review.",
       "matchFileNames": [
         "images/**"
@@ -201,6 +191,13 @@
         "patch"
       ],
       "enabled": false
+    },
+    {
+      "description": "alpine/git tags each release twice, as 2.54.1 and v2.54.1; stay on the form without the v.",
+      "matchDepNames": [
+        "alpine/git"
+      ],
+      "allowedVersions": "/^\\d+\\.\\d+\\.\\d+$/"
     },
     {
       "description": "Blender's release tags on its GitHub mirror name each version, as v4.5.17. Its download site, which the build fetches from, refuses Mend's hosted runner, so Renovate reads the tags instead. A tag can land before the build is on the download site, so a release waits two days.",

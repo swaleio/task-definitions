@@ -1,0 +1,1 @@
+Intel(R) oneAPI Math Kernel Library (oneMKL) 2024.2, by Intel Corporation, is statically linked into PyTorch in this image. Intel provides it under the license in the LICENSE file beside this note.

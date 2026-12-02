@@ -56,10 +56,10 @@ The config names its rewards in `reward_funcs`, a reward model in
   and every other dataset column as keyword arguments of the same name, and
   returns one number per completion.
 - **TRL's built-ins**: `accuracy_reward` compares the final answer with the
-  dataset's `solution` column, checking maths with `math-verify`, and
+  dataset's `solution` column, checking math with `math-verify`, and
   `reasoning_accuracy_reward` does the same for the answer after a reasoning
   block; `think_format_reward` rewards an answer that reasons inside
-  `<think>…</think>` first; `get_soft_overlong_punishment` penalises answers
+  `<think>…</think>` first; `get_soft_overlong_punishment` penalizes answers
   that run long. The first three read chat-format completions, so the
   dataset's `prompt` must be a list of messages.
 - **A reward model**: a Hub repo id or a local directory holding a

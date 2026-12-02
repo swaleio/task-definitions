@@ -50,7 +50,7 @@ elif [ -n "$requested" ]; then
   sync="$requested"
 else
   # workflow_dispatch carries no "before" commit, so fall back to the previous
-  # commit for the documented changed-since-last-push behaviour. Three dots diff
+  # commit for the documented changed-since-last-push behavior. Three dots diff
   # from where the two meet, so a pull request whose base has moved on sees only
   # its own changes.
   [ -n "$before" ] || before=$(git rev-parse HEAD^)

@@ -1,6 +1,6 @@
 ---
 name: TRL KTO
-description: Aligns a language model to answers labelled good or bad with TRL KTO from a config file.
+description: Aligns a language model to answers labeled good or bad with TRL KTO from a config file.
 inputs:
   config:
     description: Absolute path inside the container to the TRL KTO YAML config. Point it at the mounted workspace (e.g. ${{env.WORKFLOW_STORAGE}}/kto.yaml) so an earlier task can write it there, or any other container-local path.
@@ -24,7 +24,7 @@ exec:
 
 Runs `trl kto --config <config>`: Kahneman-Tversky optimization with
 [TRL](https://huggingface.co/docs/trl)'s `KTOTrainer`. KTO learns from single
-answers labelled desirable or undesirable, so it fits feedback that never
+answers labeled desirable or undesirable, so it fits feedback that never
 compared two answers side by side, such as a thumbs up or down. Everything about
 the run lives in the YAML file at `config`: the model, the dataset, PEFT/LoRA
 settings, precision, batch sizes, and where the result lands.
@@ -69,7 +69,7 @@ task fails at runtime with CUDA errors.
 A `bash` task writes the config onto the shared workspace, then `trl-kto`
 consumes it. The pairs of
 [HuggingFaceH4/ultrafeedback_binarized](https://huggingface.co/datasets/HuggingFaceH4/ultrafeedback_binarized)
-(MIT) are split into labelled rows.
+(MIT) are split into labeled rows.
 
 ```yaml
 name: TRL KTO example

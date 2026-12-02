@@ -1,7 +1,7 @@
 # whisper.cpp publishes no image tagged by release, so this one compiles a
 # release from source. Both stages use the CUDA 13.0 line, which Swale's GPU
 # nodes run.
-FROM nvidia/cuda:13.0.3-devel-ubuntu24.04@sha256:b7ae301dea2c162444795462ce17a05f6a516e5a75944b57af5b88540a1a2266 AS build
+FROM nvidia/cuda:13.5.0-devel-ubuntu24.04@sha256:d3fa71793540a2b76ab227ee00016e754da2758b7a51b49bc8a72543af5a8bc2 AS build
 
 # renovate: datasource=github-releases depName=ggml-org/whisper.cpp
 ARG WHISPER_CPP_VERSION=1.9.6
@@ -38,7 +38,7 @@ RUN cmake -B build \
  && cp build/bin/libggml-*.so /opt/whisper.cpp/bin/ \
  && cp LICENSE /opt/whisper.cpp/LICENSE
 
-FROM nvidia/cuda:13.0.3-runtime-ubuntu24.04@sha256:76f46f3e649824ebd3685d3d86c42b0ea62af04f59242f419f56cd5804a72efb
+FROM nvidia/cuda:13.5.0-runtime-ubuntu24.04@sha256:ba4d4e8475ced890fb26f9661daf8dae7cce9827613682eb8b8379c5ecd94eba
 
 COPY --from=build /opt/whisper.cpp /opt/whisper.cpp
 ENV PATH=/opt/whisper.cpp/bin:$PATH

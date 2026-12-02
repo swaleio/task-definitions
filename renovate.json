@@ -180,7 +180,7 @@
       "groupName": "image bases"
     },
     {
-      "description": "A distribution base moves to a new release by hand; only its digest is kept current.",
+      "description": "A distribution or runtime base moves to a new release by hand; only its digest is kept current.",
       "matchFileNames": [
         "images/**"
       ],
@@ -190,6 +190,7 @@
       "matchDepNames": [
         "alpine",
         "debian",
+        "node",
         "python",
         "ubuntu"
       ],
@@ -251,6 +252,31 @@
         "before 6am on monday"
       ],
       "automerge": false
+    },
+    {
+      "description": "The coding assistants release several times a week, and a patch release can change how one behaves unattended, so each opens its update at most once a week, on Monday, in its own pull request, and waits for review.",
+      "matchFileNames": [
+        "images/claude-code/**",
+        "images/codex/**",
+        "images/copilot-cli/**",
+        "images/gemini-cli/**",
+        "images/opencode/**",
+        "images/pi-coding-agent/**"
+      ],
+      "matchManagers": [
+        "custom.regex"
+      ],
+      "schedule": [
+        "before 6am on monday"
+      ],
+      "automerge": false
+    },
+    {
+      "description": "Claude Code marks the releases of its stable channel with npm's stable tag; its image follows that tag rather than latest.",
+      "matchDepNames": [
+        "@anthropic-ai/claude-code"
+      ],
+      "followTag": "stable"
     },
     {
       "description": "Each Blender image stays on its own LTS line.",

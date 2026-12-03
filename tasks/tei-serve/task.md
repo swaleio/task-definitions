@@ -12,8 +12,8 @@ inputs:
     description: Hugging Face access token for gated or private Hub models (pass a secret). Omit for public models or local model directories.
     default: ""
 exec:
-  # docker.io/swaleio/tei:1.10.0
-  image: docker.io/swaleio/tei@sha256:4c234582db34231cd1fa95d653f3b9306eb65a968d9533189ceb9cf1f8c7c43e
+  # docker.io/swaleio/tei:1.10.1
+  image: docker.io/swaleio/tei@sha256:d0916d018aad50fe1d01c6edf2e8ac486a17a44b12c8f3b94d58fd48f699ce9a
   env:
     HF_TOKEN: ${{inputs.token}}
   args:

@@ -1,4 +1,4 @@
-FROM ghcr.io/huggingface/text-embeddings-inference:cuda-1.10.0@sha256:e120e6bfa8ed71c79dd45c88a4ec04a01eb9e71e386d134d371e753068d12673
+FROM ghcr.io/huggingface/text-embeddings-inference:cuda-1.10.1@sha256:e61b9db3c92578a7a87b2938fd2bef731bc342c7cdff2f21b31e74fc10155c44
 
 # The vendor image sets HUGGINGFACE_HUB_CACHE=/data, which is read-only in a
 # task, and PORT=80, below the ports a non-root process may bind on every

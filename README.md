@@ -96,6 +96,18 @@ The corresponding source code is published at:
 - rclone: `https://github.com/rclone/rclone/tree/v<version>`. It builds in
   sddl, a Go module under LGPL-3.0: <https://github.com/cloudsoda/sddl>, at the
   version rclone's `go.mod` names.
+- The libraries the Codex CLI package bundles: GStreamer, GLib and libintl from
+  the source archives its `codex-resources/voice/sources.json` lists, and
+  bubblewrap from
+  `https://github.com/openai/codex/tree/rust-v<version>/codex-rs/vendor/bubblewrap`.
+- JavaScriptCore (WebKit) and TinyCC, which Bun builds into the OpenCode binary:
+  Bun's source at `https://github.com/oven-sh/bun/tree/bun-v<version>`, where
+  `<version>` is the Bun version OpenCode's `package.json` names, and Bun's
+  WebKit at <https://github.com/oven-sh/WebKit>.
+- JavaScriptCore (WebKit) and TinyCC, which Bun builds into the Claude Code
+  binary: Bun's WebKit at `https://github.com/oven-sh/WebKit/tree/<commit>` and
+  Bun's TinyCC at `https://github.com/oven-sh/tinycc/tree/<commit>`, where each
+  `<commit>` is the one the binary names.
 
 **Written offer.** We also provide that source code ourselves. For as long as we
 distribute an image, and for at least three years after we last did, anyone may
@@ -137,3 +149,17 @@ mergekit and trl images the license text is at
 `/usr/share/licenses/intel-onemkl/LICENSE`.
 In the docling, vllm and lm-eval images, OpenCV carries it for the Integrated
 Performance Primitives in its `LICENSE-3RD-PARTY.txt`.
+
+**Claude Code.** The `claude-code` image contains Claude Code, Anthropic's
+coding agent. It is not open source. Anthropic licenses it under its own terms,
+and your use of it is subject to them:
+<https://code.claude.com/docs/en/legal-and-compliance>. We ship it unmodified,
+as Anthropic publishes it. To use it you sign in with your own Anthropic API key
+or cloud provider credential, and Anthropic or that provider bills you directly.
+
+**GitHub Copilot CLI.** The `copilot-cli` image contains GitHub Copilot CLI. It
+is not open source. GitHub licenses it under the GitHub Copilot CLI License, and
+your use of it is subject to that license; a copy is inside the image at
+`/usr/share/licenses/github-copilot-cli/LICENSE.md`. We ship it unmodified.
+Using GitHub Copilot through it needs your own GitHub account and plan, under
+GitHub's terms.

@@ -296,8 +296,8 @@ images/<name>/README.md         # synced to the Docker Hub page by CI
   pull request builds the same images and reports the tag each would get.
 - **Renovate keeps bases and pins current.** A rebuilt base or a patch release
   merges itself once the image builds; a minor or major release waits for
-  review. A distribution base (`debian`, `ubuntu`, `alpine`, `python`) moves to
-  a new release by hand.
+  review. A distribution or runtime base (`debian`, `ubuntu`, `alpine`,
+  `python`, `node`) moves to a new release by hand.
 - To republish an image unchanged, dispatch "Publish images" with **publish**
   ticked. Unticked, it only syncs the selected images' READMEs.
 

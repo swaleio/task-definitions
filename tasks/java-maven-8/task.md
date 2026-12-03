@@ -7,7 +7,7 @@ inputs:
     required: true
 exec:
   # docker.io/library/maven:3.10.2-eclipse-temurin-8
-  image: docker.io/library/maven@sha256:068078aa87f31dfc58c86659ce00402336d8cef639cbee8113876d5cbb1d27e9
+  image: docker.io/library/maven@sha256:3f420db25d46b8dfca245b45949f5e042ced41d83bd30f8e4fa51ddd6d89f7a3
   args:
     - bash
     - -lc

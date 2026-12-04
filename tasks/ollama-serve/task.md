@@ -9,8 +9,8 @@ inputs:
     description: Directory holding the Ollama model store. Point it at the workspace to share one store across tasks; defaults to the per-task home directory, which is discarded with the runner.
     default: ""
 exec:
-  # docker.io/swaleio/ollama:0.40.19
-  image: docker.io/swaleio/ollama@sha256:488736296369a7af10c7500a025e29874b79c1db4ee6d21433758b7f370e2062
+  # docker.io/swaleio/ollama:0.40.21
+  image: docker.io/swaleio/ollama@sha256:6c663f08cb766e10aba14fe9bd31947ef9845b11c6a35ca70de6d3f3067751a0
   args: []
 ---
 

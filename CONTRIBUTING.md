@@ -152,10 +152,11 @@ the file at `$WORKFLOW_TASK_OUTPUT` (see the container contract). Emitting an
   `${{env.WORKFLOW_STORAGE}}` (e.g. `${{env.WORKFLOW_STORAGE}}/repo`) rather than
   the literal mount path, and MAY target it to share the result with later tasks
   — but the task must not force that prefix.
-- `${{env.*}}` resolves in **workflow** arguments only. A definition's own
-  `exec.args`/`exec.env` resolve against a scope with an empty env, where
-  `${{env.WORKFLOW_STORAGE}}` silently becomes an empty string rather than
-  failing — so a path written that way inside a definition yields `/repo`.
+- `${{env.*}}` resolves in the **workflow** only. A definition's own
+  `exec.args`/`exec.env` resolve its declared inputs and nothing else, and the
+  platform refuses to import a definition whose `exec` reads anything other than
+  `${{inputs.*}}`, `${{env.WORKFLOW_STORAGE}}` included. Take the path as an
+  input instead.
 - An incidental output path the task just needs somewhere to put (e.g. a response
   file) may stay optional with a bare **relative** default (e.g. `response.json`)
   — never a workspace-prefixed default. Note that the consumer can pass an

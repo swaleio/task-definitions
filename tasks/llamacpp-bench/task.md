@@ -1,6 +1,7 @@
 ---
 name: llama.cpp bench
 description: Benchmarks a GGUF model's prompt and generation speed with llama.cpp's llama-bench.
+category: machine-learning
 inputs:
   model:
     description: Absolute path inside the container of the .gguf model file to benchmark, e.g. one swaleio/llamacpp-quantize wrote to the mounted workspace.

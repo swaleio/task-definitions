@@ -1,6 +1,7 @@
 ---
 name: Claude Code
 description: Runs Anthropic's Claude Code once, unattended, on a directory, and returns its final answer.
+category: coding-assistants
 inputs:
   prompt:
     description: The instructions for the agent.

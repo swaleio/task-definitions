@@ -1,6 +1,7 @@
 ---
 name: TRL RLOO
 description: Trains a language model with rewards on its own answers, using TRL RLOO from a config file.
+category: machine-learning
 inputs:
   config:
     description: Absolute path inside the container to the TRL RLOO YAML config. Point it at the mounted workspace (e.g. ${{env.WORKFLOW_STORAGE}}/rloo.yaml) so an earlier task can write it there, or any other container-local path.

@@ -1,6 +1,7 @@
 ---
 name: Hugging Face download
 description: Downloads a model, dataset, or space from the Hugging Face Hub into a caller-chosen directory.
+category: data-transfer
 inputs:
   repo:
     description: The Hugging Face repo id to download, e.g. meta-llama/Llama-3.1-8B-Instruct.

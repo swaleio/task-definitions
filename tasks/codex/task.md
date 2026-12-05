@@ -1,6 +1,7 @@
 ---
 name: Codex CLI
 description: Runs OpenAI's Codex CLI once, unattended, on a directory, and returns its final answer.
+category: coding-assistants
 inputs:
   prompt:
     description: The instructions for the agent.

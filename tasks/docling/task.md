@@ -1,6 +1,7 @@
 ---
 name: Docling convert
 description: Converts PDF, Office, HTML and image documents to Markdown, JSON, HTML or text with Docling.
+category: data-processing
 inputs:
   source:
     description: What to convert — the absolute path of a file or a directory of files inside the container (e.g. on the mounted workspace), or a URL.

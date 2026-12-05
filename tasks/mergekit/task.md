@@ -1,6 +1,7 @@
 ---
 name: mergekit
 description: Merges two or more language models into one with mergekit, from a YAML merge config.
+category: machine-learning
 inputs:
   config:
     description: Absolute path inside the container to the mergekit YAML config. Point it at the mounted workspace (e.g. ${{env.WORKFLOW_STORAGE}}/merge.yaml) so an earlier task can write it there, or any other container-local path.

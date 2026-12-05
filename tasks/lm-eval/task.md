@@ -1,6 +1,7 @@
 ---
 name: LM evaluation harness
 description: Evaluates a model on lm-evaluation-harness benchmarks using the vLLM backend, writing JSON.
+category: machine-learning
 inputs:
   model_dir:
     description: The model to evaluate — the full path of a local model directory such as one fetched by hf-download, or a Hugging Face repo id.

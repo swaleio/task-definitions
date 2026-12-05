@@ -1,6 +1,7 @@
 ---
 name: llama.cpp server
 description: Serves a GGUF model through llama.cpp's OpenAI-compatible server as a long-lived runner task.
+category: machine-learning
 inputs:
   model:
     description: Absolute path inside the container of the .gguf model file to serve, e.g. one swaleio/hf-download or swaleio/llamacpp-quantize placed on the mounted workspace.

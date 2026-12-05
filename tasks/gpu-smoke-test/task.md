@@ -1,6 +1,7 @@
 ---
 name: GPU smoke test
 description: Verifies a GPU compute type end to end and emits the GPU name, VRAM size, and CUDA version.
+category: utilities
 outputs:
   gpu_name:
     description: The CUDA device name reported by torch (e.g. NVIDIA A100-SXM4-80GB).

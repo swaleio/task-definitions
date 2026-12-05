@@ -1,6 +1,7 @@
 ---
 name: Transformers
 description: Runs an arbitrary Python script on a CUDA GPU with torch, transformers, trl, and peft ready.
+category: machine-learning
 inputs:
   script:
     description: The Python program to run. Parameterize it by reading a variable the workflow sets under env (with os.environ), or by interpolating a trusted workflow expression into the program text.

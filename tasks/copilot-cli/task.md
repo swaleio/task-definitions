@@ -1,6 +1,7 @@
 ---
 name: GitHub Copilot CLI
 description: Runs GitHub Copilot CLI once, unattended, on a directory, and returns its final answer.
+category: coding-assistants
 inputs:
   prompt:
     description: The instructions for the agent.

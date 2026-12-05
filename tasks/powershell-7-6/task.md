@@ -1,6 +1,7 @@
 ---
 name: PowerShell 7.6
 description: Runs an arbitrary PowerShell 7.6 (pwsh) script. The escape hatch for anything without a task.
+category: languages
 inputs:
   script:
     description: The PowerShell script to run. Parameterize it by reading a variable the workflow sets under env (with $env), or by interpolating a trusted workflow expression into the script text.

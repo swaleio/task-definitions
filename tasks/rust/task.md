@@ -1,6 +1,7 @@
 ---
 name: Rust
 description: Runs an arbitrary shell script with the current stable Rust toolchain and Cargo available.
+category: languages
 inputs:
   script:
     description: The shell script to run. cargo and rustc are on PATH. Parameterize it by reading a variable the workflow sets under env, or by interpolating a trusted workflow expression into the script text.

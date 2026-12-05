@@ -1,6 +1,7 @@
 ---
 name: llama.cpp perplexity
 description: Measures a GGUF model's perplexity on a text file with llama.cpp's llama-perplexity.
+category: machine-learning
 inputs:
   model:
     description: Absolute path inside the container of the .gguf model file to measure, e.g. one swaleio/llamacpp-quantize wrote to the mounted workspace.

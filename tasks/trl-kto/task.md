@@ -1,6 +1,7 @@
 ---
 name: TRL KTO
 description: Aligns a language model to answers labeled good or bad with TRL KTO from a config file.
+category: machine-learning
 inputs:
   config:
     description: Absolute path inside the container to the TRL KTO YAML config. Point it at the mounted workspace (e.g. ${{env.WORKFLOW_STORAGE}}/kto.yaml) so an earlier task can write it there, or any other container-local path.

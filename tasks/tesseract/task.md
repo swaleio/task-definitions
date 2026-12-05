@@ -1,6 +1,7 @@
 ---
 name: Tesseract OCR
 description: Recognizes the text in scanned page images with Tesseract, as text, searchable PDF, hOCR or TSV.
+category: data-processing
 inputs:
   image:
     description: Absolute path inside the container of the image to read (PNG, JPEG, TIFF, ...), or of a text file listing one image path per line, read as the pages of one document.

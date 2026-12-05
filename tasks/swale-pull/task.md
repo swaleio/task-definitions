@@ -1,6 +1,7 @@
 ---
 name: Swale pull
 description: Pulls the content of a Swale repository into a path you choose.
+category: data-transfer
 inputs:
   target:
     description: "Repository to pull from, as <project>/<repository>[:<tag>]. Without a tag, the latest is pulled."

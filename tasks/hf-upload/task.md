@@ -1,6 +1,7 @@
 ---
 name: HF upload
 description: Uploads a workspace directory to a repository on the Hugging Face Hub.
+category: data-transfer
 inputs:
   repo:
     description: Target repository id on the Hub, as "namespace/name".

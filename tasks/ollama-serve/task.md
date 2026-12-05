@@ -1,6 +1,7 @@
 ---
 name: Ollama serve
 description: Runs an Ollama server as a long-lived runner, pulling the requested model and serving its API.
+category: machine-learning
 inputs:
   model:
     description: The model to pull before the server is considered ready, e.g. llama3.2:3b. Any model the configured Ollama registry serves.

@@ -17,8 +17,24 @@ const ENV_NAME_RE = /^[A-Za-z_][A-Za-z0-9_]*$/;
 const ENV_RESERVED_PREFIXES = ["WORKFLOW_", "INPUT_"];
 const DESCRIPTION_MAX_LENGTH = 100;
 const MAX_FILE_BYTES = 1024 * 1024;
+const CATEGORIES = [
+  "machine-learning",
+  "coding-assistants",
+  "languages",
+  "data-processing",
+  "data-transfer",
+  "media",
+  "utilities",
+];
 
-const TOP_KEYS = new Set(["name", "description", "inputs", "outputs", "exec"]);
+const TOP_KEYS = new Set([
+  "name",
+  "description",
+  "category",
+  "inputs",
+  "outputs",
+  "exec",
+]);
 const EXEC_KEYS = new Set(["image", "args", "env"]);
 const INPUT_KEYS = new Set(["description", "required", "default"]);
 const OUTPUT_KEYS = new Set(["description"]);
@@ -98,6 +114,13 @@ function lintFile(root, path) {
       `${rel}: description must be at most ${DESCRIPTION_MAX_LENGTH} characters ` +
         `(is ${description.length}) — the platform rejects longer descriptions on import`,
     );
+  }
+
+  const category = data.category;
+  if (typeof category !== "string" || category.trim() === "") {
+    errors.push(`${rel}: category is required, one of: ${CATEGORIES.join(", ")}`);
+  } else if (!CATEGORIES.includes(category)) {
+    errors.push(`${rel}: category '${category}' is not one of: ${CATEGORIES.join(", ")}`);
   }
 
   const execBlock = data.exec;

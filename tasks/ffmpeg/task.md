@@ -1,6 +1,7 @@
 ---
 name: FFmpeg
 description: Runs a Bash script with ffmpeg and ffprobe on PATH. Transcode, cut, or turn frames into video.
+category: media
 inputs:
   script:
     description: The Bash script to run; ffmpeg and ffprobe are on PATH. Parameterize it by reading a variable the workflow sets under env, or by interpolating a trusted workflow expression into the script text.

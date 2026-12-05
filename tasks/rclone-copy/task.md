@@ -1,6 +1,7 @@
 ---
 name: Rclone copy
 description: Copies files between cloud/remote storage and the workspace with rclone, via credential inputs.
+category: data-transfer
 inputs:
   source:
     description: Source to copy from. Use `remote:bucket/path` for the configured remote, or a workspace path like `${{env.WORKFLOW_STORAGE}}/data`.

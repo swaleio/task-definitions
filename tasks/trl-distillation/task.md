@@ -1,6 +1,7 @@
 ---
 name: TRL distillation
 description: Distills a larger teacher model into a smaller student with TRL from a config file.
+category: machine-learning
 inputs:
   config:
     description: Absolute path inside the container to the TRL distillation YAML config. Point it at the mounted workspace (e.g. ${{env.WORKFLOW_STORAGE}}/distillation.yaml) so an earlier task can write it there, or any other container-local path.

@@ -64,6 +64,23 @@ description: Clones a Git repository into the workspace over HTTPS, with token a
 - The linter enforces both rules, so an over-long description fails CI rather
   than the import.
 
+### Category
+
+**`category` is required**, right after `description`. It is the kind of task
+Swale Hub files the definition under, and the platform refuses to publish a
+version without one:
+
+```yaml
+name: Git clone
+description: Clones a Git repository into the workspace over HTTPS, with token auth and LFS.
+category: data-transfer
+```
+
+It is one of `machine-learning`, `coding-assistants`, `languages`,
+`data-processing`, `data-transfer`, `media` or `utilities`; the
+[categories table](https://docs.swale.io/reference/task-definition-syntax#categories)
+says what each holds. The linter refuses a missing or unknown category.
+
 ### YAML is snake_case
 
 Field names and identifiers are snake_case: `compute_type`, `entry_point`,

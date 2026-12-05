@@ -1,6 +1,7 @@
 ---
 name: llama.cpp quantize
 description: Quantizes a GGUF model file to a smaller preset (e.g. Q4_K_M) with llama.cpp's llama-quantize.
+category: machine-learning
 inputs:
   input_gguf:
     description: Absolute path inside the container of the source .gguf file, typically the outfile of a llamacpp-convert task. Point it at the mounted workspace (e.g. ${{env.WORKFLOW_STORAGE}}/model-f16.gguf), or any other container-local path.

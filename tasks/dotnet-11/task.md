@@ -1,6 +1,7 @@
 ---
 name: .NET 11
 description: Runs an arbitrary shell script with the .NET 11 SDK available, for build, test, and publish flows.
+category: languages
 inputs:
   script:
     description: The shell script to run. The dotnet CLI is on PATH. Parameterize it by reading a variable the workflow sets under env, or by interpolating a trusted workflow expression into the script text.

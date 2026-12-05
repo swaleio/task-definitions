@@ -1,6 +1,7 @@
 ---
 name: Axolotl merge LoRA
 description: Merges a trained LoRA/QLoRA adapter into its base model with Axolotl, producing standalone weights.
+category: machine-learning
 inputs:
   config:
     description: Absolute path inside the container to the Axolotl config YAML the adapter was trained with. Point it at the mounted workspace (e.g. ${{env.WORKFLOW_STORAGE}}/axolotl.yaml) to reuse the file the training task read, or any other container-local path.

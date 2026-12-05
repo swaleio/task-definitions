@@ -1,6 +1,7 @@
 ---
 name: Swale push
 description: Pushes files from the workspace to a Swale repository.
+category: data-transfer
 inputs:
   target:
     description: "Repository to push to, as <project>/<repository>[:<tag>]. Without a tag, the push is tagged latest."

@@ -1,6 +1,7 @@
 ---
 name: Bash
 description: Runs an arbitrary Bash script. The escape hatch for anything without a dedicated task.
+category: languages
 inputs:
   script:
     description: The Bash script to run. Parameterize it by reading a variable the workflow sets under env, or by interpolating a trusted workflow expression into the script text.

@@ -1,6 +1,7 @@
 ---
 name: Python 3.15
 description: Runs an arbitrary Python 3.15 script. The escape hatch for anything without a dedicated task.
+category: languages
 inputs:
   script:
     description: The Python program to run. Parameterize it by reading a variable the workflow sets under env (with os.environ), or by interpolating a trusted workflow expression into the program text.

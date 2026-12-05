@@ -1,6 +1,7 @@
 ---
 name: TRL DPO
 description: Aligns a language model to preference pairs with TRL DPO (direct preference optimization).
+category: machine-learning
 inputs:
   config:
     description: Absolute path inside the container to the TRL DPO YAML config. Point it at the mounted workspace (e.g. ${{env.WORKFLOW_STORAGE}}/dpo.yaml) so an earlier task can write it there, or any other container-local path.

@@ -1,6 +1,7 @@
 ---
 name: vLLM batch inference
 description: Runs offline batch inference with vLLM over an OpenAI-batch-format JSONL request file.
+category: machine-learning
 inputs:
   input_file:
     description: Absolute path inside the container of the OpenAI-batch-format JSONL request file. Point it at the mounted workspace (e.g. ${{env.WORKFLOW_STORAGE}}/batch/requests.jsonl) where an earlier task wrote it, or any other container-local path.

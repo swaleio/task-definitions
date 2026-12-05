@@ -1,6 +1,7 @@
 ---
 name: Node.js 26
 description: Runs an arbitrary shell script with Node.js 26, npm, and npx available.
+category: languages
 inputs:
   script:
     description: The shell script to run. node, npm, and npx are on PATH. Parameterize it by reading a variable the workflow sets under env, or by interpolating a trusted workflow expression into the script text.

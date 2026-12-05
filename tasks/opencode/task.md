@@ -1,6 +1,7 @@
 ---
 name: OpenCode
 description: Runs OpenCode once, unattended, on a directory, and returns its final answer.
+category: coding-assistants
 inputs:
   prompt:
     description: The instructions for the agent.

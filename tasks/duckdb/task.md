@@ -1,6 +1,7 @@
 ---
 name: DuckDB
 description: Runs SQL with the DuckDB CLI over Parquet, CSV and JSON files, on the workspace or remote.
+category: data-processing
 inputs:
   sql:
     description: The SQL to run, one or more statements separated by semicolons. Results of queries are printed to the task log. Interpolate only trusted workflow expressions into it.

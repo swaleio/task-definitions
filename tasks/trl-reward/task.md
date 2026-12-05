@@ -1,6 +1,7 @@
 ---
 name: TRL reward model
 description: Trains a reward model on preference pairs with TRL from a config file.
+category: machine-learning
 inputs:
   config:
     description: Absolute path inside the container to the TRL reward YAML config. Point it at the mounted workspace (e.g. ${{env.WORKFLOW_STORAGE}}/reward.yaml) so an earlier task can write it there, or any other container-local path.

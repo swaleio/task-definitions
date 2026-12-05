@@ -1,6 +1,7 @@
 ---
 name: Blender 5.2 render
 description: Renders frames of a .blend file with Blender 5.2 LTS in the background, on CPU or on the GPU.
+category: media
 inputs:
   scene:
     description: Absolute path of the .blend file to render, e.g. ${{env.WORKFLOW_STORAGE}}/scene/animation.blend.

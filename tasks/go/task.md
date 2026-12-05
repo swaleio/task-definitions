@@ -1,6 +1,7 @@
 ---
 name: Go
 description: Runs an arbitrary shell script with the current Go toolchain available.
+category: languages
 inputs:
   script:
     description: The shell script to run. go is on PATH. Parameterize it by reading a variable the workflow sets under env, or by interpolating a trusted workflow expression into the script text.

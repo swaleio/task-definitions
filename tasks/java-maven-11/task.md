@@ -1,6 +1,7 @@
 ---
 name: Java 11 Maven
 description: Runs an arbitrary shell script with a Java 11 JDK and Maven, for building and testing Java.
+category: languages
 inputs:
   script:
     description: The shell script to run. A JDK and Maven are on PATH; invoke Maven as `mvn -B`. Parameterize it by reading a variable the workflow sets under env, or by interpolating a trusted workflow expression into the script text.

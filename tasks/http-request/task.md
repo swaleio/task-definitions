@@ -1,6 +1,7 @@
 ---
 name: HTTP request
 description: Makes an HTTP request with curl, writing the response body to a file and emitting the status.
+category: utilities
 inputs:
   url:
     description: The request URL. The public internet is reachable; RFC 1918 and cloud metadata endpoints are blocked.

@@ -1,6 +1,7 @@
 ---
 name: Text Embeddings Inference serve
 description: Serves an embedding or reranker model over HTTP with Text Embeddings Inference, as a runner task.
+category: machine-learning
 inputs:
   model:
     description: Model to serve — a Hugging Face Hub repo id (e.g. BAAI/bge-small-en-v1.5) or a full local directory path inside the container (e.g. a directory produced by swaleio/hf-download). A repo id is downloaded from the Hub at startup; a local path skips the download.

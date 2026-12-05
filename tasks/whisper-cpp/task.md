@@ -1,6 +1,7 @@
 ---
 name: whisper.cpp transcribe
 description: Transcribes an audio file to text, subtitles and JSON with whisper.cpp.
+category: data-processing
 inputs:
   model:
     description: Absolute path inside the container of a whisper.cpp model file (ggml-*.bin), e.g. one swaleio/hf-download fetched from ggerganov/whisper.cpp onto the mounted workspace.

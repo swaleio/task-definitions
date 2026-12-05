@@ -1,6 +1,7 @@
 ---
 name: Axolotl train
 description: Fine-tunes a model with Axolotl (full, LoRA, or QLoRA) from a caller-supplied config YAML.
+category: machine-learning
 inputs:
   config:
     description: Absolute path inside the container to the Axolotl config YAML. Point it at the mounted workspace (e.g. ${{env.WORKFLOW_STORAGE}}/axolotl.yaml) so an earlier task can write it there, or any other container-local path.

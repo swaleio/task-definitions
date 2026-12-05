@@ -1,6 +1,7 @@
 ---
 name: Git clone
 description: Clones a Git repository into the workspace over HTTPS, with optional token auth and Git LFS support.
+category: data-transfer
 inputs:
   repository_url:
     description: HTTPS URL of the repository to clone.

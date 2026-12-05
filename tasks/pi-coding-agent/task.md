@@ -1,6 +1,7 @@
 ---
 name: Pi
 description: Runs Pi, the coding agent, once, unattended, on a directory, and returns its final answer.
+category: coding-assistants
 inputs:
   prompt:
     description: The instructions for the agent.

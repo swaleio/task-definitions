@@ -1,6 +1,7 @@
 ---
 name: TRL GRPO
 description: Trains a language model with rewards on its own answers, using TRL GRPO from a config file.
+category: machine-learning
 inputs:
   config:
     description: Absolute path inside the container to the TRL GRPO YAML config. Point it at the mounted workspace (e.g. ${{env.WORKFLOW_STORAGE}}/grpo.yaml) so an earlier task can write it there, or any other container-local path.

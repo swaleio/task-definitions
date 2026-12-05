@@ -55,9 +55,8 @@ makes the merge faster. The workflow selects the compute type via
 
 Merging re-reads the base model from the Hugging Face Hub, so a gated base
 needs a token here just like during training. This task takes no token input;
-publish it as a **run-level environment variable** instead — an earlier task appends `HF_TOKEN=...` to the file at
-`$WORKFLOW_ENV`, and every later container (including this one) receives it.
-See `swaleio/axolotl-train` for a ready-made snippet.
+set `HF_TOKEN` under the task's `env` in the workflow instead (for example
+`HF_TOKEN: ${{secrets.hf_token}}`), and the Hugging Face libraries pick it up.
 
 ## Example
 

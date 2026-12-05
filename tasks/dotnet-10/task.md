@@ -3,7 +3,7 @@ name: .NET 10
 description: Runs an arbitrary shell script with the .NET 10 SDK available, for build, test, and publish flows.
 inputs:
   script:
-    description: The shell script to run. The dotnet CLI is on PATH. Parameterize it by interpolating a trusted workflow expression into the script text, or by reading a run-level environment variable inside it.
+    description: The shell script to run. The dotnet CLI is on PATH. Parameterize it by reading a variable the workflow sets under env, or by interpolating a trusted workflow expression into the script text.
     required: true
 exec:
   # mcr.microsoft.com/dotnet/sdk:10.0.404
@@ -31,20 +31,21 @@ This task declares only `script`, so there are no extra args to pass — the
 example below passes `script` and nothing else. To feed a value into the script,
 either:
 
+- declare it under the task's `env` in the workflow (for example
+  `RESULT: ${{ tasks.x.outputs.y }}`) and read it inside the script as a
+  variable (`"$RESULT"`), or
 - interpolate a **trusted** workflow expression — `${{ inputs.x }}` or
-  `${{ tasks.x.outputs.y }}` — into the script text before it runs, or
-- read a run-level environment variable inside the script (for example
-  `"$HOME"`).
+  `${{ tasks.x.outputs.y }}` — into the script text before it runs.
 
 Never interpolate an **untrusted** value into the script text: it is executed
 as shell, so an attacker-controlled expression could inject arbitrary commands.
-Keep untrusted data out of the script body.
+Pass it through `env` instead, where the script reads it as data.
 
 ## Inputs
 
 | Input | Required | Default | Description |
 |-------|----------|---------|-------------|
-| `script` | yes | — | Shell script to run with the .NET SDK on `PATH`. Parameterize by interpolating a trusted workflow expression or reading a run-level env var. |
+| `script` | yes | — | Shell script to run with the .NET SDK on `PATH`. Parameterize by reading a variable the workflow sets under `env`, or by interpolating a trusted workflow expression. |
 
 ## Compute
 

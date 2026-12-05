@@ -3,7 +3,7 @@ name: PowerShell 7.6
 description: Runs an arbitrary PowerShell 7.6 (pwsh) script. The escape hatch for anything without a task.
 inputs:
   script:
-    description: The PowerShell script to run. Parameterize it by interpolating a trusted workflow expression into the script text, or by reading a run-level environment variable via $env inside it.
+    description: The PowerShell script to run. Parameterize it by reading a variable the workflow sets under env (with $env), or by interpolating a trusted workflow expression into the script text.
     required: true
 exec:
   # docker.io/swaleio/powershell-7-6:7.6.10
@@ -30,14 +30,15 @@ This task declares only `script`, so there are no extra args to pass — the
 example below passes `script` and nothing else. To feed a value into the script,
 either:
 
+- declare it under the task's `env` in the workflow (for example
+  `RESULT: ${{ tasks.x.outputs.y }}`) and read it inside the script as a
+  variable (`$env:RESULT`), or
 - interpolate a **trusted** workflow expression — `${{ inputs.x }}` or
-  `${{ tasks.x.outputs.y }}` — into the script text before it runs, or
-- read a run-level environment variable inside the script (for example
-  `$env:HOME`).
+  `${{ tasks.x.outputs.y }}` — into the script text before it runs.
 
 Never interpolate an **untrusted** value into the script text: it is executed
 as PowerShell, so an attacker-controlled expression could inject arbitrary
-commands. Keep untrusted data out of the script body.
+commands. Pass it through `env` instead, where the script reads it as data.
 
 ## Telemetry
 
@@ -52,7 +53,7 @@ Swale runtime which sets it in the execution environment.
 
 | Input | Required | Default | Description |
 |-------|----------|---------|-------------|
-| `script` | yes | — | The PowerShell script to run. Parameterize by interpolating a trusted workflow expression or reading a run-level env var via `$env`. |
+| `script` | yes | — | The PowerShell script to run. Parameterize by reading a variable the workflow sets under `env` (with `$env`), or by interpolating a trusted workflow expression. |
 
 ## Compute
 

@@ -3,7 +3,7 @@ name: FFmpeg
 description: Runs a Bash script with ffmpeg and ffprobe on PATH. Transcode, cut, or turn frames into video.
 inputs:
   script:
-    description: The Bash script to run; ffmpeg and ffprobe are on PATH. Parameterize it by interpolating a trusted workflow expression into the script text, or by reading a run-level environment variable inside it.
+    description: The Bash script to run; ffmpeg and ffprobe are on PATH. Parameterize it by reading a variable the workflow sets under env, or by interpolating a trusted workflow expression into the script text.
     required: true
 exec:
   # docker.io/swaleio/ffmpeg:7.1.5
@@ -90,10 +90,12 @@ a frame sequence, split across a `for_each` over frame ranges.
 ## Parameterizing
 
 This task declares only `script`, so there are no extra args to pass. To feed a
-value into the script, interpolate a **trusted** workflow expression —
-`${{ inputs.x }}` or `${{ tasks.x.outputs.y }}` — into the script text, or read a
-run-level environment variable inside it. Never interpolate an **untrusted**
-value into the script text: it is executed as shell.
+value into the script, declare it under the task's `env` in the workflow (for
+example `RESULT: ${{ tasks.x.outputs.y }}`) and read it as a variable
+(`"$RESULT"`), or interpolate a **trusted** workflow expression —
+`${{ inputs.x }}` or `${{ tasks.x.outputs.y }}` — into the script text. Never
+interpolate an **untrusted** value into the script text: it is executed as
+shell. Pass it through `env` instead, where the script reads it as data.
 
 ---
 

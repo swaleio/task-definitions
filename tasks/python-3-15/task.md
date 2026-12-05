@@ -3,7 +3,7 @@ name: Python 3.15
 description: Runs an arbitrary Python 3.15 script. The escape hatch for anything without a dedicated task.
 inputs:
   script:
-    description: The Python program to run. Parameterize it by interpolating a trusted workflow expression into the program text, or by reading a run-level environment variable via os.environ inside it.
+    description: The Python program to run. Parameterize it by reading a variable the workflow sets under env (with os.environ), or by interpolating a trusted workflow expression into the program text.
     required: true
 exec:
   # docker.io/library/python:3.15.2-slim-trixie
@@ -43,20 +43,21 @@ This task declares only `script`, so there are no extra args to pass — the
 example below passes `script` and nothing else. To feed a value into the
 program, either:
 
+- declare it under the task's `env` in the workflow (for example
+  `RESULT: ${{ tasks.x.outputs.y }}`) and read it inside the program as a
+  variable (`os.environ["RESULT"]`), or
 - interpolate a **trusted** workflow expression — `${{ inputs.x }}` or
-  `${{ tasks.x.outputs.y }}` — into the program text before it runs, or
-- read a run-level environment variable inside the program (via `os.environ`,
-  for example `os.environ["HOME"]`).
+  `${{ tasks.x.outputs.y }}` — into the program text before it runs.
 
 Never interpolate an **untrusted** value into the program text: it is executed
 as Python, so an attacker-controlled expression could inject arbitrary code.
-Keep untrusted data out of the program body.
+Pass it through `env` instead, where the program reads it as data.
 
 ## Inputs
 
 | Input | Required | Default | Description |
 |-------|----------|---------|-------------|
-| `script` | yes | — | The Python program to run. Parameterize by interpolating a trusted workflow expression or reading a run-level env var via `os.environ`. |
+| `script` | yes | — | The Python program to run. Parameterize by reading a variable the workflow sets under `env` (with `os.environ`), or by interpolating a trusted workflow expression. |
 
 ## Emitting outputs
 

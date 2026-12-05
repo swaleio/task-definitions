@@ -24,10 +24,10 @@ equally to vendor images (which must already satisfy it) and swale-built images
 - **Free-form (script) tasks** declare only `script`, delivered as `INPUT_SCRIPT`,
   which the image writes to a file and executes. Such a task declares no other
   inputs, so there are no extra `$INPUT_*` values to read: parameterize the script
-  by interpolating a **trusted** workflow expression (`${{…}}`) into it, or by
-  reading a run-level environment variable — never by interpolating an untrusted
-  value into the script text. (For fixed tasks, each declared input arrives as
-  `$INPUT_*`, safe to read as data.)
+  by reading a variable the workflow declares for the task under `env`, or by
+  interpolating a **trusted** workflow expression (`${{…}}`) into it — never by
+  interpolating an untrusted value into the script text. (For fixed tasks, each
+  declared input arrives as `$INPUT_*`, safe to read as data.)
 
 ## Writable paths
 
@@ -88,18 +88,25 @@ hardcoded `$HOME` path forecloses that choice.
 ## Environment
 
 - `WORKFLOW_TASK_OUTPUT` — path of the key=value output file.
-- `WORKFLOW_ENV` — append `key=value` here to publish run-level environment
-  variables to later tasks.
+- `WORKFLOW_ENV` — append `key=value` here to export a value for the rest of the
+  run. Later tasks read it as `${{env.<name>}}` in the workflow; it reaches a
+  later task's container only when that task's workflow declares it under `env`
+  (for example `NAME: ${{env.NAME}}`).
 - `WORKFLOW_STORAGE` — the workspace path (`/mnt/workspace`).
 - `WORKFLOW_TASK_ID` — this task's run id.
 - `HOME` — the writable home directory (`/home/task`).
 
-A definition may also declare its own environment variables under `exec.env` —
-a map of UPPER_SNAKE names to values that may embed `${{inputs.*}}`
-expressions, resolved before injection. These are injected at the **lowest**
-precedence (`exec.env` < `INPUT_*` < run-level environment < the reserved
-variables above, `WORKFLOW_*` and `HOME`, which a definition cannot override),
-and the reserved `WORKFLOW_`/`INPUT_` name prefixes are protected. This is how catalog tasks deliver well-known variables
+The container also gets the variables its workflow declares for the task under
+`env`: on the workflow, on the blocks and `if` or `for_each` tasks around the
+task, or on the task itself. A definition may declare its own environment
+variables under `exec.env` — a map of UPPER_SNAKE names to values that may embed
+`${{inputs.*}}` expressions, resolved before injection. When a name comes from
+more than one source, the precedence is workflow `env` < `exec.env` < `INPUT_*` <
+the reserved variables above (`WORKFLOW_*` and `HOME`, which neither a
+definition nor a workflow can override). An `exec.env` value that resolves to
+the empty string, typically because its input was left out, gives way to the
+workflow's `env` value of the same name. The reserved `WORKFLOW_`/`INPUT_` name
+prefixes are protected. This is how catalog tasks deliver well-known variables
 such as `HF_TOKEN` to the tools they wrap.
 
 ## Networking

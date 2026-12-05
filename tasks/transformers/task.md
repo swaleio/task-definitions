@@ -3,7 +3,7 @@ name: Transformers
 description: Runs an arbitrary Python script on a CUDA GPU with torch, transformers, trl, and peft ready.
 inputs:
   script:
-    description: The Python program to run. Parameterize it by interpolating a trusted workflow expression into the program text, or by reading a run-level environment variable via os.environ inside it.
+    description: The Python program to run. Parameterize it by reading a variable the workflow sets under env (with os.environ), or by interpolating a trusted workflow expression into the program text.
     required: true
 exec:
   # docker.io/swaleio/transformers-gpu:5.24.1-r1
@@ -27,7 +27,7 @@ programs behave exactly as they do in a normal interpreter.
 
 | Input | Required | Default | Description |
 |-------|----------|---------|-------------|
-| `script` | yes | — | The Python program to run. Parameterize by interpolating a trusted workflow expression or reading a run-level env var via `os.environ`. |
+| `script` | yes | — | The Python program to run. Parameterize by reading a variable the workflow sets under `env` (with `os.environ`), or by interpolating a trusted workflow expression. |
 
 ## Compute
 
@@ -76,22 +76,23 @@ This task declares only `script`, so there are no extra args to pass — the
 example passes `script` and nothing else. To feed a value into the program,
 either:
 
+- declare it under the task's `env` in the workflow (for example
+  `RESULT: ${{ tasks.x.outputs.y }}`) and read it inside the program as a
+  variable (`os.environ["RESULT"]`), or
 - interpolate a **trusted** workflow expression — `${{ inputs.x }}` or
-  `${{ tasks.x.outputs.y }}` — into the program text before it runs, or
-- read a run-level environment variable inside the program (via `os.environ`).
+  `${{ tasks.x.outputs.y }}` — into the program text before it runs.
 
 Never interpolate an **untrusted** value into the program text: it is executed
 as Python, so an attacker-controlled expression could inject arbitrary code.
-Keep untrusted data out of the program body.
+Pass it through `env` instead, where the program reads it as data.
 
 ## Gated models and tokens
 
 Because this free-form task declares only `script`, there is no `token` input
 (and no `INPUT_TOKEN` for the image entrypoint to export). To authenticate
-against the Hugging Face Hub for gated or private repos, publish `HF_TOKEN` as
-a run-level environment variable from an earlier task — the platform injects
-run-level env vars into every later container, and the Hugging Face libraries
-pick `HF_TOKEN` up automatically:
+against the Hugging Face Hub for gated or private repos, set `HF_TOKEN` under
+the task's `env` in the workflow, and the Hugging Face libraries pick it up
+automatically:
 
 ```yaml
 name: Transformers - Gated models and tokens
@@ -101,21 +102,15 @@ entry_point: main
 blocks:
   main:
     tasks:
-      publish_token:
-        name: Publish HF token
-        uses: swaleio/bash
-        args:
-          script: |
-            printf 'HF_TOKEN=%s\n' '${{secrets.hf_token}}' >> "$WORKFLOW_ENV"
       generate:
         name: Generate
         uses: swaleio/transformers
         compute_type: a100-1   # any GPU compute type whose VRAM fits the model
-        start_on:
-          - publish_token
+        env:
+          HF_TOKEN: ${{secrets.hf_token}}
         args:
           script: |
-            # HF_TOKEN is now in the environment; load a gated model as usual.
+            # HF_TOKEN is in the environment; load a gated model as usual.
             ...
 ```
 

@@ -92,12 +92,13 @@ exec:
 - `env` is a map of environment variables injected into the container. Names
   are **UPPER_SNAKE**, used verbatim, and must match
   `^[A-Za-z_][A-Za-z0-9_]*$`; the `WORKFLOW_` and `INPUT_` prefixes are
-  reserved. Values may embed `${{inputs.*}}` expressions. `exec.env` is
-  injected at the **lowest** precedence:
-  `exec.env` < `INPUT_*` < run-level env < reserved `WORKFLOW_*` variables
-  (which cannot be overridden).
+  reserved. Values may embed `${{inputs.*}}` expressions. `exec.env` sits above
+  the workflow's own `env` and below everything else:
+  workflow `env` < `exec.env` < `INPUT_*` < reserved `WORKFLOW_*` variables and
+  `HOME` (which cannot be overridden).
 - **Empty-string caveat**: an `env` value referencing an omitted optional input
-  resolves to the empty string — the variable **is set**, just empty. That is
+  resolves to the empty string — the variable **is set**, just empty, unless the
+  workflow's `env` sets the same name, which then takes its place. That is
   fine for tokens the tool treats as absent-when-empty (e.g. `HF_TOKEN`), and
   wrong for path-like variables (e.g. `HF_HOME`), where a set-but-empty value
   breaks path resolution — those belong in a wrapper conditional that sets the
@@ -185,10 +186,10 @@ Keep the section short — it is a scannable label, not an essay.
 - **Free-form** — a per-runtime escape hatch (`bash`, `powershell-7-6`,
   `python-3-13`, …) that takes a single multiline `script` input, writes it to a file, and
   executes it. A free-form task declares **only** `script` (and no outputs), so
-  there are no extra `$INPUT_*` values. Parameterize it by interpolating a
-  **trusted** workflow expression (`${{inputs.x}}`, `${{tasks.x.outputs.y}}`) into
-  the script, or by reading a run-level environment variable — never interpolate
-  an untrusted value into the script text.
+  there are no extra `$INPUT_*` values. Parameterize it by reading a variable the
+  workflow declares for the task under `env`, or by interpolating a **trusted**
+  workflow expression (`${{inputs.x}}`, `${{tasks.x.outputs.y}}`) into the
+  script — never interpolate an untrusted value into the script text.
 - A free-form wrapper **starts in `$WORKFLOW_TASK_STORAGE`** before running the
   script. A vendor image usually sets no working directory, which leaves the
   script in `/` — read-only on the platform — so a relative path such as `out/`

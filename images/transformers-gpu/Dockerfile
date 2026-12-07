@@ -10,11 +10,23 @@ RUN pip install --no-cache-dir --break-system-packages -r /tmp/requirements.txt 
  && rm /tmp/requirements.txt \
  && (userdel --remove ubuntu || true) && useradd --create-home --uid 1000 swale
 
+# python-etcd ships no license file in its package, so the image carries the
+# project's license, taken from its repository.
+# PyTorch has Intel's Math Kernel Library built in but ships no license text for
+# it, so the image also carries Intel's, taken unchanged from Intel's mkl
+# package at the version PyTorch reports.
+COPY third-party-licenses/ /usr/share/licenses/
+
 # The Hub cache stays at its default under the user's home; the image does not
 # force a location.
 
 # TRL reports every training run to huggingface.co unless this is set.
 ENV HF_HUB_DISABLE_TELEMETRY=1
+
+# Transformers otherwise downloads compute kernels from the Hugging Face Hub
+# when it loads a model, code that no pin in this image covers. A run can set
+# USE_HUB_KERNELS=YES to use them.
+ENV USE_HUB_KERNELS=NO
 
 # No ENTRYPOINT: the PyTorch base leaves it unset, so a task definition's
 # exec.args are the full command line (e.g. `trl sft --config <path>` or

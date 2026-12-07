@@ -23,6 +23,11 @@ COPY third-party-licenses/ /usr/share/licenses/
 # TRL reports every training run to huggingface.co unless this is set.
 ENV HF_HUB_DISABLE_TELEMETRY=1
 
+# Transformers otherwise downloads compute kernels from the Hugging Face Hub
+# when it loads a model, code that no pin in this image covers. A run can set
+# USE_HUB_KERNELS=YES to use them.
+ENV USE_HUB_KERNELS=NO
+
 # No ENTRYPOINT: the PyTorch base leaves it unset, so a task definition's
 # exec.args are the full command line (`trl sft --config <path>`).
 

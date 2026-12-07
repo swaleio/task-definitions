@@ -2,7 +2,7 @@ FROM node:24-trixie-slim@sha256:83079001d4ca6bf276035aa1c7b819b9542fc87a858a4fdc
 
 # GitHub Copilot CLI from GitHub's npm package, installed unmodified.
 # renovate: datasource=npm depName=@github/copilot
-ARG COPILOT_VERSION=1.0.119
+ARG COPILOT_VERSION=1.0.122
 
 # git and ripgrep are what the assistant uses to read and search a repository.
 # Nothing else is installed: building and testing the code is a later task's

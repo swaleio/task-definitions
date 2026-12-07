@@ -13,8 +13,8 @@ inputs:
     description: Tokens generated per text-generation test. Defaults to 128, as llama-bench does.
     default: "128"
 exec:
-  # ghcr.io/ggml-org/llama.cpp:full-cuda13-b12855
-  image: ghcr.io/ggml-org/llama.cpp@sha256:07798987d96bcdc082656662aa6603b76498f5816ae0cf68290658bc11d416e3
+  # ghcr.io/ggml-org/llama.cpp:full-cuda13-b13043
+  image: ghcr.io/ggml-org/llama.cpp@sha256:188be85dc170f9179773600383daccb3fb3c5c0f3dbed23887cdc205a99eaf91
   args:
     - "--bench"
     - "--model"

@@ -6,7 +6,7 @@ implementation of OpenAI's Whisper speech recognition, so a workflow can
 transcribe audio on a GPU or a CPU compute type. whisper.cpp's own registry
 publishes images only under moving tags, none of which names a release.
 
-- **Base:** NVIDIA's CUDA 13.0 runtime image (`nvidia/cuda`, Ubuntu 24.04);
+- **Base:** NVIDIA's CUDA 13 runtime image (`nvidia/cuda`, Ubuntu 24.04);
   the build stage compiles on the matching CUDA development image
 - **Installed:** `whisper-cli` and whisper.cpp's other tools in
   `/opt/whisper.cpp/bin`, on `PATH`; no model

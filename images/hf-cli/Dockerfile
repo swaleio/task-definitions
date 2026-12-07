@@ -8,6 +8,11 @@ RUN pip install --no-cache-dir -r /tmp/requirements.txt \
 COPY entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod +x /usr/local/bin/entrypoint.sh
 
+# The CLI reports usage to huggingface.co, and checks for a newer version and
+# prints a hint about it in every task's log, unless these are set.
+ENV HF_HUB_DISABLE_TELEMETRY=1 \
+    HF_HUB_DISABLE_UPDATE_CHECK=1
+
 # The Hub cache stays at its default under the home directory, which the
 # platform mounts writable and per-task. Downloaded models go wherever the
 # caller's `dest` points, so nothing another task needs lives in the cache.

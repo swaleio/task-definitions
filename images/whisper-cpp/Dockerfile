@@ -1,6 +1,5 @@
 # whisper.cpp publishes no image tagged by release, so this one compiles a
-# release from source. Both stages use the CUDA 13.0 line, which Swale's GPU
-# nodes run.
+# release from source. Both stages use the same CUDA line.
 FROM nvidia/cuda:13.5.0-devel-ubuntu24.04@sha256:d3fa71793540a2b76ab227ee00016e754da2758b7a51b49bc8a72543af5a8bc2 AS build
 
 # renovate: datasource=github-releases depName=ggml-org/whisper.cpp

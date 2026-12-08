@@ -145,7 +145,7 @@ and by pulling or using one of these images you accept it. Among other things,
 it allows using and redistributing the libraries only without modification,
 does not allow reverse engineering them, and says they are not intended for
 systems in which a failure may cause injury or death. In the axolotl, docling,
-mergekit and trl images the license text is at
+mergekit, transformers-gpu and trl images the license text is at
 `/usr/share/licenses/intel-onemkl/LICENSE`.
 In the docling, vllm and lm-eval images, OpenCV carries it for the Integrated
 Performance Primitives in its `LICENSE-3RD-PARTY.txt`.

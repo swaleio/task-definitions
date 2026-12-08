@@ -71,7 +71,9 @@ Transformers is Apache-2.0-licensed.
 This image also contains software from other projects, each under its own
 license. The license texts those projects ship are inside the image:
 `/usr/share/doc/<package>/copyright` for Ubuntu packages and the `*.dist-info`
-directory of each Python package. Source code for its GPL and LGPL components:
+directory of each Python package. `/usr/share/licenses` adds that of
+python-etcd, whose package ships none, and Intel's for the Math Kernel Library
+built into PyTorch. Source code for its GPL and LGPL components:
 
 - Ubuntu packages:
   `https://launchpad.net/ubuntu/+source/<source-package>/<version>`

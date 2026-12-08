@@ -57,6 +57,12 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the authoring rules, the two task
 forms (fixed vs free-form), and the container contract. CI enforces the schema,
 digest-pinning, and naming on every pull request.
 
+## Feedback
+
+Report a problem with a task definition, or ask for a new one, in
+[swaleio/feedback](https://github.com/swaleio/feedback), and ask questions in
+[Discussions](https://github.com/orgs/swaleio/discussions).
+
 ## Third-party software
 
 The images built from this repository contain software from other projects: the

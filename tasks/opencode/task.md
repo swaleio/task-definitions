@@ -31,8 +31,8 @@ outputs:
   result:
     description: The agent's final answer, as a JSON string.
 exec:
-  # docker.io/swaleio/opencode:2.4.3
-  image: docker.io/swaleio/opencode@sha256:82bbb12985a00d3e6e7e26098f830fc143e18b49f5f4c67a1a8786c38a87e490
+  # docker.io/swaleio/opencode:2.4.6
+  image: docker.io/swaleio/opencode@sha256:4afb63a953db17297aec83f7adabb7c14b799fa9d9ecc663c6b0fb6194511268
   args: []
 ---
 

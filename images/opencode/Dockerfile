@@ -4,7 +4,7 @@ FROM node:24-trixie-slim@sha256:83079001d4ca6bf276035aa1c7b819b9542fc87a858a4fdc
 # OpenCode's main package pulls in every Linux build, four times the size, and
 # keeps one of them.
 # renovate: datasource=npm depName=@opencode/cli-linux-x64
-ARG OPENCODE_VERSION=2.4.3
+ARG OPENCODE_VERSION=2.4.6
 
 # git and ripgrep are what the assistant uses to read and search a repository.
 # Nothing else is installed: building and testing the code is a later task's

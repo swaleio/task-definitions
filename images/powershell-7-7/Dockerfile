@@ -6,7 +6,7 @@ FROM debian:13-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0
 # fetched over HTTPS and must match the fingerprint below before apt trusts
 # anything it signs. Renovate moves POWERSHELL_VERSION within the 7.7 line.
 # renovate: datasource=deb depName=powershell registryUrl=https://packages.microsoft.com/debian/13/prod?suite=trixie&components=main&binaryArch=amd64
-ARG POWERSHELL_VERSION=7.7.0-1.deb
+ARG POWERSHELL_VERSION=7.7.1-1.deb
 
 RUN apt-get update \
  && apt-get install -y --no-install-recommends ca-certificates curl gpg \

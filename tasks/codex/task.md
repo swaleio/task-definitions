@@ -31,8 +31,8 @@ outputs:
   result:
     description: The agent's final answer, as a JSON string.
 exec:
-  # docker.io/swaleio/codex:0.173.0
-  image: docker.io/swaleio/codex@sha256:cdc4b2a41e22502850c79c6eeea1d9212846278c49771efc1e5a3644e268f3e7
+  # docker.io/swaleio/codex:0.174.0
+  image: docker.io/swaleio/codex@sha256:a0c1fab2926094dad97bbf910c6e5b863fc87974ff613a980b2fe77c1a4c2a63
   args: []
 ---
 

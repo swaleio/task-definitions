@@ -7,8 +7,8 @@ inputs:
     description: The Python program to run. Parameterize it by reading a variable the workflow sets under env (with os.environ), or by interpolating a trusted workflow expression into the program text.
     required: true
 exec:
-  # docker.io/library/python:3.15.2-slim-trixie
-  image: docker.io/library/python@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e
+  # docker.io/library/python:3.15.3-slim-trixie
+  image: docker.io/library/python@sha256:3d798c82cc312c95993cb79b1b22b02c838fc5fa6f43beb5cffe75d067cadc4e
   args:
     - bash
     - -lc

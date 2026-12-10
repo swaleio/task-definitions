@@ -7,8 +7,8 @@ inputs:
     description: The shell script to run. go is on PATH. Parameterize it by reading a variable the workflow sets under env, or by interpolating a trusted workflow expression into the script text.
     required: true
 exec:
-  # docker.io/library/golang:1.27.4-trixie
-  image: docker.io/library/golang@sha256:0265811751813d84b20ece57dc7af6c2f9832595c5e8dc3d138f05aca9f9bf28
+  # docker.io/library/golang:1.27.5-trixie
+  image: docker.io/library/golang@sha256:523e75d7317f946a01ec5c2be132f9b54a7440a23c82cc1c05410652921e8001
   args:
     - bash
     - -c

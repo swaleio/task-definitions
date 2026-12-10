@@ -7,8 +7,8 @@ inputs:
     description: The shell script to run. node, npm, and npx are on PATH. Parameterize it by reading a variable the workflow sets under env, or by interpolating a trusted workflow expression into the script text.
     required: true
 exec:
-  # docker.io/library/node:26.14.0-trixie-slim
-  image: docker.io/library/node@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389
+  # docker.io/library/node:26.15.0-trixie-slim
+  image: docker.io/library/node@sha256:d1bc497dd8ceb2b022365a924f667bca16d1cfe64079911ede70f426a8346818
   args:
     - bash
     - -lc

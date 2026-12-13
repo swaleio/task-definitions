@@ -28,8 +28,8 @@ outputs:
   result:
     description: The agent's final answer, as a JSON string.
 exec:
-  # docker.io/swaleio/gemini-cli:0.72.0
-  image: docker.io/swaleio/gemini-cli@sha256:cb171daf8ba139826ed23480c1fd4ec3b7a27acc87a751678e85bfef0b7749cf
+  # docker.io/swaleio/gemini-cli:0.72.0-r1
+  image: docker.io/swaleio/gemini-cli@sha256:9f80f46a4b8b1bf97bb4eb06c6ee898b2b019cecdb42ee0e01b7492289f4034c
   args: []
 ---
 

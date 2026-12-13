@@ -31,8 +31,8 @@ inputs:
     description: Extra rclone flags appended to the copy command, split on whitespace (e.g. "--s3-region eu-west-1 --transfers 8"). Also how SFTP/HTTP connection details are supplied — see below.
     default: ""
 exec:
-  # docker.io/swaleio/rclone:1.76.0
-  image: docker.io/swaleio/rclone@sha256:4e7d800fb1e07cdafcacc47e69d786167b54bb96940c8b7415c55cf431eeb2fc
+  # docker.io/swaleio/rclone:1.76.1
+  image: docker.io/swaleio/rclone@sha256:d036d0221c910e3c9ab84787cabf66834848fe23dd4776ba3fc1f29243248372
   args: []
 ---
 

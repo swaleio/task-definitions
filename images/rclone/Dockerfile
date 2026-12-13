@@ -1,4 +1,4 @@
-FROM rclone/rclone:1.76.0@sha256:7cbeec24a44f206067597c0368be4de90ae19a64d5113c7d1938bd737a81e466
+FROM rclone/rclone:1.76.1@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134
 
 # The base image's ENTRYPOINT is the `rclone` binary itself. Override it with a
 # thin wrapper that maps task inputs to rclone's remote-config env vars before

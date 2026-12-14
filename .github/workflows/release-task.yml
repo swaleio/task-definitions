@@ -20,6 +20,8 @@ jobs:
   release:
     name: Release ${{ github.ref_name }}
     runs-on: ubuntu-latest
+    # The platform token is only in this environment, which only release tags can use.
+    environment: swale-hub
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
 

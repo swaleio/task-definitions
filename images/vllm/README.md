@@ -1,8 +1,9 @@
 # vllm
 
-Swale-built image backing the `vllm-batch` task definition. It is the official
-[vLLM](https://docs.vllm.ai) image with its server entrypoint reset, so a
-workflow can run offline batch inference on a GPU.
+Swale-built image backing the `vllm-batch` and `vllm-serve` task definitions.
+It is the official [vLLM](https://docs.vllm.ai) image with its server
+entrypoint reset, so a workflow can run offline batch inference or serve a
+model on a GPU, with extra vLLM flags in either case.
 
 - **Base:** the official `vllm/vllm-openai` image (CUDA 13.0, Ubuntu 24.04),
   whose tag is the vLLM version
@@ -15,9 +16,9 @@ workflow can run offline batch inference on a GPU.
 The base image's ENTRYPOINT launches the OpenAI-compatible API server; this
 image **resets it to empty** (`ENTRYPOINT []`), so a task definition's
 `exec.args` form the **full** command line. `vllm-batch` passes
-`["bash", "-c", "set -f; exec vllm run-batch ..."]`, so the shell can split its
-`flags` input into separate engine flags. The `vllm-serve` task runs a server,
-so it uses the official image directly.
+`["bash", "-c", "set -f; exec vllm run-batch ..."]` and `vllm-serve` passes
+`["bash", "-c", "set -f; exec vllm serve ..."]`, so the shell can split each
+one's `flags` input into separate vLLM flags.
 
 Hugging Face authentication is not the image's job: a definition that needs it
 maps its `token` input to `HF_TOKEN` via its own `exec.env` (an omitted token
@@ -26,8 +27,9 @@ token).
 
 ## Outputs
 
-The `vllm-batch` task declares no outputs — results are written to a
-caller-supplied file path — so nothing is appended to `$WORKFLOW_TASK_OUTPUT`.
+Neither task declares outputs: `vllm-batch` writes its results to a
+caller-supplied file path and `vllm-serve` answers over HTTP, so nothing is
+appended to `$WORKFLOW_TASK_OUTPUT`.
 
 ## Shared memory
 

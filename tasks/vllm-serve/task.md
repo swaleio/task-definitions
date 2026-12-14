@@ -12,26 +12,27 @@ inputs:
   token:
     description: Hugging Face access token for gated or private Hub models (pass a secret). Omit for public models or local model directories.
     default: ""
+  flags:
+    description: Extra vLLM engine and server flags, added after the task's own and split on whitespace (e.g. "--max-model-len 16384 --served-model-name llama"). Omit to run on vLLM's defaults.
+    default: ""
 exec:
-  # docker.io/vllm/vllm-openai:v0.34.0
-  image: docker.io/vllm/vllm-openai@sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18df8ad1ce1
+  # docker.io/swaleio/vllm:0.34.0
+  image: docker.io/swaleio/vllm@sha256:5f8478afb521dafcb5d2255e9c4bd742fd34322ee5a6da29094e65cce673fbbb
   env:
     HF_TOKEN: ${{inputs.token}}
   args:
-    - "--model"
-    - ${{inputs.model}}
-    - "--port"
-    - ${{inputs.port}}
+    - bash
+    - -c
+    - 'set -f; exec vllm serve --model "$INPUT_MODEL" --port "$INPUT_PORT" $INPUT_FLAGS'
 ---
 
 # vLLM serve
 
 Starts vLLM's OpenAI-compatible API server (`/v1/chat/completions`,
-`/v1/completions`, `/v1/models`) on the vendor `vllm/vllm-openai` image, used
-as-is: the image's entrypoint **is** the server, so `exec.args` are server
-flags only. `model` accepts either a Hugging Face repo id (downloaded from the
-Hub when the server starts) or a full local directory path — point it at a
-directory fetched by `swaleio/hf-download` to skip the Hub download entirely.
+`/v1/completions`, `/v1/models`) with `vllm serve`. `model` accepts either a
+Hugging Face repo id (downloaded from the Hub when the server starts) or a full
+local directory path — point it at a directory fetched by `swaleio/hf-download`
+to skip the Hub download entirely.
 
 This is a **runner** task: it serves requests indefinitely and never exits on
 its own. Its lifetime is bounded by its own `terminate_on` list — the platform
@@ -45,6 +46,7 @@ starts this task without wiring `terminate_on` never finishes.
 | `model` | yes | — | Hub repo id (e.g. `meta-llama/Llama-3.1-8B-Instruct`) or a full local model directory path (e.g. `${{env.WORKFLOW_STORAGE}}/llama` from `swaleio/hf-download`). A local path skips the Hub download. |
 | `port` | no | `8000` | Port the server listens on. Consumers combine it with the runner's ip-address, so every consumer URL must use the same port. |
 | `token` | no | — | HF access token for gated/private Hub models (pass a secret); delivered to the server as `HF_TOKEN` via the definition's `exec.env`. Unneeded for public models or local directories. |
+| `flags` | no | — | Extra vLLM engine and server flags, split on whitespace; see [Engine and server flags](#engine-and-server-flags). |
 
 ## Outputs
 
@@ -55,10 +57,11 @@ server's responses over HTTP instead.
 ## Compute
 
 **GPU required.** Rough VRAM guidance for bf16/fp16 weights plus KV cache:
-7–8B models want a 24 GB-class GPU, 13B-class models want 40 GB, and 70B-class
-models want 80 GB-class hardware (or multiple GPUs). The workflow selects the
-compute type via `compute_type`; on a CPU compute type the task does not fail
-at submission — it fails at runtime with CUDA errors when vLLM finds no GPU.
+7–8B models want a 24 GB-class GPU and 13B-class models want 40 GB. Each GPU
+compute type has a single GPU, so a 70B-class model, about 140 GB in bf16, fits
+only quantized. The workflow selects the compute type via `compute_type`; on a
+CPU compute type the task does not fail at submission — it fails at runtime
+with CUDA errors when vLLM finds no GPU.
 
 ## Runner lifecycle and consumers
 
@@ -86,6 +89,41 @@ delivers it to the server as `HF_TOKEN` (an omitted token resolves to an empty
 value, which the Hugging Face stack treats as no token). Alternatively, fetch
 the gated model with `swaleio/hf-download` and pass the local directory as
 `model` — then the server never touches the Hub at all.
+
+## Engine and server flags
+
+`flags` adds vLLM flags after the task's own, so the task runs
+`vllm serve --model <model> --port <port> <flags>`. Use it for a model whose
+vLLM recipe starts the server with flags, to tune the engine, for example with
+`--max-model-len` or `--gpu-memory-utilization`, or to change what the server
+calls the model. Without it, the server runs on vLLM's defaults.
+
+- The value is split on whitespace (spaces, tabs and newlines) and goes through
+  no other shell processing, so quotes and wildcards reach vLLM as typed. Write
+  a JSON value without spaces (`--limit-mm-per-prompt {"image":2}`) or in
+  vLLM's dotted form (`--limit-mm-per-prompt.image 2`).
+- Set the model and the port through their inputs, not as flags.
+- A flag that needs more than one GPU, such as `--tensor-parallel-size 2`,
+  makes the task fail.
+- A recipe's flags can name something the task's vLLM version no longer has,
+  so check them against that version: the task's version is the vLLM version
+  it runs.
+
+A model served from a local directory is named by its path. To give it a
+shorter name, pass `--served-model-name`, and use that name as the `model` field
+of each request:
+
+```yaml
+      serve:
+        name: Serve model
+        uses: swaleio/vllm-serve
+        compute_type: a100-1
+        start_on: [weights]
+        terminate_on: [generate]
+        args:
+          model: ${{tasks.weights.outputs.path}}
+          flags: "--served-model-name llama"
+```
 
 ## Example
 

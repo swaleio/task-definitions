@@ -70,7 +70,9 @@ Which credential inputs you set depends on `remote_type`:
 For SFTP and HTTP, supply the non-secret connection details as backend flags
 through `flags` (e.g. `--sftp-host files.example.com --sftp-user alice`).
 Backend-specific tuning for any remote — region, endpoint, chunk size,
-concurrency — also goes through `flags`.
+concurrency — also goes through `flags`. The value is split on whitespace and
+goes through no other shell processing, so write a filter such as
+`--include *.csv` without quotes: quotes reach rclone as typed.
 
 ## Inputs
 

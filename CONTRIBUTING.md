@@ -77,7 +77,7 @@ category: data-transfer
 ```
 
 It is one of `machine-learning`, `coding-assistants`, `languages`,
-`data-processing`, `data-transfer`, `media` or `utilities`; the
+`data-processing`, `data-transfer`, `media`, `science` or `utilities`; the
 [categories table](https://docs.swale.io/reference/task-definition-syntax#categories)
 says what each holds. The linter refuses a missing or unknown category.
 

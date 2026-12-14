@@ -9,8 +9,8 @@ RUN (userdel --remove ubuntu || true) && useradd --create-home --uid 1000 swale
 RUN python3 -c "import importlib.metadata as m; print(m.version('vllm').split('+')[0])" > /usr/share/swale-image-version
 
 # The base image's ENTRYPOINT launches the OpenAI-compatible API server. Reset
-# it to empty so a task definition's exec.args form the full command line
-# (`vllm run-batch ...`).
+# it to empty so the container's arguments form the full command line, which
+# can start any vllm command.
 USER swale
 WORKDIR /mnt/workspace
 ENTRYPOINT []
@@ -22,7 +22,7 @@ ENTRYPOINT []
 # The description also becomes the Docker Hub short description, which the
 # registry does not read from labels at all.
 LABEL org.opencontainers.image.title="vLLM"
-LABEL org.opencontainers.image.description="vLLM offline batch inference for Swale GPU tasks. Backs the vllm-batch task."
+LABEL org.opencontainers.image.description="vLLM, with its server entrypoint reset, for Swale GPU tasks."
 LABEL org.opencontainers.image.source="https://github.com/swaleio/task-definitions"
 LABEL org.opencontainers.image.documentation="https://github.com/swaleio/task-definitions/blob/main/images/vllm/README.md"
 LABEL org.opencontainers.image.licenses="Apache-2.0"

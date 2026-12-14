@@ -55,8 +55,8 @@ same path to the next task.
 ## Compute
 
 **CPU.** DuckDB runs a query on several threads and spills to task storage
-when memory runs out, so a larger CPU compute type, up to `cpu-16`, speeds up
-large datasets.
+when memory runs out, so a CPU compute type with more vCPUs and memory speeds
+up large datasets.
 
 ## Example
 

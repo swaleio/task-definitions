@@ -60,7 +60,7 @@ ENTRYPOINT ["/opt/axolotl/entrypoint.sh"]
 # The description also becomes the Docker Hub short description, which the
 # registry does not read from labels at all.
 LABEL org.opencontainers.image.title="Axolotl"
-LABEL org.opencontainers.image.description="Axolotl fine-tuning for Swale GPU tasks. Backs the axolotl-train and axolotl-merge-lora tasks."
+LABEL org.opencontainers.image.description="Axolotl fine-tuning for Swale GPU tasks."
 LABEL org.opencontainers.image.source="https://github.com/swaleio/task-definitions"
 LABEL org.opencontainers.image.documentation="https://github.com/swaleio/task-definitions/blob/main/images/axolotl/README.md"
 LABEL org.opencontainers.image.licenses="Apache-2.0"

@@ -1,7 +1,7 @@
 # swaleio/rclone
 
-A thin wrapper around [rclone](https://rclone.org) that backs the `rclone-copy`
-task. It configures a single rclone remote named **`remote`** from task inputs
+A thin wrapper around [rclone](https://rclone.org). It configures a single
+rclone remote named **`remote`** from task inputs
 and runs `rclone copy <source> <dest>`.
 
 ## The remote model

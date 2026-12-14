@@ -1,6 +1,6 @@
 # ollama
 
-Swale-built image backing the **`ollama-serve`** runner task. It wraps the
+Swale-built image that wraps the
 [Ollama](https://ollama.com) server so a workflow can stand up a model-serving
 API that other tasks in the run call over HTTP — Ollama's native API
 (`/api/generate`, `/api/chat`, `/api/tags`, …) and its OpenAI-compatible
@@ -16,12 +16,12 @@ endpoints (`/v1/chat/completions`, …) are both served on port `11434`.
 
 ## Invocation
 
-The `ollama-serve` task passes **no `args`** — the wrapper is driven entirely by
+The wrapper takes **no arguments** — it is driven entirely by
 `INPUT_*` environment variables (injected by the platform from task inputs):
 
 | Input env | Required | Purpose |
 |-----------|----------|---------|
-| `INPUT_MODEL` | yes (required task input) | Model to `ollama pull` once the server answers, e.g. `llama3.2:3b`. |
+| `INPUT_MODEL` | no | Model to `ollama pull` once the server answers, e.g. `llama3.2:3b`. With none, nothing is pulled. |
 | `INPUT_MODELS_PATH` | no | Exported as `OLLAMA_MODELS` when non-empty, moving the model store off the per-task home directory. |
 
 ## Lifecycle
@@ -32,8 +32,7 @@ The `ollama-serve` task passes **no `args`** — the wrapper is driven entirely 
 3. It pulls `INPUT_MODEL`. The pull necessarily happens **after** the server is
    answering (`ollama pull` talks to the running server), so `/api/tags` can
    return `200` while a multi-gigabyte pull is still in flight — consumers that
-   need the model loaded should gate on its presence, not just on a `200` (see
-   the `ollama-serve` task docs).
+   need the model loaded should gate on its presence, not just on a `200`.
 4. It waits on the server process for the runner's lifetime, forwarding
    `SIGTERM` so `terminate_on` teardown is clean.
 

@@ -1,6 +1,6 @@
 # mergekit
 
-Swale-built image backing the `mergekit` task definition. It installs
+Swale-built image that installs
 [mergekit](https://github.com/arcee-ai/mergekit), the model-merging toolkit, and
 the Hugging Face stack it loads models with, on top of the official PyTorch CUDA
 runtime, so a workflow can merge models from a YAML config without a build
@@ -16,9 +16,9 @@ step.
 
 ## Invocation
 
-The image declares **no entrypoint**, so a task definition's `exec.args` are the
-**full** command line: `["mergekit-yaml", "<config>", "<output_dir>",
-"--device", "cpu"]`. The image also has mergekit's other commands on `PATH`,
+The image declares **no entrypoint**, so the container's arguments are the
+**full** command line, such as `mergekit-yaml <config> <output_dir> --device cpu`.
+The image also has mergekit's other commands on `PATH`,
 such as `mergekit-moe` and `mergekit-extract-lora`.
 
 ## Compute

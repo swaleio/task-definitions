@@ -42,7 +42,7 @@ ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
 # The description also becomes the Docker Hub short description, which the
 # registry does not read from labels at all.
 LABEL org.opencontainers.image.title="Pi"
-LABEL org.opencontainers.image.description="Pi, the coding agent, run unattended in Swale workflows. Backs the pi-coding-agent task."
+LABEL org.opencontainers.image.description="Pi, the coding agent, run unattended in Swale workflows."
 LABEL org.opencontainers.image.source="https://github.com/swaleio/task-definitions"
 LABEL org.opencontainers.image.documentation="https://github.com/swaleio/task-definitions/blob/main/images/pi-coding-agent/README.md"
 LABEL org.opencontainers.image.licenses="MIT"

@@ -1,6 +1,6 @@
 # powershell-7-6
 
-Swale-built image backing the `powershell-7-6` task definition: PowerShell 7.6
+Swale-built image: PowerShell 7.6
 LTS, installed from Microsoft's signed package repository for Debian 13.
 Microsoft no longer publishes PowerShell container images; it ships PowerShell
 inside its .NET SDK image instead, whose tag names the SDK rather than
@@ -11,8 +11,8 @@ PowerShell.
   signing key must match a pinned fingerprint before anything it signs is
   trusted. Its version stays on the 7.6 line.
 - **User:** non-root `swale` (uid 1000)
-- **No ENTRYPOINT:** the task's `exec.args` are the full command line
-  (`pwsh -NoLogo -NoProfile -Command ...`), with `pwsh` on `PATH`
+- **No ENTRYPOINT:** the container's arguments are the full command line,
+  with `pwsh` on `PATH`
 - **`WORKDIR /mnt/workspace`**
 
 ## Tags

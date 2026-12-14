@@ -36,7 +36,7 @@ ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
 # The description also becomes the Docker Hub short description, which the
 # registry does not read from labels at all.
 LABEL org.opencontainers.image.title="Codex CLI"
-LABEL org.opencontainers.image.description="OpenAI's Codex CLI, run unattended in Swale workflows. Backs the codex task."
+LABEL org.opencontainers.image.description="OpenAI's Codex CLI, run unattended in Swale workflows."
 LABEL org.opencontainers.image.source="https://github.com/swaleio/task-definitions"
 LABEL org.opencontainers.image.documentation="https://github.com/swaleio/task-definitions/blob/main/images/codex/README.md"
 LABEL org.opencontainers.image.licenses="Apache-2.0"

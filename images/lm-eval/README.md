@@ -1,7 +1,6 @@
 # lm-eval
 
-Swale-built image backing the `lm-eval` task definition. It is the official
-[vLLM](https://docs.vllm.ai) image with the EleutherAI
+The official [vLLM](https://docs.vllm.ai) image with the EleutherAI
 [evaluation harness](https://github.com/EleutherAI/lm-evaluation-harness)
 installed on top, so a workflow can benchmark a model on a GPU with vLLM as
 the inference backend.
@@ -17,18 +16,11 @@ the inference backend.
 ## Entrypoint
 
 The base image's ENTRYPOINT launches the OpenAI-compatible API server; this
-image **resets it to empty** (`ENTRYPOINT []`), so a task definition's
-`exec.args` form the **full** command line: `["lm_eval", ...]`.
+image **resets it to empty** (`ENTRYPOINT []`), so the container's arguments
+are the **full** command line, such as `lm_eval --model vllm ...`.
 
-Hugging Face authentication is not the image's job: a definition that needs it
-maps its `token` input to `HF_TOKEN` via its own `exec.env` (an omitted token
-resolves to an empty `HF_TOKEN`, which the Hugging Face stack treats as no
-token).
-
-## Outputs
-
-The `lm-eval` task declares no outputs — results are written to a
-caller-supplied file path — so nothing is appended to `$WORKFLOW_TASK_OUTPUT`.
+The image sets no Hugging Face token. The Hugging Face stack reads one from
+`HF_TOKEN`, and an empty `HF_TOKEN` counts as no token.
 
 ## Shared memory
 

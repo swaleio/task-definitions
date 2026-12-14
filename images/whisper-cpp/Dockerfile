@@ -71,7 +71,7 @@ WORKDIR /mnt/workspace
 # The description also becomes the Docker Hub short description, which the
 # registry does not read from labels at all.
 LABEL org.opencontainers.image.title="whisper.cpp"
-LABEL org.opencontainers.image.description="whisper.cpp speech-to-text with CUDA and CPU backends for Swale tasks. Backs the whisper-cpp task."
+LABEL org.opencontainers.image.description="whisper.cpp speech-to-text with CUDA and CPU backends for Swale tasks."
 LABEL org.opencontainers.image.source="https://github.com/swaleio/task-definitions"
 LABEL org.opencontainers.image.documentation="https://github.com/swaleio/task-definitions/blob/main/images/whisper-cpp/README.md"
 LABEL org.opencontainers.image.licenses="MIT"

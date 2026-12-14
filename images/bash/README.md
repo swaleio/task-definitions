@@ -1,13 +1,11 @@
 # bash
 
-Swale-built image backing the `bash` task definition: Debian 13 slim as it
-is, with a non-root user added. It exists so the task's version names the
-Bash it runs, which the Debian tag does not.
+Swale-built image: Debian 13 slim as it is, with a non-root user added. Its
+tag names the Bash it holds, which the Debian tag does not.
 
 - **Base:** `debian:13-slim`
 - **User:** non-root `swale` (uid 1000)
-- **No ENTRYPOINT:** the task's `exec.args` are the full command line
-  (`bash -lc <script>`)
+- **No ENTRYPOINT:** the container's arguments are the full command line
 - **`WORKDIR /mnt/workspace`**
 
 ## Tags

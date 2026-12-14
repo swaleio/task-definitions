@@ -62,10 +62,12 @@ tasks can read them; the task emits no output keys.
 
 **GPU required.** The GPU's VRAM must fit the model: roughly 2 GB per billion
 parameters for bf16 weights, plus headroom for the KV cache (vLLM preallocates
-most of the remaining VRAM), so a 7–8B model wants a 24 GB+ GPU. Each GPU
-compute type has a single GPU, so pick one whose GPU fits the model. The
-workflow selects the compute type via `compute_type`; on a CPU compute type
-the task fails at runtime with CUDA errors.
+most of the remaining VRAM), so a 7–8B model wants a 24 GB+ GPU. vLLM puts
+the model on one GPU unless `--tensor-parallel-size` in `flags` spreads it
+over several, which needs a compute type with that many. The workflow selects
+the [compute type](https://docs.swale.io/explanation/core-concepts#compute-types)
+via `compute_type`; on a CPU compute type the task fails at runtime with CUDA
+errors.
 
 ## Reusing downloaded weights
 
@@ -95,8 +97,6 @@ Without it, the engine runs on vLLM's defaults.
   vLLM's dotted form (`--limit-mm-per-prompt.image 2`).
 - Set the request file, the results file and the model through their inputs,
   not as flags.
-- A flag that needs more than one GPU, such as `--tensor-parallel-size 2`,
-  makes the task fail.
 - A recipe's flags can name something the task's vLLM version no longer has,
   so check them against that version: the task's version is the vLLM version
   it runs.

@@ -1,9 +1,8 @@
 # vllm
 
-Swale-built image backing the `vllm-batch` and `vllm-serve` task definitions.
-It is the official [vLLM](https://docs.vllm.ai) image with its server
-entrypoint reset, so a workflow can run offline batch inference or serve a
-model on a GPU, with extra vLLM flags in either case.
+The official [vLLM](https://docs.vllm.ai) image with its server entrypoint
+reset, so a container's command line can start any `vllm` command, such as
+`vllm run-batch` or `vllm serve`, on a GPU.
 
 - **Base:** the official `vllm/vllm-openai` image (CUDA 13.0, Ubuntu 24.04),
   whose tag is the vLLM version
@@ -14,22 +13,14 @@ model on a GPU, with extra vLLM flags in either case.
 ## Entrypoint
 
 The base image's ENTRYPOINT launches the OpenAI-compatible API server; this
-image **resets it to empty** (`ENTRYPOINT []`), so a task definition's
-`exec.args` form the **full** command line. `vllm-batch` passes
-`["bash", "-c", "set -f; exec vllm run-batch ..."]` and `vllm-serve` passes
-`["bash", "-c", "set -f; exec vllm serve ..."]`, so the shell can split each
-one's `flags` input into separate vLLM flags.
+image **resets it to empty** (`ENTRYPOINT []`), so the container's arguments
+are the **full** command line. They can start `vllm` directly, or through
+`bash -c` to build its arguments in a shell.
 
-Hugging Face authentication is not the image's job: a definition that needs it
-maps its `token` input to `HF_TOKEN` via its own `exec.env` (an omitted token
-resolves to an empty `HF_TOKEN`, which the Hugging Face stack treats as no
-token).
+## Hugging Face token
 
-## Outputs
-
-Neither task declares outputs: `vllm-batch` writes its results to a
-caller-supplied file path and `vllm-serve` answers over HTTP, so nothing is
-appended to `$WORKFLOW_TASK_OUTPUT`.
+The image sets no Hugging Face token. vLLM reads one from `HF_TOKEN`, and an
+empty `HF_TOKEN` counts as no token.
 
 ## Shared memory
 

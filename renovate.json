@@ -180,6 +180,20 @@
       "groupName": "image bases"
     },
     {
+      "description": "vLLM is still 0.x, so a release of vLLM's image waits for review when an image here is built on it (vllm, lm-eval), as it does when a definition pins it. This rule follows the images/** rules above, which would otherwise merge a patch release on their own.",
+      "matchFileNames": [
+        "images/**"
+      ],
+      "matchDepNames": [
+        "vllm/vllm-openai"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "automerge": false
+    },
+    {
       "description": "A distribution or runtime base moves to a new release by hand; only its digest is kept current.",
       "matchFileNames": [
         "images/**"

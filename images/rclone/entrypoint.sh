@@ -40,5 +40,8 @@ fi
 # side to move data in or out of the shared workspace. INPUT_FLAGS is optional
 # extra rclone flags and is intentionally left unquoted so multiple
 # space-separated flags become separate arguments; ${VAR:-} keeps an unset
-# value empty instead of erroring.
+# value empty instead of erroring. Pathname expansion is disabled (set -f) so a
+# filter like --include *.csv reaches rclone as typed rather than being
+# expanded against the files in the working directory, the workspace.
+set -f
 exec rclone copy "$INPUT_SOURCE" "$INPUT_DEST" ${INPUT_FLAGS:-}

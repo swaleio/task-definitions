@@ -24,6 +24,7 @@ const CATEGORIES = [
   "data-processing",
   "data-transfer",
   "media",
+  "science",
   "utilities",
 ];
 

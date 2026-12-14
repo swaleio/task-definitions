@@ -14,8 +14,10 @@ workflow can run offline batch inference on a GPU.
 
 The base image's ENTRYPOINT launches the OpenAI-compatible API server; this
 image **resets it to empty** (`ENTRYPOINT []`), so a task definition's
-`exec.args` form the **full** command line: `["vllm", "run-batch", ...]`.
-The `vllm-serve` task runs a server, so it uses the official image directly.
+`exec.args` form the **full** command line. `vllm-batch` passes
+`["bash", "-c", "set -f; exec vllm run-batch ..."]`, so the shell can split its
+`flags` input into separate engine flags. The `vllm-serve` task runs a server,
+so it uses the official image directly.
 
 Hugging Face authentication is not the image's job: a definition that needs it
 maps its `token` input to `HF_TOKEN` via its own `exec.env` (an omitted token

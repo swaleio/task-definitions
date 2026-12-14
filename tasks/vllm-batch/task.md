@@ -15,20 +15,18 @@ inputs:
   token:
     description: Hugging Face access token for gated or private models (pass a secret). Omit for public models and local model directories.
     default: ""
+  flags:
+    description: Extra vLLM engine flags, added after the task's own and split on whitespace (e.g. "--max-model-len 16384 --trust-remote-code"). Omit to run the engine on vLLM's defaults.
+    default: ""
 exec:
   # docker.io/swaleio/vllm:0.34.0
   image: docker.io/swaleio/vllm@sha256:5f8478afb521dafcb5d2255e9c4bd742fd34322ee5a6da29094e65cce673fbbb
   env:
     HF_TOKEN: ${{inputs.token}}
   args:
-    - vllm
-    - run-batch
-    - "-i"
-    - ${{inputs.input_file}}
-    - "-o"
-    - ${{inputs.output_file}}
-    - "--model"
-    - ${{inputs.model}}
+    - bash
+    - -c
+    - 'set -f; exec vllm run-batch -i "$INPUT_INPUT_FILE" -o "$INPUT_OUTPUT_FILE" --model "$INPUT_MODEL" $INPUT_FLAGS'
 ---
 
 # vLLM batch inference
@@ -53,6 +51,7 @@ tagged with the same `custom_id` (output order is not guaranteed).
 | `output_file` | yes | — | Absolute path the results JSONL is written to. Point it at the mounted workspace (e.g. `${{env.WORKFLOW_STORAGE}}/batch/results.jsonl`) to share it with later tasks. |
 | `model` | yes | — | Hugging Face repo id, or the full path of a local model directory. |
 | `token` | no | — | HF access token for gated/private models (pass a secret). |
+| `flags` | no | — | Extra vLLM engine flags, split on whitespace; see [Engine flags](#engine-flags). |
 
 ## Outputs
 
@@ -63,9 +62,8 @@ tasks can read them; the task emits no output keys.
 
 **GPU required.** The GPU's VRAM must fit the model: roughly 2 GB per billion
 parameters for bf16 weights, plus headroom for the KV cache (vLLM preallocates
-most of the remaining VRAM), so a 7–8B model wants a 24 GB+ GPU. This task's
-fixed command line keeps vLLM's default engine settings (no tensor
-parallelism), so size the compute type so that one GPU fits the model. The
+most of the remaining VRAM), so a 7–8B model wants a 24 GB+ GPU. Each GPU
+compute type has a single GPU, so pick one whose GPU fits the model. The
 workflow selects the compute type via `compute_type`; on a CPU compute type
 the task fails at runtime with CUDA errors.
 
@@ -82,6 +80,48 @@ When `model` is a gated or private Hub repo id, pass a Hugging Face access
 token via `token` (as a secret) — the definition's `exec.env` delivers it to
 the engine as `HF_TOKEN` (an omitted token resolves to an empty value, which
 the Hugging Face stack treats as no token).
+
+## Engine flags
+
+`flags` adds vLLM engine flags after the task's own, so the task runs
+`vllm run-batch -i <input_file> -o <output_file> --model <model> <flags>`. Use
+it for a model whose vLLM recipe starts the engine with flags, or to tune the
+engine, for example with `--max-model-len` or `--gpu-memory-utilization`.
+Without it, the engine runs on vLLM's defaults.
+
+- The value is split on whitespace (spaces, tabs and newlines) and goes through
+  no other shell processing, so quotes and wildcards reach vLLM as typed. Write
+  a JSON value without spaces (`--limit-mm-per-prompt {"image":2}`) or in
+  vLLM's dotted form (`--limit-mm-per-prompt.image 2`).
+- Set the request file, the results file and the model through their inputs,
+  not as flags.
+- A flag that needs more than one GPU, such as `--tensor-parallel-size 2`,
+  makes the task fail.
+- A recipe's flags can name something the task's vLLM version no longer has,
+  so check them against that version: the task's version is the vLLM version
+  it runs.
+
+vLLM loads a `file://` image only from under the directory that
+`--allowed-local-media-path` names. To send page images that an earlier task
+wrote to `${{env.WORKFLOW_STORAGE}}/pages`, point each request at its file:
+
+```json
+{"custom_id": "page-1", "method": "POST", "url": "/v1/chat/completions", "body": {"model": "Qwen/Qwen3-VL-2B-Instruct", "messages": [{"role": "user", "content": [{"type": "image_url", "image_url": {"url": "file://${{env.WORKFLOW_STORAGE}}/pages/page-1.png"}}, {"type": "text", "text": "Transcribe this page as Markdown."}]}]}}
+```
+
+and pass the directory in `flags`:
+
+```yaml
+      transcribe:
+        name: Transcribe pages
+        uses: swaleio/vllm-batch
+        compute_type: a100-1
+        args:
+          model: Qwen/Qwen3-VL-2B-Instruct
+          input_file: ${{env.WORKFLOW_STORAGE}}/pages/requests.jsonl
+          output_file: ${{env.WORKFLOW_STORAGE}}/pages/results.jsonl
+          flags: "--allowed-local-media-path ${{env.WORKFLOW_STORAGE}}/pages"
+```
 
 ## Example
 

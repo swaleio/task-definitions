@@ -1,6 +1,6 @@
 # gemini-cli
 
-Swale-built image backing the `gemini-cli` task definition. It runs
+Swale-built image that runs
 [Gemini CLI](https://github.com/google-gemini/gemini-cli), Google's coding
 agent, once and unattended in a directory the caller names, and emits the
 agent's final answer as a task output.

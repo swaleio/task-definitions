@@ -68,10 +68,12 @@ server's responses over HTTP instead.
 
 ## Compute
 
-**GPU required.** The image holds TEI's CUDA builds for the A100 and H100 and
-picks the one for the GPU it finds; it does not start on a CPU compute type.
-Embedding models are small, so any GPU compute type fits them; the GPU's
-throughput is what the server is for.
+**GPU required.** The image holds a build of TEI for each GPU generation TEI
+supports, listed by CUDA compute capability in
+[TEI's entrypoint](https://github.com/huggingface/text-embeddings-inference/blob/main/cuda-all-entrypoint.sh),
+and starts the one for the GPU it finds; it does not start on a CPU compute
+type or on a GPU it has no build for. Embedding models are small, so any GPU it
+has a build for fits them; the GPU's throughput is what the server is for.
 
 ## Runner lifecycle and consumers
 

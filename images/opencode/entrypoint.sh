@@ -1,5 +1,5 @@
 #!/bin/bash
-# Entry point for the swale-built `opencode` image backing the opencode task. It
+# Entry point for the swale-built `opencode` image. It
 # runs OpenCode once, unattended, in the caller's directory, and publishes its
 # final answer as the `result` output. Every setting comes from the task's
 # INPUT_* environment variables.

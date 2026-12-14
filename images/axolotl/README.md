@@ -1,8 +1,8 @@
 # axolotl
 
-Swale-built image backing the `axolotl-train` and `axolotl-merge-lora` task
-definitions. It is built the way [Axolotl](https://docs.axolotl.ai)'s own image
-is, from Axolotl's base image and the same install step, with two differences:
+Swale-built image for [Axolotl](https://docs.axolotl.ai) fine-tuning. It is
+built the way Axolotl's own image is, from Axolotl's base image and the same
+install step, with two differences:
 it leaves out apollo-torch, whose license allows only non-commercial use, and
 it runs as a non-root user.
 
@@ -22,18 +22,16 @@ it runs as a non-root user.
   its prepared-dataset cache, land somewhere writable
 - **`ENTRYPOINT ["/opt/axolotl/entrypoint.sh"]`**, which puts the CUDA 13
   libraries on `LD_LIBRARY_PATH`, as Axolotl's own image does, and then runs
-  the task's `exec.args`
+  the container's arguments
 
 ## Invocation
 
-A task definition's `exec.args` are the Axolotl command line:
-`["axolotl", "train", "${{inputs.config}}"]` or
-`["axolotl", "merge-lora", "${{inputs.config}}", "--lora-model-dir", ...]`.
+The container's arguments are the Axolotl command line, such as
+`axolotl train <config.yaml>` or
+`axolotl merge-lora <config.yaml> --lora-model-dir <dir>`.
 
-Hugging Face authentication is not the image's job: a definition that needs it
-maps its `token` input to `HF_TOKEN` via its own `exec.env` (an omitted token
-resolves to an empty `HF_TOKEN`, which the Hugging Face stack treats as no
-token).
+The image sets no Hugging Face token. The Hugging Face stack reads one from
+`HF_TOKEN`, and an empty `HF_TOKEN` counts as no token.
 
 ## GPU
 

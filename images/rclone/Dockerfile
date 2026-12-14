@@ -21,7 +21,7 @@ ENTRYPOINT ["/entrypoint.sh"]
 # The description also becomes the Docker Hub short description, which the
 # registry does not read from labels at all.
 LABEL org.opencontainers.image.title="rclone"
-LABEL org.opencontainers.image.description="rclone with credential mapping for Swale workflows. Backs the rclone-copy task."
+LABEL org.opencontainers.image.description="rclone with credential mapping for Swale workflows."
 LABEL org.opencontainers.image.source="https://github.com/swaleio/task-definitions"
 LABEL org.opencontainers.image.documentation="https://github.com/swaleio/task-definitions/blob/main/images/rclone/README.md"
 LABEL org.opencontainers.image.licenses="MIT"

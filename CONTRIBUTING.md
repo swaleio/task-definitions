@@ -193,6 +193,13 @@ one** of three levels:
 - `**CPU.**` — no GPU needed; scheduling the task on a GPU compute type wastes
   money. One or two sentences max.
 
+State what the task needs, never what the platform offers: the VRAM a model of
+a given size wants and how many GPUs the tool uses, not which compute types
+exist or which GPUs they have. The
+[compute types table](https://docs.swale.io/explanation/core-concepts#compute-types)
+lists those. A release freezes the page, so a sentence about today's compute
+types would stay on that version after they change.
+
 Keep the section short — it is a scannable label, not an essay.
 
 ## The two task forms
@@ -307,8 +314,15 @@ images/<name>/README.md         # synced to the Docker Hub page by CI
   any other version in an `ARG` under a `# renovate: datasource=… depName=…`
   comment. Packages from the base distribution's own repositories stay unpinned
   and arrive with the base's digest refreshes.
+- **An image's README, description label and comments describe the image**:
+  what it holds, its entrypoint, the variables that entrypoint reads and the
+  outputs it writes. They do not name the definitions that run it or repeat a
+  definition's `exec.args`: a definition names its image through its pin, and a
+  copy on the image's side would have to change with each definition.
 - **Merging a change under `images/<name>` publishes the image**, unless it
-  only touches comments, which change nothing the image runs. Publish CI
+  only touches comments or the description label, which change nothing the
+  image runs. A description change refreshes the Docker Hub description
+  instead; the image's own label follows at its next build. Publish CI
   builds each image the change touched, picks its tag, pushes
   `docker.io/swaleio/<name>`, attests build provenance, and then syncs the
   README to Docker Hub, so an image's first publish also gives it its page. A

@@ -1,6 +1,6 @@
 # pi-coding-agent
 
-Swale-built image backing the `pi-coding-agent` task definition. It runs
+Swale-built image that runs
 [Pi](https://github.com/earendil-works/pi), the coding agent, once and
 unattended in a directory the caller names, and emits the agent's final answer
 as a task output.

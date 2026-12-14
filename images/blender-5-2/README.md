@@ -1,6 +1,6 @@
 # blender-5-2
 
-Swale-built image backing the `blender-render-5-2` task definition. It packages the
+Swale-built image that packages the
 official [Blender](https://www.blender.org/) 5.2 LTS Linux build for background
 (`-b`) rendering, so a workflow can render a `.blend` file's frames into the
 shared workspace — split across as many tasks as the frame range has chunks.
@@ -18,7 +18,7 @@ shared workspace — split across as many tasks as the frame range has chunks.
 
 ## Invocation
 
-The task definition passes no `exec.args`; the entrypoint assembles the whole
+The entrypoint takes no arguments: it assembles the whole
 Blender command line from the task's inputs (`INPUT_*` env vars injected by the
 platform), in the order Blender requires:
 

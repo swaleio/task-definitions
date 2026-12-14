@@ -55,7 +55,7 @@ ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
 # The description also becomes the Docker Hub short description, which the
 # registry does not read from labels at all.
 LABEL org.opencontainers.image.title="Blender 5.2 LTS"
-LABEL org.opencontainers.image.description="Blender 5.2 LTS for background rendering in Swale workflows. Backs the blender-render-5-2 task."
+LABEL org.opencontainers.image.description="Blender 5.2 LTS for background rendering in Swale workflows."
 LABEL org.opencontainers.image.source="https://github.com/swaleio/task-definitions"
 LABEL org.opencontainers.image.documentation="https://github.com/swaleio/task-definitions/blob/main/images/blender-5-2/README.md"
 LABEL org.opencontainers.image.licenses="GPL-2.0-or-later"

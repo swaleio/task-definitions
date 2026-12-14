@@ -1,5 +1,5 @@
 #!/bin/sh
-# Entry point for the swale-built `curl-jq` image backing the http-request task.
+# Entry point for the swale-built `curl-jq` image.
 # It assembles a single curl invocation from the task's INPUT_* environment
 # variables, writes the response body to a workspace file, and emits the HTTP
 # status and body path as declared task outputs. jq is bundled in the image for

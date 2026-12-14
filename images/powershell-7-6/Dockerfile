@@ -22,8 +22,8 @@ RUN apt-get update \
  && rm -rf /var/lib/apt/lists/* \
  && useradd --create-home --uid 1000 swale
 
-# No ENTRYPOINT: the PowerShell task is a free-form script task, so its
-# exec.args are the full command line (`pwsh -NoLogo -NoProfile -Command ...`).
+# No ENTRYPOINT: the container's arguments are the full command line, with
+# pwsh on PATH.
 
 # The version of the tool this image is built around. Publishing tags the image
 # with it, adding -r1, -r2, ... when that version is already published.
@@ -38,7 +38,7 @@ WORKDIR /mnt/workspace
 # The description also becomes the Docker Hub short description, which the
 # registry does not read from labels at all.
 LABEL org.opencontainers.image.title="PowerShell 7.6 LTS"
-LABEL org.opencontainers.image.description="PowerShell 7.6 LTS on Debian 13 slim for Swale workflows. Backs the powershell-7-6 task."
+LABEL org.opencontainers.image.description="PowerShell 7.6 LTS on Debian 13 slim for Swale workflows."
 LABEL org.opencontainers.image.source="https://github.com/swaleio/task-definitions"
 LABEL org.opencontainers.image.documentation="https://github.com/swaleio/task-definitions/blob/main/images/powershell-7-6/README.md"
 LABEL org.opencontainers.image.licenses="MIT"

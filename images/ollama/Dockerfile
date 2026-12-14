@@ -33,7 +33,7 @@ ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
 # The description also becomes the Docker Hub short description, which the
 # registry does not read from labels at all.
 LABEL org.opencontainers.image.title="Ollama"
-LABEL org.opencontainers.image.description="Ollama server that pulls a model then serves it, for Swale runner tasks. Backs ollama-serve."
+LABEL org.opencontainers.image.description="Ollama server that pulls a model then serves it, for Swale runner tasks."
 LABEL org.opencontainers.image.source="https://github.com/swaleio/task-definitions"
 LABEL org.opencontainers.image.documentation="https://github.com/swaleio/task-definitions/blob/main/images/ollama/README.md"
 LABEL org.opencontainers.image.licenses="MIT"

@@ -1,6 +1,6 @@
 # transformers-gpu
 
-Swale-built image backing the `transformers` task definition. It layers the
+Swale-built image that layers the
 Hugging Face training stack on top of the official PyTorch CUDA runtime, so a
 workflow can run inference, supervised fine-tuning, or arbitrary GPU Python
 without a build step.
@@ -21,22 +21,18 @@ without a build step.
 
 ## Invocation
 
-The image declares **no entrypoint** (the PyTorch base leaves it unset), so a
-task definition's `exec.args` are the **full** command line, here a free-form
-script (`["bash", "-lc", "… exec python /tmp/run.py"]`). `bash`, `trl`, and
+The image declares **no entrypoint** (the PyTorch base leaves it unset), so the
+container's arguments are the **full** command line. `bash`, `trl`, and
 `python` are all on `PATH`.
 
-Hugging Face authentication is not the image's job: a definition that needs it
-maps its `token` input to `HF_TOKEN` via its own `exec.env` (an omitted token
-resolves to an empty `HF_TOKEN`, which the Hugging Face stack treats as no
-token).
+The image sets no Hugging Face token. The Hugging Face stack reads one from
+`HF_TOKEN`, and an empty `HF_TOKEN` counts as no token.
 
 ## GPU
 
 This is a CUDA image. Tasks that reference it require a **GPU compute type** —
 the workflow selects the compute type, and scheduling on a CPU type fails at
-runtime with CUDA errors (`gpu-smoke-test` exists to surface exactly that,
-fast).
+runtime with CUDA errors.
 
 ## Tags
 

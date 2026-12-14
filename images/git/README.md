@@ -1,6 +1,6 @@
 # git
 
-Swale-built image backing the `git-clone` task definition. It wraps `git` with
+Swale-built image that wraps `git` with
 Git LFS and non-interactive HTTPS token authentication, and emits the resolved
 commit SHA as a task output.
 
@@ -11,9 +11,9 @@ commit SHA as a task output.
 
 ## Invocation
 
-The task definition's `exec.args` are the `git` command line (e.g.
-`["clone", "--depth=1", "${{inputs.repository_url}}", "${{inputs.dest}}"]`).
-The entrypoint runs `git "$@"` and augments it from these inputs:
+The container's arguments are the `git` command line, such as
+`clone --depth=1 <url> <dest>`. The entrypoint runs `git "$@"` and augments it
+from these inputs:
 
 | Input env | Effect |
 |-----------|--------|

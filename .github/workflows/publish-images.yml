@@ -188,9 +188,10 @@ jobs:
   sync-readme:
     name: Sync ${{ matrix.image }} README
     # After publish, so a first publish describes the repository it has just
-    # created. !cancelled() still runs it when publish is skipped (a README-only
-    # change, an unticked dispatch) or fails: a description never waits on a
-    # build succeeding. A pull request publishes nothing, so it describes nothing.
+    # created. !cancelled() still runs it when publish is skipped (a README or
+    # description-only change, an unticked dispatch) or fails: a description
+    # never waits on a build succeeding. A pull request publishes nothing, so it
+    # describes nothing.
     needs: [discover, publish]
     if: ${{ !cancelled() && github.event_name != 'pull_request' && needs.discover.result == 'success' && needs.discover.outputs.sync != '[]' }}
     runs-on: ubuntu-latest

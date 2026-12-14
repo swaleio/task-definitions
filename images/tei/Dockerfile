@@ -42,7 +42,7 @@ ENTRYPOINT ["/usr/local/bin/swale-tei-entrypoint.sh"]
 # The description also becomes the Docker Hub short description, which the
 # registry does not read from labels at all.
 LABEL org.opencontainers.image.title="Text Embeddings Inference"
-LABEL org.opencontainers.image.description="Hugging Face Text Embeddings Inference for Swale GPU runner tasks. Backs the tei-serve task."
+LABEL org.opencontainers.image.description="Hugging Face Text Embeddings Inference for Swale GPU runner tasks."
 LABEL org.opencontainers.image.source="https://github.com/swaleio/task-definitions"
 LABEL org.opencontainers.image.documentation="https://github.com/swaleio/task-definitions/blob/main/images/tei/README.md"
 LABEL org.opencontainers.image.licenses="Apache-2.0"

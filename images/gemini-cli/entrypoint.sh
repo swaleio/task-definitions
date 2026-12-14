@@ -1,6 +1,6 @@
 #!/bin/bash
-# Entry point for the swale-built `gemini-cli` image backing the gemini-cli
-# task. It runs Gemini CLI once, unattended, in the caller's directory, and
+# Entry point for the swale-built `gemini-cli` image.
+# It runs Gemini CLI once, unattended, in the caller's directory, and
 # publishes its final answer as the `result` output. Every setting comes from
 # the task's INPUT_* environment variables.
 set -euo pipefail

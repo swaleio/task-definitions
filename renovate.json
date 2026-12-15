@@ -134,11 +134,18 @@
       "versioning": "regex:^full-cuda13-b(?<patch>\\d+)$"
     },
     {
-      "description": "A swale-built image is tagged with its tool's version, plus -r<N> for each rebuild on that version. Renovate's Docker versioning would read -r1 as a different variant and never offer it.",
+      "description": "A swale-built image is tagged with its tool's version, plus -r<N> for each rebuild on that version. Renovate's Docker versioning would read -r1 as a different variant and never offer it. Some tools have two-part versions, such as samtools 1.25, so the patch number is optional.",
       "matchDepNames": [
         "docker.io/swaleio/**"
       ],
-      "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)(?:-r(?<build>\\d+))?$"
+      "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)(?:\\.(?<patch>\\d+))?(?:-r(?<build>\\d+))?$"
+    },
+    {
+      "description": "A conda package's version, such as a Bioconda tool's an image pins, follows conda's own ordering. The conda datasource has no versioning of its own.",
+      "matchDatasources": [
+        "conda"
+      ],
+      "versioning": "conda"
     },
     {
       "description": "A swale-built image is published from a change that already built here, so definitions follow it as soon as it lands, in one pull request that merges itself once lint passes. A major version waits for review.",

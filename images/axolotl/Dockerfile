@@ -7,7 +7,7 @@ FROM axolotlai/axolotl-base:main-base-py3.12-cu130-2.13.0@sha256:54c80b70f3cedf1
 # Axolotl release that needs another PyTorch needs the base tag changed too.
 # constraints.txt holds back the dependencies whose newest release breaks here.
 # renovate: datasource=pypi depName=axolotl
-ARG AXOLOTL_VERSION=0.21.1
+ARG AXOLOTL_VERSION=0.22.0
 COPY excludes.txt constraints.txt /tmp/
 RUN uv pip uninstall --python /workspace/axolotl-venv/bin/python causal_conv1d \
  && uv pip install --python /workspace/axolotl-venv/bin/python \

@@ -8,7 +8,7 @@ inputs:
     required: true
 exec:
   # docker.io/swaleio/fastp:1.4.0
-  image: docker.io/swaleio/fastp@sha256:0000000000000000000000000000000000000000000000000000000000000000
+  image: docker.io/swaleio/fastp@sha256:4b64783de62a1a6ae66b0f6d465b7ec931c6562618aace8314ba8d6dc28caf24
   args:
     - bash
     - -c

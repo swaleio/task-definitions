@@ -10,10 +10,10 @@ inputs:
     description: Absolute path inside the container to write the pulled files to, created with any missing parent folders if it does not exist. Point it at the mounted workspace (e.g. ${{env.WORKFLOW_STORAGE}}/data) to share the result with later tasks, or at any other container-local path.
     required: true
   account:
-    description: Swale account name for authentication. Delivered to the CLI as SWALE_ACCOUNT_NAME.
+    description: Swale account name for authentication. Delivered to the CLI as SWALE_ACCOUNT_NAME. ${{env.WORKFLOW_ACCOUNT_NAME}} is the run's own account.
     required: true
   token:
-    description: Swale access token for authentication (pass a secret). Delivered to the CLI as SWALE_ACCOUNT_TOKEN, never placed on the command line.
+    description: Swale access token for authentication (pass a secret). Delivered to the CLI as SWALE_ACCOUNT_TOKEN, never placed on the command line. ${{secrets.WORKFLOW_TOKEN}} reaches the run's own project.
     required: true
 exec:
   # docker.io/swaleio/swale-cli:1.3.1
@@ -46,14 +46,23 @@ Authentication uses `account` and `token`, delivered to the CLI as
 `SWALE_ACCOUNT_NAME` and `SWALE_ACCOUNT_TOKEN`. Pass `token` as a secret so it
 never appears in the container's argv, pod spec, or run logs.
 
+To pull from the run's own project, pass the run's account name,
+`${{env.WORKFLOW_ACCOUNT_NAME}}`, with the
+[workflow run token](https://docs.swale.io/reference/permissions-and-restrictions#workflow-run-token),
+`${{secrets.WORKFLOW_TOKEN}}`, and start `target` with
+`${{env.WORKFLOW_PROJECT_NAME}}`. The run token reaches only that project. To
+pull from another project or account, pass that account's name and a
+[personal access token](https://docs.swale.io/explanation/personal-access-tokens)
+stored as a secret.
+
 ## Inputs
 
 | Input | Required | Default | Description |
 |-------|----------|---------|-------------|
 | `target` | yes | — | Repository to pull, as `<project>/<repository>[:<tag>]`. |
 | `dest` | yes | — | Absolute container path to write into, created if missing (e.g. `${{env.WORKFLOW_STORAGE}}/data`). |
-| `account` | yes | — | Swale account name; delivered as `SWALE_ACCOUNT_NAME`. |
-| `token` | yes | — | Swale access token (pass a secret); delivered as `SWALE_ACCOUNT_TOKEN`. |
+| `account` | yes | — | Swale account name; delivered as `SWALE_ACCOUNT_NAME`. `${{env.WORKFLOW_ACCOUNT_NAME}}` is the run's own. |
+| `token` | yes | — | Swale access token (pass a secret); delivered as `SWALE_ACCOUNT_TOKEN`. `${{secrets.WORKFLOW_TOKEN}}` reaches the run's own project. |
 
 A pull fetches the whole repository at the given tag; there is no way to
 restrict it to a subpath.
@@ -79,13 +88,15 @@ blocks:
         name: Fetch data
         uses: swaleio/swale-pull
         args:
-          target: acme/datasets:v3
+          target: ${{env.WORKFLOW_PROJECT_NAME}}/datasets:v3
           dest: ${{env.WORKFLOW_STORAGE}}/data
-          account: acme
-          token: ${{secrets.swale_token}}
+          account: ${{env.WORKFLOW_ACCOUNT_NAME}}
+          token: ${{secrets.WORKFLOW_TOKEN}}
 ```
 
-Downstream tasks read the pulled files from `${{env.WORKFLOW_STORAGE}}/data`.
+This pulls the `datasets` repository at the `v3` tag from the run's own project,
+authenticating with the run's account and the workflow run token. Downstream
+tasks read the pulled files from `${{env.WORKFLOW_STORAGE}}/data`.
 
 ---
 

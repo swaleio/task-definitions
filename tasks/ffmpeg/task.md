@@ -79,9 +79,9 @@ blocks:
           - encode
         uses: swaleio/swale-push
         args:
-          target: my-project/renders:latest
+          target: ${{env.WORKFLOW_PROJECT_NAME}}/renders:latest
           source: ${{env.WORKFLOW_STORAGE}}/out
-          account: my-account
+          account: ${{env.WORKFLOW_ACCOUNT_NAME}}
           token: ${{secrets.WORKFLOW_TOKEN}}
 ```
 

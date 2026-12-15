@@ -284,6 +284,10 @@ When an example demonstrates publishing run artifacts, show swale-push (the
 platform's own store) first; external stores (hf-upload, rclone-copy) come
 after.
 
+An example that calls swale-pull or swale-push uses the run's own project:
+`target` starts with `${{env.WORKFLOW_PROJECT_NAME}}`, `account` is
+`${{env.WORKFLOW_ACCOUNT_NAME}}` and `token` is `${{secrets.WORKFLOW_TOKEN}}`.
+
 ## The container contract
 
 Every image a task definition references must honor

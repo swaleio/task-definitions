@@ -45,7 +45,7 @@ jobs:
       build: ${{ steps.list.outputs.build }}
       sync: ${{ steps.list.outputs.sync }}
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # The whole history, so a pull request diffs from where it branched.
           fetch-depth: 0
@@ -80,7 +80,7 @@ jobs:
     env:
       PUBLISH: ${{ github.event_name != 'pull_request' }}
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # The GPU bases unpack to tens of gigabytes and exhaust the runner's root
       # volume (the vLLM image once failed with 'No space left on device').
@@ -95,11 +95,11 @@ jobs:
           after=$(df -BG --output=avail / | tail -n 1 | tr -d ' G')
           echo "free space: ${before}G -> ${after}G"
 
-      - uses: docker/setup-buildx-action@e468171a9de216ec08956ac3ada2f0791b6bd435 # v3
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
 
       - name: Log in to Docker Hub as the organization
         if: github.event_name != 'pull_request'
-        uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f # v4
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           username: ${{ vars.DOCKERHUB_ORGANIZATION }}
           password: ${{ secrets.DOCKERHUB_ORGANIZATION_TOKEN }}
@@ -107,7 +107,7 @@ jobs:
       # A read-only login keeps base image pulls clear of Docker Hub's anonymous rate limit.
       - name: Log in to Docker Hub to pull
         if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
-        uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f # v4
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           username: ${{ vars.DOCKERHUB_ORGANIZATION }}
           password: ${{ secrets.DOCKERHUB_READ_TOKEN }}
@@ -130,7 +130,7 @@ jobs:
       # Built once and loaded, so the tag can be read from the image itself. The
       # publish below reuses this build's layers from the builder's cache.
       - name: Build
-        uses: docker/build-push-action@471d1dc4e07e5cdedd4c2171150001c434f0b7a4 # v6
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: images/${{ matrix.image }}
           load: true
@@ -156,7 +156,7 @@ jobs:
 
       - id: meta
         if: env.PUBLISH == 'true'
-        uses: docker/metadata-action@902fa8ec7d6ecbf8d84d538b9b233a880e428804 # v5
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
         with:
           images: docker.io/${{ env.REGISTRY_NAMESPACE }}/${{ matrix.image }}
           tags: |
@@ -170,7 +170,7 @@ jobs:
 
       - id: build
         if: env.PUBLISH == 'true'
-        uses: docker/build-push-action@471d1dc4e07e5cdedd4c2171150001c434f0b7a4 # v6
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: images/${{ matrix.image }}
           push: true
@@ -179,12 +179,14 @@ jobs:
           provenance: true
           sbom: true
 
-      - uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         if: env.PUBLISH == 'true'
         with:
           subject-name: docker.io/${{ env.REGISTRY_NAMESPACE }}/${{ matrix.image }}
           subject-digest: ${{ steps.build.outputs.digest }}
           push-to-registry: true
+          # A storage record needs the artifact-metadata permission, which this workflow does not grant.
+          create-storage-record: false
 
       - name: Report published digest
         if: env.PUBLISH == 'true'
@@ -208,7 +210,7 @@ jobs:
       matrix:
         image: ${{ fromJson(needs.discover.outputs.sync) }}
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - id: imagemeta
         shell: bash
@@ -230,7 +232,7 @@ jobs:
 
       - name: Sync README to Docker Hub
         if: steps.published.outputs.exists == 'true'
-        uses: peter-evans/dockerhub-description@432a30c9e07499fd01da9f8a49f0faf9e0ca5b77 # v4
+        uses: peter-evans/dockerhub-description@1b9a80c056b620d92cedb9d9b5a223409c68ddfa # v5.0.0
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}

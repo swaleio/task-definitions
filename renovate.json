@@ -10,7 +10,8 @@
     "custom.regex",
     "dockerfile",
     "pip_requirements",
-    "npm"
+    "npm",
+    "github-actions"
   ],
   "dockerfile": {
     "managerFilePatterns": [
@@ -353,6 +354,26 @@
         "patch"
       ],
       "automerge": true
+    },
+    {
+      "description": "The workflows' actions. Every update but a major one goes in one pull request, which merges itself once its checks pass; only lint.yml runs checks on a workflow change, so an update to the publish or release workflow alone waits for review, as a major update does.",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchUpdateTypes": [
+        "digest",
+        "minor",
+        "patch"
+      ],
+      "groupName": "workflow actions",
+      "automerge": true
+    },
+    {
+      "description": "A new release of an action waits three days before Renovate offers it, so a compromised release is more likely to be caught before anything here runs it.",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "minimumReleaseAge": "3 days"
     }
   ],
   "prHourlyLimit": 0,

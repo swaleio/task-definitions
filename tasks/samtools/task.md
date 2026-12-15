@@ -8,7 +8,7 @@ inputs:
     required: true
 exec:
   # docker.io/swaleio/samtools:1.25
-  image: docker.io/swaleio/samtools@sha256:0000000000000000000000000000000000000000000000000000000000000000
+  image: docker.io/swaleio/samtools@sha256:e78918ae3d51153b33d5fe732e37c826ec6e4998379a7790434807b3e95138ea
   args:
     - bash
     - -c

@@ -8,7 +8,7 @@ inputs:
     required: true
 exec:
   # docker.io/swaleio/bowtie2:2.5.5
-  image: docker.io/swaleio/bowtie2@sha256:0000000000000000000000000000000000000000000000000000000000000000
+  image: docker.io/swaleio/bowtie2@sha256:f268c58450197531a8ca3853c084583a165414682402984dcc749a07239d6c50
   args:
     - bash
     - -c

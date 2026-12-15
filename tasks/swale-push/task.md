@@ -16,8 +16,8 @@ inputs:
     description: Swale access token for authentication (pass a secret). Delivered to the CLI as SWALE_ACCOUNT_TOKEN, never placed on the command line. ${{secrets.WORKFLOW_TOKEN}} reaches the run's own project.
     required: true
 exec:
-  # docker.io/swaleio/swale-cli:1.3.1
-  image: docker.io/swaleio/swale-cli@sha256:ffd86e3e2e281cab6763ec41336d9e39cadb93062094011b408b8c9db5af4b9f
+  # docker.io/swaleio/swale-cli:1.4.0
+  image: docker.io/swaleio/swale-cli@sha256:5d37fcd82ec5512c4c2c3fb51cd831e5080d82c5d3aaf1bf62424d4bf7d2da07
   # The CLI reads its credentials from the environment. exec.env is how they get
   # there without appearing in the container's argv, and so its pod spec.
   env:

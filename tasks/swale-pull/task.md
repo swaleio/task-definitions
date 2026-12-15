@@ -15,9 +15,12 @@ inputs:
   token:
     description: Swale access token for authentication (pass a secret). Delivered to the CLI as SWALE_ACCOUNT_TOKEN, never placed on the command line. ${{secrets.WORKFLOW_TOKEN}} reaches the run's own project.
     required: true
+  ignore_not_found:
+    description: '"true" to succeed without pulling anything when the repository or tag does not exist. dest is still created, and nothing is written to it. A missing project, a refused token and every other failure still fail. Delivered to the CLI as --ignore-not-found.'
+    default: "false"
 exec:
-  # docker.io/swaleio/swale-cli:1.3.1
-  image: docker.io/swaleio/swale-cli@sha256:ffd86e3e2e281cab6763ec41336d9e39cadb93062094011b408b8c9db5af4b9f
+  # docker.io/swaleio/swale-cli:1.4.0
+  image: docker.io/swaleio/swale-cli@sha256:5d37fcd82ec5512c4c2c3fb51cd831e5080d82c5d3aaf1bf62424d4bf7d2da07
   # The CLI reads its credentials from the environment. exec.env is how they get
   # there without appearing in the container's argv, and so its pod spec.
   env:
@@ -28,6 +31,7 @@ exec:
     - ${{inputs.target}}
     - "--path"
     - ${{inputs.dest}}
+    - "--ignore-not-found=${{inputs.ignore_not_found}}"
 ---
 
 # Swale pull
@@ -63,12 +67,22 @@ stored as a secret.
 | `dest` | yes | — | Absolute container path to write into, created if missing (e.g. `${{env.WORKFLOW_STORAGE}}/data`). |
 | `account` | yes | — | Swale account name; delivered as `SWALE_ACCOUNT_NAME`. `${{env.WORKFLOW_ACCOUNT_NAME}}` is the run's own. |
 | `token` | yes | — | Swale access token (pass a secret); delivered as `SWALE_ACCOUNT_TOKEN`. `${{secrets.WORKFLOW_TOKEN}}` reaches the run's own project. |
+| `ignore_not_found` | no | `false` | `true` to succeed without pulling anything when the repository or tag does not exist; `dest` is still created, and nothing is written to it. |
 
 A pull fetches the whole repository at the given tag; there is no way to
 restrict it to a subpath.
 
 Because the workspace is shared across concurrent tasks, give parallel pulls
 distinct `dest` paths so they don't overwrite each other.
+
+## When nothing is saved yet
+
+A repository or tag that does not exist fails the task. Set `ignore_not_found`
+to `"true"` when that is expected, such as on the first run of a workflow that
+keeps a cache or a model between runs: the task then succeeds, `dest` is created if
+it is missing, nothing is written to it, and the log says nothing was pulled. A
+project that does not exist, a refused token and every other failure still fail
+the task, so a `dest` the task left empty means only that nothing was there.
 
 ## Compute
 

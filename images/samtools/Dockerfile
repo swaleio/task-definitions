@@ -1,4 +1,4 @@
-# samtools' own build is Bioconda's, linked against conda-forge's libraries, so
+# SAMtools' own build is Bioconda's, linked against conda-forge's libraries, so
 # this image installs that package rather than compiling it. micromamba installs
 # one pinned version into /opt/samtools, at the path the final stage runs it
 # from, because conda writes its prefix into the files it installs. It reads
@@ -50,8 +50,8 @@ WORKDIR /mnt/workspace
 # LABEL - without that the generated repository-wide description would win.
 # The description also becomes the Docker Hub short description, which the
 # registry does not read from labels at all.
-LABEL org.opencontainers.image.title="samtools"
-LABEL org.opencontainers.image.description="samtools, bgzip and tabix for SAM, BAM and CRAM files in Swale workflows."
+LABEL org.opencontainers.image.title="SAMtools"
+LABEL org.opencontainers.image.description="SAMtools, with bgzip and tabix, for SAM, BAM and CRAM files in Swale workflows."
 LABEL org.opencontainers.image.source="https://github.com/swaleio/task-definitions"
 LABEL org.opencontainers.image.documentation="https://github.com/swaleio/task-definitions/blob/main/images/samtools/README.md"
 LABEL org.opencontainers.image.licenses="MIT"

@@ -1,11 +1,11 @@
 # samtools
 
-Swale-built image holding [samtools](https://www.htslib.org/), the suite of
+Swale-built image holding [SAMtools](https://www.htslib.org/), the suite of
 commands that sort, index, filter, convert and summarize alignments in SAM,
-BAM and CRAM files, with htslib's `bgzip` and `tabix`.
+BAM and CRAM files, with HTSlib's `bgzip` and `tabix`.
 
 - **Base:** `debian:13-slim`
-- **Installed:** Bioconda's `samtools` package, with htslib and the libraries
+- **Installed:** Bioconda's `samtools` package, with HTSlib and the libraries
   they need from conda-forge, in `/opt/samtools`; nothing compiled here
 - **User:** non-root `swale` (uid 1000)
 - **No ENTRYPOINT:** the container's arguments are the full command line,
@@ -15,7 +15,7 @@ BAM and CRAM files, with htslib's `bgzip` and `tabix`.
 
 ## Tags
 
-Each tag is the version of samtools the image packages, such as `1.25`. A
+Each tag is the version of SAMtools the image packages, such as `1.25`. A
 rebuild that keeps that version, to pick up a fixed base image or library, adds
 `-r1`, `-r2`, and so on. A tag is never reused; `latest` follows the newest
 publish.
@@ -41,7 +41,7 @@ in the [Swale documentation](https://docs.swale.io).
 
 The Dockerfile is covered by the
 [MIT License](https://github.com/swaleio/task-definitions/blob/main/LICENSE).
-samtools and htslib are MIT-licensed.
+SAMtools and HTSlib are MIT-licensed.
 
 This image also contains software from other projects, each under its own
 license. The license texts they ship are inside the image:

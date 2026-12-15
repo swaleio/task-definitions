@@ -21,7 +21,7 @@ The `bash` task with [MultiQC](https://github.com/MultiQC/MultiQC) installed:
 writes your `script` to a file and executes it with `bash`, with `multiqc` on
 `PATH`. MultiQC searches the directories you give it for the reports and logs
 other tools wrote, such as fastp's JSON, FastQC's zips, Bowtie 2's summary and
-samtools' `stats`, and gathers them, sample by sample, into one HTML report
+SAMtools' `stats`, and gathers them, sample by sample, into one HTML report
 and a directory of data tables. It runs MultiQC's own image.
 
 Point it at the shared workspace (`$WORKFLOW_STORAGE`), where earlier tasks

@@ -1,6 +1,6 @@
 ---
-name: samtools
-description: Runs a Bash script with samtools on PATH. Sort, index, filter and summarize alignments.
+name: SAMtools
+description: Runs a Bash script with SAMtools on PATH. Sort, index, filter and summarize alignments.
 category: science
 inputs:
   script:
@@ -15,11 +15,11 @@ exec:
     - 'cd "$WORKFLOW_TASK_STORAGE" && printf %s "$INPUT_SCRIPT" > /tmp/run.sh && exec bash /tmp/run.sh'
 ---
 
-# samtools
+# SAMtools
 
-The `bash` task with [samtools](https://www.htslib.org/) installed: writes
+The `bash` task with [SAMtools](https://www.htslib.org/) installed: writes
 your `script` to a file and executes it with `bash`, with `samtools`, `bgzip`
-and `tabix` on `PATH`. samtools is a suite of subcommands for alignments in
+and `tabix` on `PATH`. SAMtools is a suite of subcommands for alignments in
 SAM, BAM and CRAM: `sort`, `index`, `view` to filter and convert, `markdup`,
 `flagstat`, `stats`, `coverage`, `depth`, `faidx` for FASTA references, and
 more. It is Bioconda's build.
@@ -53,7 +53,7 @@ GPU compute type wastes money.
 Align a paired-end run of a phage lambda isolate sequenced on Illumina (run
 SRR17327644, about 52,000 read pairs of 100 bases, 6 MB) to the lambda
 reference genome with `bowtie2`, both from the European Nucleotide Archive.
-Then mark duplicate pairs with samtools, index the result, and summarize it.
+Then mark duplicate pairs with SAMtools, index the result, and summarize it.
 Data in the archive is shared without restrictive licensing, under
 [EMBL-EBI's terms of use](https://www.ebi.ac.uk/about/terms-of-use).
 

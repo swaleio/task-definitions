@@ -1,8 +1,8 @@
-# Bowtie 2
+# bowtie2
 
 Swale-built image holding [Bowtie 2](https://github.com/BenLangmead/bowtie2),
 which aligns sequencing reads to a reference genome, with
-[samtools](https://www.htslib.org/) beside it, so the aligner's output can be
+[SAMtools](https://www.htslib.org/) beside it, so the aligner's output can be
 sorted, filtered or converted to BAM in the same command.
 
 - **Base:** `debian:13-slim`
@@ -18,7 +18,7 @@ sorted, filtered or converted to BAM in the same command.
 ## Tags
 
 Each tag is the version of Bowtie 2 the image packages, such as `2.5.5`. A
-rebuild that keeps that version, to pick up a fixed base image, a new samtools
+rebuild that keeps that version, to pick up a fixed base image, a new SAMtools
 or a library, adds `-r1`, `-r2`, and so on. A tag is never reused; `latest`
 follows the newest publish.
 
@@ -43,7 +43,7 @@ in the [Swale documentation](https://docs.swale.io).
 
 The Dockerfile is covered by the
 [MIT License](https://github.com/swaleio/task-definitions/blob/main/LICENSE).
-Bowtie 2 is GPL-3.0-or-later, and samtools and htslib are MIT-licensed.
+Bowtie 2 is GPL-3.0-or-later, and SAMtools and HTSlib are MIT-licensed.
 
 This image also contains software from other projects, each under its own
 license. The license texts they ship are inside the image:

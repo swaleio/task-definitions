@@ -1,6 +1,6 @@
 ---
 name: Bowtie 2
-description: Runs a Bash script with Bowtie 2 and samtools on PATH. Align sequencing reads to a reference.
+description: Runs a Bash script with Bowtie 2 and SAMtools on PATH. Align sequencing reads to a reference.
 category: science
 inputs:
   script:
@@ -18,7 +18,7 @@ exec:
 # Bowtie 2
 
 The `bash` task with [Bowtie 2](https://github.com/BenLangmead/bowtie2) and
-[samtools](https://www.htslib.org/) installed: writes your `script` to a file
+[SAMtools](https://www.htslib.org/) installed: writes your `script` to a file
 and executes it with `bash`, with `bowtie2`, `bowtie2-build` and `samtools` on
 `PATH`. `bowtie2-build` indexes a reference genome from FASTA, and `bowtie2`
 aligns short reads to that index and writes SAM to standard output, so a pipe

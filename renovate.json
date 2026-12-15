@@ -134,7 +134,7 @@
       "versioning": "regex:^full-cuda13-b(?<patch>\\d+)$"
     },
     {
-      "description": "A swale-built image is tagged with its tool's version, plus -r<N> for each rebuild on that version. Renovate's Docker versioning would read -r1 as a different variant and never offer it. Some tools have two-part versions, such as samtools 1.25, so the patch number is optional.",
+      "description": "A swale-built image is tagged with its tool's version, plus -r<N> for each rebuild on that version. Renovate's Docker versioning would read -r1 as a different variant and never offer it. Some tools have two-part versions, such as SAMtools 1.25, so the patch number is optional.",
       "matchDepNames": [
         "docker.io/swaleio/**"
       ],

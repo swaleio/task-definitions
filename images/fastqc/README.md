@@ -1,4 +1,4 @@
-# FastQC
+# fastqc
 
 Swale-built image holding
 [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/), which

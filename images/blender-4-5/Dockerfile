@@ -9,7 +9,7 @@ FROM ubuntu:24.04@sha256:b70dd3c4c01054b2d52f59986b17a9b070612a0a8eee1bc8a8dde88
 # needs are the X11/GL client libraries the binary links against - required even
 # for background rendering, where no display is ever opened.
 # renovate: datasource=github-tags depName=blender/blender
-ARG BLENDER_VERSION=4.5.17
+ARG BLENDER_VERSION=4.5.18
 
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \

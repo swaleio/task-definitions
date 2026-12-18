@@ -2,7 +2,7 @@ FROM node:24-trixie-slim@sha256:dba4ec110a0d6a2f5c030319586a231e634325e344b80577
 
 # Codex CLI from OpenAI's npm package, which installs its native binary.
 # renovate: datasource=npm depName=@openai/codex
-ARG CODEX_VERSION=0.174.0
+ARG CODEX_VERSION=0.179.0
 
 # git and ripgrep are what the assistant uses to read and search a repository.
 # Nothing else is installed: building and testing the code is a later task's

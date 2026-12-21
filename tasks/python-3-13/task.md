@@ -8,7 +8,7 @@ inputs:
     required: true
 exec:
   # docker.io/library/python:3.13.18-slim-trixie
-  image: docker.io/library/python@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+  image: docker.io/library/python@sha256:608ead88b4be5e5f73e861b3fc7cc07076c9565a907051140a252e4d7be36534
   args:
     - bash
     - -lc

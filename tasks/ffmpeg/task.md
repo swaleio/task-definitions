@@ -7,8 +7,8 @@ inputs:
     description: The Bash script to run; ffmpeg and ffprobe are on PATH. Parameterize it by reading a variable the workflow sets under env, or by interpolating a trusted workflow expression into the script text.
     required: true
 exec:
-  # docker.io/swaleio/ffmpeg:7.1.5
-  image: docker.io/swaleio/ffmpeg@sha256:c8f36e72a2b5ecacdf2729628c978a3bc077ec844cfd9d40aea94f698a360a64
+  # docker.io/swaleio/ffmpeg:7.1.6
+  image: docker.io/swaleio/ffmpeg@sha256:f9f3ed441889731f280adb7ac0a3daee7aee926e1b0a745fed9350a7d3092914
   args:
     - bash
     - -lc

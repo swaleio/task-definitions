@@ -34,9 +34,10 @@ RUN chmod +x /usr/local/bin/entrypoint.sh
 
 # Cycles reaches the GPU through the driver the NVIDIA container runtime mounts
 # in, which it does only for the capabilities the image asks for. Plain base
-# images ask for nothing, so name the two Cycles needs; a CPU compute type has
+# images ask for nothing, so name what Cycles needs: compute for CUDA, and
+# graphics for the OptiX library OPTIX renders through. A CPU compute type has
 # no runtime to read this and ignores it.
-ENV NVIDIA_DRIVER_CAPABILITIES=compute,utility
+ENV NVIDIA_DRIVER_CAPABILITIES=compute,utility,graphics
 
 # Blender keeps its user configuration under the home directory, which the
 # platform mounts writable and per-task; the install itself stays read-only.

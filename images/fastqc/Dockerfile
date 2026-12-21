@@ -29,7 +29,7 @@ RUN for record in /opt/fastqc/conda-meta/*.json; do \
     done \
  && test -n "$(ls -A /licenses/fastqc)"
 
-FROM debian:13-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+FROM debian:13-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979
 
 COPY --from=build /opt/fastqc /opt/fastqc
 COPY --from=build /licenses /usr/share/licenses

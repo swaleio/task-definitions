@@ -7,8 +7,8 @@ inputs:
     description: The Bash script to run. Parameterize it by reading a variable the workflow sets under env, or by interpolating a trusted workflow expression into the script text.
     required: true
 exec:
-  # docker.io/swaleio/bash:5.2.37
-  image: docker.io/swaleio/bash@sha256:52ca3a8c0e9ef08f8503b1161481c57b260815f4ae1eeabbb6909a0d989ed718
+  # docker.io/swaleio/bash:5.2.37-r1
+  image: docker.io/swaleio/bash@sha256:96c22d2d84aee8650d7108b29b93bd9209279dbfad3acf680d05bda103e2f028
   args:
     - bash
     - -lc

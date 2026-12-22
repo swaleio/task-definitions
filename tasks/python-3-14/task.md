@@ -7,8 +7,8 @@ inputs:
     description: The Python program to run. Parameterize it by reading a variable the workflow sets under env (with os.environ), or by interpolating a trusted workflow expression into the program text.
     required: true
 exec:
-  # docker.io/library/python:3.14.11-slim-trixie
-  image: docker.io/library/python@sha256:03d49e06b761277805c529646a538515c22d7b1e2240fc62b704b0e027a2ae2e
+  # docker.io/library/python:3.14.11-trixie
+  image: docker.io/library/python@sha256:1a2244eb9c1f40330594e20bc12c862ec8c3aba4ad6f8d027305f24e5330f561
   args:
     - bash
     - -lc
@@ -32,6 +32,9 @@ subprocess.run([sys.executable, "-m", "pip", "install", "--quiet", "--target", "
 sys.path.insert(0, "/tmp/deps")
 import httpx
 ```
+
+The image is the full one, not slim, so it has the system libraries most
+wheels load and a C compiler for packages that build from source.
 
 `pip install --user` does not work inside one script: Python adds the user
 package directory to `sys.path` only if it exists when the interpreter starts.

@@ -7,8 +7,8 @@ inputs:
     description: The Bash script to run; samtools, bgzip and tabix are on PATH. Parameterize it by reading a variable the workflow sets under env, or by interpolating a trusted workflow expression into the script text.
     required: true
 exec:
-  # docker.io/swaleio/samtools:1.25
-  image: docker.io/swaleio/samtools@sha256:e78918ae3d51153b33d5fe732e37c826ec6e4998379a7790434807b3e95138ea
+  # docker.io/swaleio/samtools:1.25-r1
+  image: docker.io/swaleio/samtools@sha256:73fd263b17ee59a737ac0c6c41226ce38aeeacbd606d3fc080cc2846bff7f734
   args:
     - bash
     - -c

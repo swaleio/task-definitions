@@ -8,7 +8,7 @@ inputs:
     required: true
 exec:
   # docker.io/library/node:24.24.0-trixie-slim
-  image: docker.io/library/node@sha256:dba4ec110a0d6a2f5c030319586a231e634325e344b80577e25f9cbf303aa6f7
+  image: docker.io/library/node@sha256:fc3d17e5f2086c620cceb5410af6a7b1e44e6e3079865fbd991101784c896fe6
   args:
     - bash
     - -lc

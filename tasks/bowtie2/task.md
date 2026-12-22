@@ -7,8 +7,8 @@ inputs:
     description: The Bash script to run; bowtie2, bowtie2-build and samtools are on PATH. Parameterize it by reading a variable the workflow sets under env, or by interpolating a trusted workflow expression into the script text.
     required: true
 exec:
-  # docker.io/swaleio/bowtie2:2.5.5
-  image: docker.io/swaleio/bowtie2@sha256:f268c58450197531a8ca3853c084583a165414682402984dcc749a07239d6c50
+  # docker.io/swaleio/bowtie2:2.5.5-r1
+  image: docker.io/swaleio/bowtie2@sha256:6ac18dd54b4559a496de5a1f3df03eb8524f1386dadc74ac454f62a21d914a4f
   args:
     - bash
     - -c

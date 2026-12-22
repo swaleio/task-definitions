@@ -11,8 +11,9 @@ shared workspace — split across as many tasks as the frame range has chunks.
   under `/opt/blender` with `blender` on `PATH`; the X11/GL client libraries
   the binary links against (needed even without a display)
 - **User:** non-root `swale` (uid 1000)
-- **GPU:** `NVIDIA_DRIVER_CAPABILITIES=compute,utility`, so on a GPU compute
-  type the NVIDIA runtime mounts the driver Cycles needs for `CUDA`/`OPTIX`;
+- **GPU:** `NVIDIA_DRIVER_CAPABILITIES=compute,utility,graphics`, so on a GPU
+  compute type the NVIDIA runtime mounts the driver libraries Cycles needs for
+  `CUDA` and `OPTIX`;
   on CPU compute types the variable is inert
 - **`WORKDIR /mnt/workspace`**, **`ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]`**
 

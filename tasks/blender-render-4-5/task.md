@@ -25,8 +25,8 @@ outputs:
   path:
     description: The directory the frames were written to, i.e. the directory of the output input.
 exec:
-  # docker.io/swaleio/blender-4-5:4.5.18
-  image: docker.io/swaleio/blender-4-5@sha256:dbfaa7c8498e08ee25cfceb72ff5bfbbbc4b2cf2116edad866ae4f30abe1774e
+  # docker.io/swaleio/blender-4-5:4.5.18-r2
+  image: docker.io/swaleio/blender-4-5@sha256:92427774dcd0b98b597768320e3cdac5ba6c79ec2c181bb16a4378db43c871ad
 ---
 
 # Blender 4.5 render

@@ -7,8 +7,8 @@ inputs:
     description: The Bash script to run; fastqc is on PATH. Parameterize it by reading a variable the workflow sets under env, or by interpolating a trusted workflow expression into the script text.
     required: true
 exec:
-  # docker.io/swaleio/fastqc:0.13.0
-  image: docker.io/swaleio/fastqc@sha256:9cb91ae0197be047b1fde573ab3436a5f69d3da213c6110513153922568742b3
+  # docker.io/swaleio/fastqc:0.13.0-r1
+  image: docker.io/swaleio/fastqc@sha256:436086936c932f0369df981eb1b80fb41d865aeb55d4a22070845ce8a2774781
   args:
     - bash
     - -c

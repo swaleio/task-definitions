@@ -14,6 +14,11 @@ RUN python3 -c "import importlib.metadata as m; print('\n'.join(f'{n}=={m.versio
 # the non-root `swale` user the container runs as.
 RUN (userdel --remove ubuntu || true) && useradd --create-home --uid 1000 swale
 
+# vLLM reports usage to its stats server, and loading a model from the Hub
+# reports usage to huggingface.co, unless these are set.
+ENV VLLM_NO_USAGE_STATS=1 \
+    HF_HUB_DISABLE_TELEMETRY=1
+
 # The base image's ENTRYPOINT launches the OpenAI-compatible API server. Reset
 # it to empty so a task definition's exec.args form the full command line
 # (`lm_eval ...`).

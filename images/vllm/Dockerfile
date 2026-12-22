@@ -8,6 +8,11 @@ RUN (userdel --remove ubuntu || true) && useradd --create-home --uid 1000 swale
 # with it, adding -r1, -r2, ... when that version is already published.
 RUN python3 -c "import importlib.metadata as m; print(m.version('vllm').split('+')[0])" > /usr/share/swale-image-version
 
+# vLLM reports usage to its stats server, and loading a model from the Hub
+# reports usage to huggingface.co, unless these are set.
+ENV VLLM_NO_USAGE_STATS=1 \
+    HF_HUB_DISABLE_TELEMETRY=1
+
 # The base image's ENTRYPOINT launches the OpenAI-compatible API server. Reset
 # it to empty so the container's arguments form the full command line, which
 # can start any vllm command.

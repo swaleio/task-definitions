@@ -115,7 +115,7 @@ blocks:
             optimizer: adamw_bnb_8bit
             learning_rate: 0.0002
             bf16: auto
-            gradient_checkpointing: true
+            activation_checkpointing: true
             EOF
       train:
         name: QLoRA fine-tune

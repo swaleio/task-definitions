@@ -10,8 +10,8 @@ inputs:
     description: Absolute path inside the container to the trained LoRA adapter directory. Point it at the mounted workspace (e.g. ${{env.WORKFLOW_STORAGE}}/lora-out, the training config's output_dir) to consume the training task's result, or any other container-local path.
     required: true
 exec:
-  # docker.io/swaleio/axolotl:0.21.1-r1
-  image: docker.io/swaleio/axolotl@sha256:260ad57181b47daa7799f803d4427abd44a7f5ba2385401537ffc03cff82d74c
+  # docker.io/swaleio/axolotl:0.22.0
+  image: docker.io/swaleio/axolotl@sha256:100a4503046665d9ec9a23323da95eee7816e75aa1d5386eceaaade61ee99739
   args:
     - axolotl
     - merge-lora

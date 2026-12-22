@@ -10,8 +10,8 @@ inputs:
     description: Hugging Face access token for gated or private base models (pass a secret). Omit for public base models or local model directories.
     default: ""
 exec:
-  # docker.io/swaleio/axolotl:0.21.1-r1
-  image: docker.io/swaleio/axolotl@sha256:260ad57181b47daa7799f803d4427abd44a7f5ba2385401537ffc03cff82d74c
+  # docker.io/swaleio/axolotl:0.22.0
+  image: docker.io/swaleio/axolotl@sha256:100a4503046665d9ec9a23323da95eee7816e75aa1d5386eceaaade61ee99739
   env:
     HF_TOKEN: ${{inputs.token}}
   args:

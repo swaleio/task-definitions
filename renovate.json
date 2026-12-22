@@ -10,7 +10,8 @@
     "custom.regex",
     "dockerfile",
     "pip_requirements",
-    "npm"
+    "npm",
+    "github-actions"
   ],
   "dockerfile": {
     "managerFilePatterns": [
@@ -133,11 +134,18 @@
       "versioning": "regex:^full-cuda13-b(?<patch>\\d+)$"
     },
     {
-      "description": "A swale-built image is tagged with its tool's version, plus -r<N> for each rebuild on that version. Renovate's Docker versioning would read -r1 as a different variant and never offer it.",
+      "description": "A swale-built image is tagged with its tool's version, plus -r<N> for each rebuild on that version. Renovate's Docker versioning would read -r1 as a different variant and never offer it. Some tools have two-part versions, such as SAMtools 1.25, so the patch number is optional.",
       "matchDepNames": [
         "docker.io/swaleio/**"
       ],
-      "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)(?:-r(?<build>\\d+))?$"
+      "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)(?:\\.(?<patch>\\d+))?(?:-r(?<build>\\d+))?$"
+    },
+    {
+      "description": "A conda package's version, such as a Bioconda tool's an image pins, follows conda's own ordering. The conda datasource has no versioning of its own.",
+      "matchDatasources": [
+        "conda"
+      ],
+      "versioning": "conda"
     },
     {
       "description": "A swale-built image is published from a change that already built here, so definitions follow it as soon as it lands, in one pull request that merges itself once lint passes. A major version waits for review.",
@@ -353,6 +361,26 @@
         "patch"
       ],
       "automerge": true
+    },
+    {
+      "description": "The workflows' actions. Every update but a major one goes in one pull request, which merges itself once its checks pass; only lint.yml runs checks on a workflow change, so an update to the publish or release workflow alone waits for review, as a major update does.",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchUpdateTypes": [
+        "digest",
+        "minor",
+        "patch"
+      ],
+      "groupName": "workflow actions",
+      "automerge": true
+    },
+    {
+      "description": "A new release of an action waits three days before Renovate offers it, so a compromised release is more likely to be caught before anything here runs it.",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "minimumReleaseAge": "3 days"
     }
   ],
   "prHourlyLimit": 0,

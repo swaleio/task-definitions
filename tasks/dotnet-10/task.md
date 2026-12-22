@@ -8,7 +8,7 @@ inputs:
     required: true
 exec:
   # mcr.microsoft.com/dotnet/sdk:10.0.405
-  image: mcr.microsoft.com/dotnet/sdk@sha256:aff8e56307cc2389d1b07d60a2d9512402361d445be6e24630e1edf89ae50bcd
+  image: mcr.microsoft.com/dotnet/sdk@sha256:75e4e163eab3277548a21815b44d3ac4aef3ecfd86150ab7543ba9074555dc2e
   args:
     - bash
     - -lc

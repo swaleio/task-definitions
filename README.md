@@ -74,15 +74,17 @@ modify that software.
 **License texts.** Images built on Debian or Ubuntu carry the license texts and
 copyright notices their software ships with: `/usr/share/doc/<package>/copyright`
 and `/usr/share/common-licenses` for the distribution's packages, the
-`*.dist-info` directory of each Python package, and `/usr/share/licenses` or the
-tool's own directory for a tool installed another way.
+`*.dist-info` directory of each Python package, `/usr/share/licenses/<package>`
+for each conda package, and `/usr/share/licenses` or the tool's own directory
+for a tool installed another way.
 
 **Source code.** Some of that software, such as Bash, Git, FFmpeg, Blender and
 the GNU C Library, is under the GNU GPL or LGPL, which entitle you to its source
 code. Each image records the exact name and version of every package in it:
 list them with `dpkg-query -W -f '${source:Package} ${source:Version}\n'` on
-Debian and Ubuntu, `apk list -I` on Alpine and `pip list` for Python packages.
-The corresponding source code is published at:
+Debian and Ubuntu, `apk list -I` on Alpine, `pip list` for Python packages and
+`ls /opt/<tool>/conda-meta` for conda packages. The corresponding source code
+is published at:
 
 - Debian packages:
   `https://snapshot.debian.org/package/<source-package>/<version>/`
@@ -95,6 +97,13 @@ The corresponding source code is published at:
 - Python packages: `https://pypi.org/project/<name>/<version>/#files`. The
   compiler runtime libraries inside some wheels (libgfortran, libgomp,
   libquadmath) are part of GCC: <https://gcc.gnu.org/>
+- Conda packages, from conda-forge and Bioconda: the recipe each was built
+  from names its source archive by URL and checksum. It is inside the package
+  file, at `info/recipe`, whose URL `/opt/<tool>/conda-meta/<package>.json`
+  gives. The GCC runtime libraries among them are part of GCC:
+  <https://gcc.gnu.org/>
+- Bowtie 2: `https://github.com/BenLangmead/bowtie2/tree/v<version>`
+- FastQC: `https://github.com/s-andrews/FastQC/tree/v<version>`
 - FFmpeg, which OpenCV's Python package bundles:
   <https://ffmpeg.org/releases/>, in the release OpenCV's build files name for
   that wheel.

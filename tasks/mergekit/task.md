@@ -113,10 +113,10 @@ blocks:
         start_on:
           - merge
         args:
-          target: my-project/models:merged
+          target: ${{env.WORKFLOW_PROJECT_NAME}}/models:merged
           source: ${{env.WORKFLOW_STORAGE}}/merged
-          account: my-account
-          token: ${{secrets.swale_token}}
+          account: ${{env.WORKFLOW_ACCOUNT_NAME}}
+          token: ${{secrets.WORKFLOW_TOKEN}}
 ```
 
 ## License

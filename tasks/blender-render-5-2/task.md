@@ -25,8 +25,8 @@ outputs:
   path:
     description: The directory the frames were written to, i.e. the directory of the output input.
 exec:
-  # docker.io/swaleio/blender-5-2:5.2.5-r2
-  image: docker.io/swaleio/blender-5-2@sha256:7e2afd46fe42e4f2f1beb13913f04ae8b5c08c3c551da0478e56fe010a7d8c86
+  # docker.io/swaleio/blender-5-2:5.2.6-r2
+  image: docker.io/swaleio/blender-5-2@sha256:bd16090ad86a33621e551649093281cd40ec624d05a32f8d6a7bf32feceb51d6
 ---
 
 # Blender 5.2 render
@@ -97,9 +97,9 @@ blocks:
         name: Fetch the scene
         uses: swaleio/swale-pull
         args:
-          target: my-project/scenes:latest
+          target: ${{env.WORKFLOW_PROJECT_NAME}}/scenes:latest
           dest: ${{env.WORKFLOW_STORAGE}}/scene
-          account: my-account
+          account: ${{env.WORKFLOW_ACCOUNT_NAME}}
           token: ${{secrets.WORKFLOW_TOKEN}}
       render_chunks:
         name: Render frame chunks
@@ -127,9 +127,9 @@ blocks:
           - encode
         uses: swaleio/swale-push
         args:
-          target: my-project/renders:latest
+          target: ${{env.WORKFLOW_PROJECT_NAME}}/renders:latest
           source: ${{env.WORKFLOW_STORAGE}}/out
-          account: my-account
+          account: ${{env.WORKFLOW_ACCOUNT_NAME}}
           token: ${{secrets.WORKFLOW_TOKEN}}
 
   render_chunk:

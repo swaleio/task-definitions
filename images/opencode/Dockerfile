@@ -1,4 +1,4 @@
-FROM node:24-trixie-slim@sha256:83079001d4ca6bf276035aa1c7b819b9542fc87a858a4fdc52ccc014bbf92143
+FROM node:24-trixie-slim@sha256:fc3d17e5f2086c620cceb5410af6a7b1e44e6e3079865fbd991101784c896fe6
 
 # OpenCode's Linux x64 build, from the npm package that holds only that binary.
 # OpenCode's main package pulls in every Linux build, four times the size, and
@@ -46,7 +46,7 @@ ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
 # The description also becomes the Docker Hub short description, which the
 # registry does not read from labels at all.
 LABEL org.opencontainers.image.title="OpenCode"
-LABEL org.opencontainers.image.description="OpenCode, run unattended in Swale workflows. Backs the opencode task."
+LABEL org.opencontainers.image.description="OpenCode, run unattended in Swale workflows."
 LABEL org.opencontainers.image.source="https://github.com/swaleio/task-definitions"
 LABEL org.opencontainers.image.documentation="https://github.com/swaleio/task-definitions/blob/main/images/opencode/README.md"
 LABEL org.opencontainers.image.licenses="MIT"

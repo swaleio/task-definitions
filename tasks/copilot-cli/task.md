@@ -34,8 +34,8 @@ outputs:
   result:
     description: The agent's final answer, as a JSON string.
 exec:
-  # docker.io/swaleio/copilot-cli:1.0.122
-  image: docker.io/swaleio/copilot-cli@sha256:4ff9af6feb33ae1f14dcd7b0d8b2b242560feb960d6fc443079d3d8748a7d75a
+  # docker.io/swaleio/copilot-cli:1.0.122-r2
+  image: docker.io/swaleio/copilot-cli@sha256:59630ed6b0159ac43567f35487e3d3933ee96315cd93996e5b88435aea3ebc68
   args: []
 ---
 

@@ -1,6 +1,6 @@
 #!/bin/bash
-# Entry point for the swale-built `pi-coding-agent` image backing the
-# pi-coding-agent task. It runs Pi once, unattended, in the caller's directory,
+# Entry point for the swale-built `pi-coding-agent` image.
+# It runs Pi once, unattended, in the caller's directory,
 # and publishes its final answer as the `result` output. Every setting comes
 # from the task's INPUT_* environment variables.
 set -euo pipefail

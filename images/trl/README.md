@@ -1,8 +1,7 @@
 # trl
 
-Swale-built image backing the TRL task definitions: `trl-sft`, `trl-dpo`,
-`trl-reward`, `trl-kto`, `trl-grpo`, `trl-rloo` and `trl-distillation`. It
-layers Hugging Face [TRL](https://huggingface.co/docs/trl) and the training
+Swale-built image that layers Hugging Face [TRL](https://huggingface.co/docs/trl)
+and the training
 stack it drives on top of the official PyTorch CUDA runtime, so a workflow can
 run any of TRL's trainers from a config file without a build step.
 
@@ -17,14 +16,12 @@ run any of TRL's trainers from a config file without a build step.
 
 ## Invocation
 
-The image declares **no entrypoint** (the PyTorch base leaves it unset), so a
-task definition's `exec.args` are the **full** command line, such as
-`["trl", "dpo", "--config", "${{inputs.config}}"]`.
+The image declares **no entrypoint** (the PyTorch base leaves it unset), so the
+container's arguments are the **full** command line, such as
+`trl dpo --config <config.yaml>`.
 
-Hugging Face authentication is not the image's job: a definition that needs it
-maps its `token` input to `HF_TOKEN` via its own `exec.env` (an omitted token
-resolves to an empty `HF_TOKEN`, which the Hugging Face stack treats as no
-token).
+The image sets no Hugging Face token. The Hugging Face stack reads one from
+`HF_TOKEN`, and an empty `HF_TOKEN` counts as no token.
 
 ## GPU
 

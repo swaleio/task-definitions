@@ -16,8 +16,8 @@ inputs:
     description: Spoken language as a two-letter code (en, de, ...), or auto to detect it. Defaults to en, as whisper.cpp does; English-only models (*.en.bin) take only en.
     default: "en"
 exec:
-  # docker.io/swaleio/whisper-cpp:1.9.6-r1
-  image: docker.io/swaleio/whisper-cpp@sha256:d1d7ed77a8b42e369b03aa5d17a988a9739fb80bf2a5b4d57803cbd37c2be40b
+  # docker.io/swaleio/whisper-cpp:1.9.6-r2
+  image: docker.io/swaleio/whisper-cpp@sha256:8acb9e45543d92dc5294ce36c5b7bd97f3aad429d06f9f1243c4b41c6e2d7ac2
   args:
     - whisper-cli
     - "--model"

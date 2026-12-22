@@ -1,4 +1,4 @@
-FROM ollama/ollama:0.40.21@sha256:8079c3b9ed3c128e1eb2f5f59157f5ad895b7050eb8a9fcd4c06f496b282c3fd
+FROM ollama/ollama:0.40.25@sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d
 
 RUN (userdel --remove ubuntu || true) && useradd --create-home --uid 1000 swale
 
@@ -33,7 +33,7 @@ ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
 # The description also becomes the Docker Hub short description, which the
 # registry does not read from labels at all.
 LABEL org.opencontainers.image.title="Ollama"
-LABEL org.opencontainers.image.description="Ollama server that pulls a model then serves it, for Swale runner tasks. Backs ollama-serve."
+LABEL org.opencontainers.image.description="Ollama server that pulls a model then serves it, for Swale runner tasks."
 LABEL org.opencontainers.image.source="https://github.com/swaleio/task-definitions"
 LABEL org.opencontainers.image.documentation="https://github.com/swaleio/task-definitions/blob/main/images/ollama/README.md"
 LABEL org.opencontainers.image.licenses="MIT"

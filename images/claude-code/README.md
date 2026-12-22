@@ -1,10 +1,10 @@
 # claude-code
 
-Swale-built image backing the `claude-code` task definition. It runs
+Swale-built image that runs
 [Claude Code](https://code.claude.com/docs), Anthropic's coding agent, once and
 unattended in a directory the caller names, and emits the agent's final answer
-as a task output. It is built to run that task and is not meant to be run on
-its own.
+as a task output. It is built to run as a Swale task and is not meant to be
+run on its own.
 
 - **Base:** `node:24-trixie-slim`
 - **Installed:** Claude Code from Anthropic's npm package

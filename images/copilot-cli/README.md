@@ -1,10 +1,10 @@
 # copilot-cli
 
-Swale-built image backing the `copilot-cli` task definition. It runs
+Swale-built image that runs
 [GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli)
 once and unattended in a directory the caller names, and emits the agent's
-final answer as a task output. It is built to run that task and is not meant to
-be run on its own.
+final answer as a task output. It is built to run as a Swale task and is not
+meant to be run on its own.
 
 - **Base:** `node:24-trixie-slim`
 - **Installed:** GitHub Copilot CLI from GitHub's npm package `@github/copilot`,

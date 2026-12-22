@@ -6,9 +6,10 @@
 #
 # For a pull request, <before-sha> is the base it targets.
 #
-# The two are independent concerns. A README is not part of the build, so
-# changing one must not rebuild gigabytes; a Dockerfile change does not touch
-# the description. A commit doing both gets both, the description once the
+# The two are independent concerns. A README is not part of the build, and the
+# description label changes nothing the image runs, so changing either must not
+# rebuild gigabytes: it refreshes the description. Any other Dockerfile change
+# rebuilds the image. A commit doing both gets both, the description once the
 # build is done.
 set -euo pipefail
 
@@ -56,19 +57,28 @@ else
   [ -n "$before" ] || before=$(git rev-parse HEAD^)
   changed=$(git diff --name-only "$before...$head_sha" -- images/)
   # Comment-only changes rebuild nothing, except a `#!` line or a Dockerfile
-  # parser directive. Per file, because git 2.43's --name-only ignores -I.
+  # parser directive, and neither does a change to the description label
+  # alone. Per file, because git 2.43's --name-only ignores -I.
+  description='^LABEL org\.opencontainers\.image\.description='
   built=""
   while IFS= read -r file; do
     [ -n "$file" ] || continue
-    if ! git diff --quiet -I '^[[:space:]]*#[^!]' -I '^[[:space:]]*#$' "$before...$head_sha" -- "$file"; then
+    if ! git diff --quiet -I '^[[:space:]]*#[^!]' -I '^[[:space:]]*#$' -I "$description" "$before...$head_sha" -- "$file"; then
       built+="$file"$'\n'
     fi
   done <<< "$changed"
   directives=$(git diff -U0 "$before...$head_sha" -- images/ | awk '
     /^\+\+\+ b\// { file = substr($0, 7) }
     tolower($0) ~ /^[-+]#[[:space:]]*(syntax|escape|check)[[:space:]]*=/ { print file }')
+  # A Dockerfile whose description label changed, which Docker Hub shows. The
+  # old side's name counts too, so a deleted file is not taken for the last one.
+  described=$(git diff -U0 "$before...$head_sha" -- images/ | awk '
+    /^--- a\// { file = substr($0, 7) }
+    /^\+\+\+ b\// { file = substr($0, 7) }
+    /^[-+]LABEL org\.opencontainers\.image\.description=/ { print file }')
   build=$(printf '%s\n%s\n' "$built" "$directives" | awk -F/ 'NF > 1 && $NF != "README.md" { print $2 }' | sort -u | existing)
-  sync=$(printf '%s\n' "$changed" | awk -F/ 'NF > 1 && $NF == "README.md" { print $2 }' | sort -u | existing)
+  sync=$(printf '%s\n' "$changed" | awk -F/ 'NF > 1 && $NF == "README.md" { print $2 }'; printf '%s\n' "$described" | awk -F/ 'NF > 1 { print $2 }')
+  sync=$(printf '%s\n' "$sync" | sort -u | existing)
 fi
 
 build_json=$(printf '%s\n' "$build" | awk "$to_json")

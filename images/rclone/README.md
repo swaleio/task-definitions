@@ -1,7 +1,7 @@
 # swaleio/rclone
 
-A thin wrapper around [rclone](https://rclone.org) that backs the `rclone-copy`
-task. It configures a single rclone remote named **`remote`** from task inputs
+A thin wrapper around [rclone](https://rclone.org). It configures a single
+rclone remote named **`remote`** from task inputs
 and runs `rclone copy <source> <dest>`.
 
 ## The remote model
@@ -65,8 +65,9 @@ rclone copy "$INPUT_SOURCE" "$INPUT_DEST" $INPUT_FLAGS
 
 - `source` and `dest` are `remote:path` (with a local `/mnt/workspace/...` path
   on one side to read from or write to the shared workspace).
-- `flags` is optional extra rclone flags (e.g. `--dry-run --progress`), passed
-  through verbatim.
+- `flags` is optional extra rclone flags (e.g. `--dry-run --progress`), split
+  on whitespace with pathname expansion off, so a filter such as
+  `--include *.csv` reaches rclone as typed.
 
 The image is Alpine-based and runs as the base image's non-root `rclone` user
 (UID 1009) with `ca-certificates` already installed.

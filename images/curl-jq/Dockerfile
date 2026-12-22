@@ -20,7 +20,7 @@ ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
 # The description also becomes the Docker Hub short description, which the
 # registry does not read from labels at all.
 LABEL org.opencontainers.image.title="curl + jq"
-LABEL org.opencontainers.image.description="curl and jq for HTTP requests in Swale workflows. Backs the http-request task."
+LABEL org.opencontainers.image.description="curl and jq for HTTP requests in Swale workflows."
 LABEL org.opencontainers.image.source="https://github.com/swaleio/task-definitions"
 LABEL org.opencontainers.image.documentation="https://github.com/swaleio/task-definitions/blob/main/images/curl-jq/README.md"
 LABEL org.opencontainers.image.licenses="curl AND MIT"

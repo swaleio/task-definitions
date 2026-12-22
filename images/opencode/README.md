@@ -1,6 +1,6 @@
 # opencode
 
-Swale-built image backing the `opencode` task definition. It runs
+Swale-built image that runs
 [OpenCode](https://opencode.ai/docs), the open-source coding agent, once and
 unattended in a directory the caller names, and emits the agent's final answer
 as a task output.

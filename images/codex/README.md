@@ -1,6 +1,6 @@
 # codex
 
-Swale-built image backing the `codex` task definition. It runs
+Swale-built image that runs
 [Codex CLI](https://github.com/openai/codex), OpenAI's coding agent, once and
 unattended in a directory the caller names, and emits the agent's final answer
 as a task output.

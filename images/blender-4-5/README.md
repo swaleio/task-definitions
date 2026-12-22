@@ -1,6 +1,6 @@
 # blender-4-5
 
-Swale-built image backing the `blender-render-4-5` task definition. It packages the
+Swale-built image that packages the
 official [Blender](https://www.blender.org/) 4.5 LTS Linux build for background
 (`-b`) rendering, so a workflow can render a `.blend` file's frames into the
 shared workspace — split across as many tasks as the frame range has chunks.
@@ -11,14 +11,15 @@ shared workspace — split across as many tasks as the frame range has chunks.
   under `/opt/blender` with `blender` on `PATH`; the X11/GL client libraries
   the binary links against (needed even without a display)
 - **User:** non-root `swale` (uid 1000)
-- **GPU:** `NVIDIA_DRIVER_CAPABILITIES=compute,utility`, so on a GPU compute
-  type the NVIDIA runtime mounts the driver Cycles needs for `CUDA`/`OPTIX`;
+- **GPU:** `NVIDIA_DRIVER_CAPABILITIES=compute,utility,graphics`, so on a GPU
+  compute type the NVIDIA runtime mounts the driver libraries Cycles needs for
+  `CUDA` and `OPTIX`;
   on CPU compute types the variable is inert
 - **`WORKDIR /mnt/workspace`**, **`ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]`**
 
 ## Invocation
 
-The task definition passes no `exec.args`; the entrypoint assembles the whole
+The entrypoint takes no arguments: it assembles the whole
 Blender command line from the task's inputs (`INPUT_*` env vars injected by the
 platform), in the order Blender requires:
 

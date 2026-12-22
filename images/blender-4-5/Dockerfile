@@ -1,4 +1,4 @@
-FROM ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
+FROM ubuntu:24.04@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
 
 # Blender 4.5 LTS, the official Linux build straight from download.blender.org,
 # verified against the SHA-256 file Blender publishes beside it. Renovate moves
@@ -9,7 +9,7 @@ FROM ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d150
 # needs are the X11/GL client libraries the binary links against - required even
 # for background rendering, where no display is ever opened.
 # renovate: datasource=github-tags depName=blender/blender
-ARG BLENDER_VERSION=4.5.17
+ARG BLENDER_VERSION=4.5.18
 
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
@@ -34,9 +34,10 @@ RUN chmod +x /usr/local/bin/entrypoint.sh
 
 # Cycles reaches the GPU through the driver the NVIDIA container runtime mounts
 # in, which it does only for the capabilities the image asks for. Plain base
-# images ask for nothing, so name the two Cycles needs; a CPU compute type has
+# images ask for nothing, so name what Cycles needs: compute for CUDA, and
+# graphics for the OptiX library OPTIX renders through. A CPU compute type has
 # no runtime to read this and ignores it.
-ENV NVIDIA_DRIVER_CAPABILITIES=compute,utility
+ENV NVIDIA_DRIVER_CAPABILITIES=compute,utility,graphics
 
 # Blender keeps its user configuration under the home directory, which the
 # platform mounts writable and per-task; the install itself stays read-only.
@@ -55,7 +56,7 @@ ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
 # The description also becomes the Docker Hub short description, which the
 # registry does not read from labels at all.
 LABEL org.opencontainers.image.title="Blender 4.5 LTS"
-LABEL org.opencontainers.image.description="Blender 4.5 LTS for background rendering in Swale workflows. Backs the blender-render-4-5 task."
+LABEL org.opencontainers.image.description="Blender 4.5 LTS for background rendering in Swale workflows."
 LABEL org.opencontainers.image.source="https://github.com/swaleio/task-definitions"
 LABEL org.opencontainers.image.documentation="https://github.com/swaleio/task-definitions/blob/main/images/blender-4-5/README.md"
 LABEL org.opencontainers.image.licenses="GPL-2.0-or-later"

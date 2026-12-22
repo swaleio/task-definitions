@@ -2,8 +2,8 @@
 
 A small Alpine-based image bundling **curl**, **jq**, and CA certificates, with an
 entry point that performs a single HTTP request and reports its outcome the way
-the Swale container contract expects. It is the swale-built image behind Swale's
-**`http-request`** task and is not intended to be run standalone.
+the Swale container contract expects. It is built to run as a Swale task and
+is not intended to be run standalone.
 
 The entry point assembles the curl invocation from `INPUT_*` environment
 variables (injected by the platform from task inputs), writes the response body

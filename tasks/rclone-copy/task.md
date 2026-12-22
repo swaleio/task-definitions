@@ -31,8 +31,8 @@ inputs:
     description: Extra rclone flags appended to the copy command, split on whitespace (e.g. "--s3-region eu-west-1 --transfers 8"). Also how SFTP/HTTP connection details are supplied — see below.
     default: ""
 exec:
-  # docker.io/swaleio/rclone:1.76.0
-  image: docker.io/swaleio/rclone@sha256:4e7d800fb1e07cdafcacc47e69d786167b54bb96940c8b7415c55cf431eeb2fc
+  # docker.io/swaleio/rclone:1.76.1-r1
+  image: docker.io/swaleio/rclone@sha256:265425a5ca41d78978e9d35106b896e833f8c7fc00c7b6e032792367010fea33
   args: []
 ---
 
@@ -70,7 +70,9 @@ Which credential inputs you set depends on `remote_type`:
 For SFTP and HTTP, supply the non-secret connection details as backend flags
 through `flags` (e.g. `--sftp-host files.example.com --sftp-user alice`).
 Backend-specific tuning for any remote — region, endpoint, chunk size,
-concurrency — also goes through `flags`.
+concurrency — also goes through `flags`. The value is split on whitespace and
+goes through no other shell processing, so write a filter such as
+`--include *.csv` without quotes: quotes reach rclone as typed.
 
 ## Inputs
 

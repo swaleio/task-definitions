@@ -1,7 +1,7 @@
 # hf-cli
 
-Swale-built image backing the `hf-download` and `hf-upload` task definitions. It
-wraps the [Hugging Face CLI](https://huggingface.co/docs/huggingface_hub) (`hf`)
+Swale-built image that wraps the
+[Hugging Face CLI](https://huggingface.co/docs/huggingface_hub) (`hf`)
 so a workflow can pull models/datasets into the shared workspace or push
 artifacts back to the Hub.
 
@@ -18,10 +18,9 @@ artifacts back to the Hub.
 
 ## Invocation
 
-The task definition's `exec.args` are appended to the entrypoint as the `hf`
-command line, e.g. `["download", "${{inputs.repo}}", "--local-dir",
-"${{inputs.dest}}"]`. The entrypoint then augments that command line from these
-inputs before running `hf "$@"`:
+The container's arguments are the `hf` command line, such as
+`download <repo> --local-dir <dest>`. The entrypoint augments that command line
+from these inputs before running `hf "$@"`:
 
 | Input env | Applies to | Effect |
 |-----------|------------|--------|
@@ -39,9 +38,8 @@ After a successful `download`, the entrypoint appends
 path=<dest>
 ```
 
-to `$WORKFLOW_TASK_OUTPUT`, where `<dest>` is the full path from `INPUT_DEST`
-(the caller-supplied, required `dest` input). The consuming task must declare a
-`path` output. `upload` emits nothing.
+to `$WORKFLOW_TASK_OUTPUT`, where `<dest>` is the full path from `INPUT_DEST`.
+The consuming task must declare a `path` output. `upload` emits nothing.
 
 ## Tags
 

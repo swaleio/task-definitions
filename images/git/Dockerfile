@@ -1,4 +1,4 @@
-FROM alpine/git:2.56.1@sha256:e4b3f90659bd0bb4f68a3ebbefe976ec5d7b65e9299ec7f11448ecb876b719ec
+FROM alpine/git:2.56.1@sha256:9715cfe170c5ace9f686bf65e325bca30296b8ad7ba20a910e4db2df17a224d5
 
 RUN apk add --no-cache git-lfs openssh-client ca-certificates \
  && git lfs install --system \
@@ -21,7 +21,7 @@ ENTRYPOINT ["/opt/git/entrypoint.sh"]
 # The description also becomes the Docker Hub short description, which the
 # registry does not read from labels at all.
 LABEL org.opencontainers.image.title="Git"
-LABEL org.opencontainers.image.description="Git with LFS and non-interactive token auth for Swale workflows. Backs the git-clone task."
+LABEL org.opencontainers.image.description="Git with LFS and non-interactive token auth for Swale workflows."
 LABEL org.opencontainers.image.source="https://github.com/swaleio/task-definitions"
 LABEL org.opencontainers.image.documentation="https://github.com/swaleio/task-definitions/blob/main/images/git/README.md"
 LABEL org.opencontainers.image.licenses="GPL-2.0-only"

@@ -1,6 +1,6 @@
 # tesseract
 
-Swale-built image backing the `tesseract` task definition. It is Debian's own
+Swale-built image holding Debian's own
 build of [Tesseract](https://github.com/tesseract-ocr/tesseract), the
 open-source OCR engine, with the trained data for every language and script
 Debian packages, so a workflow can read scanned pages into text, searchable
@@ -15,9 +15,9 @@ PDF, hOCR, TSV, ALTO or PAGE.
 
 ## Invocation
 
-The image declares **no entrypoint**, so a task definition's `exec.args` are the
-**full** command line: `["tesseract", "<image>", "<output base>", "-l",
-"eng", "--psm", "3", "txt"]`. `tesseract --list-langs` lists the languages.
+The image declares **no entrypoint**, so the container's arguments are the
+**full** command line, such as `tesseract <image> <output base> -l eng --psm 3 txt`.
+`tesseract --list-langs` lists the languages.
 
 ## Tags
 

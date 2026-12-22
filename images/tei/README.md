@@ -1,14 +1,14 @@
 # tei
 
-Swale-built image backing the `tei-serve` task definition. It runs Hugging
+Swale-built image that runs Hugging
 Face's [Text Embeddings Inference](https://github.com/huggingface/text-embeddings-inference)
 (TEI) server, which serves embedding, reranker and sequence-classification
 models over HTTP, on top of TEI's own CUDA image, adjusted for how Swale runs a
 task.
 
 - **Base:** TEI's `cuda-<version>` image, which holds a build of the server for
-  each GPU generation (including the A100 and H100) and an entrypoint that
-  picks the one for the GPU it finds
+  each GPU generation TEI supports and an entrypoint that picks the one for the
+  GPU it finds
 - **Changes:** the Hub model cache moves from `/data`, which a task cannot
   write, to the task's home directory, unless `HUGGINGFACE_HUB_CACHE` names
   another; the default port is 8080 rather than 80; the image records TEI's
@@ -19,15 +19,17 @@ task.
 
 ## Invocation
 
-A task definition's `exec.args` are the server's options:
-`["--model-id", "<repo id or directory>", "--hostname", "0.0.0.0", "--port",
-"8080"]`. TEI reads its listen address from `HOSTNAME` when `--hostname` is
+The container's arguments are the server's options, such as
+`--model-id <repo id or directory> --hostname 0.0.0.0 --port 8080`. TEI reads
+its listen address from `HOSTNAME` when `--hostname` is
 not given, which in a container holds the container's host name, so pass it.
 
 ## GPU
 
-The image starts only where `nvidia-smi` finds a GPU; on a CPU compute type it
-exits at once.
+The image starts only where `nvidia-smi` finds a GPU that TEI has a build for;
+on a CPU compute type, or on a GPU of another generation, it exits at once.
+[TEI's entrypoint](https://github.com/huggingface/text-embeddings-inference/blob/main/cuda-all-entrypoint.sh)
+lists its builds by CUDA compute capability.
 
 ## Tags
 

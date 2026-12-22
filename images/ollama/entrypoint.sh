@@ -39,9 +39,9 @@ if [ -z "$ready" ]; then
   exit 1
 fi
 
-# Pull the requested model (INPUT_MODEL carries the required `model` input).
-# Multi-gigabyte pulls take minutes; consumers poll readiness against the API
-# (see the ollama-serve task docs for the pull-time caveat). Pulled layers land
+# Pull the requested model, when one is named. Multi-gigabyte pulls take
+# minutes, and the API answers before the pull ends, so consumers that need the
+# model check for it, not just for an answer. Pulled layers land
 # under the home directory and live exactly as long as the runner pod.
 if [ -n "$INPUT_MODEL" ]; then
   ollama pull "$INPUT_MODEL"

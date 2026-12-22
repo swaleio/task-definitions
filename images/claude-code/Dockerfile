@@ -1,4 +1,4 @@
-FROM node:24-trixie-slim@sha256:83079001d4ca6bf276035aa1c7b819b9542fc87a858a4fdc52ccc014bbf92143
+FROM node:24-trixie-slim@sha256:fc3d17e5f2086c620cceb5410af6a7b1e44e6e3079865fbd991101784c896fe6
 
 # Claude Code from Anthropic's npm package, installed unmodified. Renovate moves
 # it to the version Anthropic's `stable` channel names.
@@ -42,7 +42,7 @@ ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
 # The description also becomes the Docker Hub short description, which the
 # registry does not read from labels at all.
 LABEL org.opencontainers.image.title="Claude Code"
-LABEL org.opencontainers.image.description="Anthropic's Claude Code, run unattended in Swale workflows. Backs the claude-code task."
+LABEL org.opencontainers.image.description="Anthropic's Claude Code, run unattended in Swale workflows."
 LABEL org.opencontainers.image.source="https://github.com/swaleio/task-definitions"
 LABEL org.opencontainers.image.documentation="https://github.com/swaleio/task-definitions/blob/main/images/claude-code/README.md"
 LABEL org.opencontainers.image.licenses="LicenseRef-Claude-Code"

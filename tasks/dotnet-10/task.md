@@ -7,8 +7,8 @@ inputs:
     description: The shell script to run. The dotnet CLI is on PATH. Parameterize it by reading a variable the workflow sets under env, or by interpolating a trusted workflow expression into the script text.
     required: true
 exec:
-  # mcr.microsoft.com/dotnet/sdk:10.0.404
-  image: mcr.microsoft.com/dotnet/sdk@sha256:cf3f65c82e25016f002204a1940137934f5a368b4fa7084b6b744b08a4832eff
+  # mcr.microsoft.com/dotnet/sdk:10.0.405
+  image: mcr.microsoft.com/dotnet/sdk@sha256:75e4e163eab3277548a21815b44d3ac4aef3ecfd86150ab7543ba9074555dc2e
   args:
     - bash
     - -lc

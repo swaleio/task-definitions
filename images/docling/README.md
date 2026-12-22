@@ -1,6 +1,6 @@
 # docling
 
-Swale-built image backing the `docling` task definition. It installs
+Swale-built image that installs
 [Docling](https://github.com/docling-project/docling), which converts PDF,
 Word, PowerPoint, Excel, HTML and image files into Markdown, JSON, HTML or
 plain text, reading page layout, tables and reading order with its own models
@@ -18,9 +18,8 @@ converts without downloading anything.
 
 ## Invocation
 
-The image declares **no entrypoint**, so a task definition's `exec.args` are the
-**full** command line: `["docling", "convert", "<source>", "--output",
-"<dir>", "--to", "md"]`.
+The image declares **no entrypoint**, so the container's arguments are the
+**full** command line, such as `docling convert <source> --output <dir> --to md`.
 
 ## Compute
 

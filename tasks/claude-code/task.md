@@ -31,8 +31,8 @@ outputs:
   result:
     description: The agent's final answer, as a JSON string.
 exec:
-  # docker.io/swaleio/claude-code:2.1.332
-  image: docker.io/swaleio/claude-code@sha256:5b69eb4244cfa9c304250d7f80b09c944876780d04778ea22b63e89f46f48da5
+  # docker.io/swaleio/claude-code:2.1.332-r2
+  image: docker.io/swaleio/claude-code@sha256:9038b473c8570d206362fed26dacb774360ed7d7893c450e058b137387f54a3f
   args: []
 ---
 

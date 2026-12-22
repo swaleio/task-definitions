@@ -1,6 +1,6 @@
 # whisper-cpp
 
-Swale-built image backing the `whisper-cpp` task definition. It compiles a
+Swale-built image that compiles a
 release of [whisper.cpp](https://github.com/ggml-org/whisper.cpp), the C/C++
 implementation of OpenAI's Whisper speech recognition, so a workflow can
 transcribe audio on a GPU or a CPU compute type. whisper.cpp's own registry
@@ -18,9 +18,9 @@ publishes images only under moving tags, none of which names a release.
 
 ## Invocation
 
-The image declares **no entrypoint**, so a task definition's `exec.args` are the
-**full** command line: `["whisper-cli", "--model", "<model.bin>", "--file",
-"<audio>", ...]`. `whisper-cli` reads WAV, MP3 and FLAC.
+The image declares **no entrypoint**, so the container's arguments are the
+**full** command line, such as `whisper-cli --model <model.bin> --file <audio>`.
+`whisper-cli` reads WAV, MP3 and FLAC.
 
 Models are files in whisper.cpp's format, such as those in
 [ggerganov/whisper.cpp](https://huggingface.co/ggerganov/whisper.cpp) on the

@@ -7,7 +7,7 @@ FROM axolotlai/axolotl-base:main-base-py3.12-cu130-2.13.0@sha256:54c80b70f3cedf1
 # Axolotl release that needs another PyTorch needs the base tag changed too.
 # constraints.txt holds back the dependencies whose newest release breaks here.
 # renovate: datasource=pypi depName=axolotl
-ARG AXOLOTL_VERSION=0.21.1
+ARG AXOLOTL_VERSION=0.22.0
 COPY excludes.txt constraints.txt /tmp/
 RUN uv pip uninstall --python /workspace/axolotl-venv/bin/python causal_conv1d \
  && uv pip install --python /workspace/axolotl-venv/bin/python \
@@ -15,8 +15,6 @@ RUN uv pip uninstall --python /workspace/axolotl-venv/bin/python causal_conv1d \
  && uv pip install --python /workspace/axolotl-venv/bin/python --no-build-isolation \
       --excludes /tmp/excludes.txt --constraints /tmp/constraints.txt \
       "axolotl[deepspeed,optimizers,ray,fla,ringmaster]==${AXOLOTL_VERSION}" \
- && uv pip install --python /workspace/axolotl-venv/bin/python \
-      "cut-cross-entropy[transformers] @ git+https://github.com/axolotl-ai-cloud/ml-cross-entropy.git@26d967c838399f7422967b453e32ed099ff2789d" \
  && if uv pip show --python /workspace/axolotl-venv/bin/python apollo-torch >/dev/null 2>&1; then \
       echo "apollo-torch must not be in this image" >&2; exit 1; \
     fi \
@@ -42,6 +40,11 @@ RUN chmod 755 /root \
 
 COPY entrypoint.sh /opt/axolotl/entrypoint.sh
 RUN chmod 755 /opt/axolotl/entrypoint.sh
+
+# Axolotl reports usage to PostHog, and the TRL trainers its RL methods build on
+# report each run to huggingface.co, unless these are set.
+ENV AXOLOTL_DO_NOT_TRACK=1 \
+    HF_HUB_DISABLE_TELEMETRY=1
 
 # The version of the tool this image is built around. Publishing tags the image
 # with it, adding -r1, -r2, ... when that version is already published.

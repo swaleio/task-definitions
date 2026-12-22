@@ -18,6 +18,7 @@ it runs as a non-root user.
   readable that was not already
 - **User:** non-root `swale` (uid 1000; replaces the Ubuntu base image's
   default uid-1000 user)
+- **Telemetry:** off (`AXOLOTL_DO_NOT_TRACK=1`, `HF_HUB_DISABLE_TELEMETRY=1`)
 - **`WORKDIR /mnt/workspace`**, so the relative paths Axolotl writes, such as
   its prepared-dataset cache, land somewhere writable
 - **`ENTRYPOINT ["/opt/axolotl/entrypoint.sh"]`**, which puts the CUDA 13

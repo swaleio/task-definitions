@@ -15,8 +15,6 @@ RUN uv pip uninstall --python /workspace/axolotl-venv/bin/python causal_conv1d \
  && uv pip install --python /workspace/axolotl-venv/bin/python --no-build-isolation \
       --excludes /tmp/excludes.txt --constraints /tmp/constraints.txt \
       "axolotl[deepspeed,optimizers,ray,fla,ringmaster]==${AXOLOTL_VERSION}" \
- && uv pip install --python /workspace/axolotl-venv/bin/python \
-      "cut-cross-entropy[transformers] @ git+https://github.com/axolotl-ai-cloud/ml-cross-entropy.git@26d967c838399f7422967b453e32ed099ff2789d" \
  && if uv pip show --python /workspace/axolotl-venv/bin/python apollo-torch >/dev/null 2>&1; then \
       echo "apollo-torch must not be in this image" >&2; exit 1; \
     fi \
@@ -42,6 +40,11 @@ RUN chmod 755 /root \
 
 COPY entrypoint.sh /opt/axolotl/entrypoint.sh
 RUN chmod 755 /opt/axolotl/entrypoint.sh
+
+# Axolotl reports usage to PostHog, and the TRL trainers its RL methods build on
+# report each run to huggingface.co, unless these are set.
+ENV AXOLOTL_DO_NOT_TRACK=1 \
+    HF_HUB_DISABLE_TELEMETRY=1
 
 # The version of the tool this image is built around. Publishing tags the image
 # with it, adding -r1, -r2, ... when that version is already published.

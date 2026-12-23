@@ -7,8 +7,8 @@ inputs:
     description: The PowerShell script to run. Parameterize it by reading a variable the workflow sets under env (with $env), or by interpolating a trusted workflow expression into the script text.
     required: true
 exec:
-  # docker.io/swaleio/powershell-7-7:7.7.1
-  image: docker.io/swaleio/powershell-7-7@sha256:23be06a98f08c638ed3c8efc77a0103361d7beb8b4ee12dc1c30069a032a2bec
+  # docker.io/swaleio/powershell-7-7:7.7.1-r1
+  image: docker.io/swaleio/powershell-7-7@sha256:70ee8b75fe0d18efcf231b0ab301c3ede8a508f3ea2aaa8b80e839d98da86b48
   args:
     - pwsh
     - -NoLogo

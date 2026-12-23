@@ -13,8 +13,8 @@ inputs:
     description: Quantization preset understood by llama-quantize, e.g. Q4_K_M, Q5_K_M, Q8_0.
     required: true
 exec:
-  # ghcr.io/ggml-org/llama.cpp:full-b13043
-  image: ghcr.io/ggml-org/llama.cpp@sha256:d53ac2b7f7d91c21179ad646923c54e336fc3095b1d45dce5a0f4a1e7094a56f
+  # ghcr.io/ggml-org/llama.cpp:full-b13642
+  image: ghcr.io/ggml-org/llama.cpp@sha256:bc561fe49d66a1bb467533e7f9b9e4576b50b5924fcb910f502b31079dd1baa6
   args:
     - "--quantize"
     - ${{inputs.input_gguf}}

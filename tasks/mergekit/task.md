@@ -16,8 +16,8 @@ inputs:
     description: Hugging Face access token for gated or private models (pass a secret). Delivered as HF_TOKEN via the definition's exec.env; omit for public models and local directories.
     default: ""
 exec:
-  # docker.io/swaleio/mergekit:0.1.5-r2
-  image: docker.io/swaleio/mergekit@sha256:c9bfe66badba0cc3a514375383bb0e8b389906f5f5d28775425d3efd23ef43ae
+  # docker.io/swaleio/mergekit:0.1.5-r3
+  image: docker.io/swaleio/mergekit@sha256:6f74ba816e8798b76d13df2cfecc5b7246486e08a85f177ee59323f537c6219b
   env:
     HF_TOKEN: ${{inputs.token}}
   args:

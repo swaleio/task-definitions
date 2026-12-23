@@ -39,6 +39,13 @@ if [ -n "${INPUT_GITHUB_TOKEN:-}" ]; then
 fi
 if [ -n "${INPUT_BASE_URL:-}" ]; then
   export COPILOT_PROVIDER_BASE_URL="$INPUT_BASE_URL" COPILOT_OFFLINE=true
+  # Copilot takes a name like gpt-oss:20b for one of OpenAI's hosted GPT models
+  # and offers it their patch tool, a kind of tool that servers of the open
+  # model, such as vLLM, refuse with a 400. Under a model ID it doesn't know, it
+  # offers its standard edit tools; the server still gets the model's own name.
+  case "$INPUT_MODEL" in
+    gpt-oss*) export COPILOT_PROVIDER_MODEL_ID=custom ;;
+  esac
   if [ -n "${INPUT_API_KEY:-}" ]; then
     export COPILOT_PROVIDER_API_KEY="$INPUT_API_KEY"
   fi

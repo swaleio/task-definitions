@@ -57,11 +57,16 @@ datasets are downloaded from the Hub at run time.
 | `token` | no | — | HF access token for gated/private models (pass a secret). |
 | `prefix_caching` | no | `false` | Whether vLLM reuses prompt text it already processed. `false` keeps repeated runs' scores close to identical; `true` can be faster on multiple-choice tasks, but scores can vary slightly between runs. |
 
-`prefix_caching` stays `false` so that evaluating the same model twice gives
-the same scores. With it on, vLLM reuses prompt text it has already processed,
-which can speed up multiple-choice tasks, since they repeat each question for
-every answer option. The cost is small numeric differences that can change a
-close answer, and with it the score.
+`prefix_caching` stays `false` to keep repeated runs' scores close. With it on,
+vLLM reuses prompt text it has already processed, which can speed up
+multiple-choice tasks, since they repeat each question for every answer option.
+The cost is small numeric differences that can change a close answer, and with
+it the score.
+
+Even with it off, two runs of the same model can score slightly differently:
+vLLM doesn't guarantee the same output twice, because the way it groups prompts
+into batches can vary. Don't read a small difference between two runs as one
+model being better than the other.
 
 ## Outputs
 

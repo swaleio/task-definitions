@@ -1,4 +1,4 @@
-FROM ollama/ollama:0.40.24@sha256:f9a92abdf334d4b28a0f4549ba42b155382ed8cfb154e9a88411daa61fad8c60
+FROM ollama/ollama:0.40.25@sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d
 
 RUN (userdel --remove ubuntu || true) && useradd --create-home --uid 1000 swale
 

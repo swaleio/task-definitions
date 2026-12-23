@@ -14,8 +14,9 @@ RUN python3 -c "import importlib.metadata as m; print('\n'.join(f'{n}=={m.versio
 
 # The models Docling downloads by default, fetched once at build time so a task
 # starts without downloading them: page layout, table structure and the
-# RapidOCR text recognizer its standard pipeline runs, and the picture
-# classifier and code and formula model its enrichment options run.
+# RapidOCR text recognizer its standard pipeline runs, the picture classifier
+# and code and formula model its enrichment options run, and the form field
+# classifier its form field extraction runs.
 # DOCLING_ARTIFACTS_PATH points Docling at them. They keep their own licenses,
 # listed in NOTICE.md with their texts.
 ENV DOCLING_ARTIFACTS_PATH=/opt/docling/models

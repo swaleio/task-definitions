@@ -5,12 +5,13 @@ The official [vLLM](https://docs.vllm.ai) image with the EleutherAI
 installed on top, so a workflow can benchmark a model on a GPU with vLLM as
 the inference backend.
 
-- **Base:** the official `vllm/vllm-openai` image (CUDA 13.0, Ubuntu 24.04)
+- **Base:** the official `vllm/vllm-openai` image (CUDA 13, Ubuntu 24.04)
 - **Installed:** `lm-eval`, at the version pinned in
   [`requirements.txt`](https://github.com/swaleio/task-definitions/blob/main/images/lm-eval/requirements.txt) — the `lm_eval`
   CLI, which drives the bundled vLLM engine as its inference backend
 - **User:** non-root `swale` (uid 1000; replaces the Ubuntu base image's
   default uid-1000 user)
+- **Telemetry:** off (`VLLM_NO_USAGE_STATS=1`, `HF_HUB_DISABLE_TELEMETRY=1`)
 - **`WORKDIR /mnt/workspace`**, **`ENTRYPOINT []`**
 
 ## Entrypoint
@@ -68,7 +69,7 @@ directory of each Python package. Source code for its GPL and LGPL components:
 - Python packages: `https://pypi.org/project/<name>/<version>/#files`. The
   compiler runtime libraries inside some wheels (libgfortran, libgomp,
   libquadmath) are part of [GCC](https://gcc.gnu.org/).
-- FFmpeg 8.1.1, which PyNvVideoCodec bundles: in the image, at
+- FFmpeg 9.0.1, which PyNvVideoCodec bundles: in the image, at
   `/usr/local/external/ffmpeg/src`
 - FFmpeg, which OpenCV's Python package bundles:
   <https://ffmpeg.org/releases/>, in the release OpenCV's build files name for

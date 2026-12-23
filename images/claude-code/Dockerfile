@@ -3,7 +3,7 @@ FROM node:24-trixie-slim@sha256:fc3d17e5f2086c620cceb5410af6a7b1e44e6e3079865fbd
 # Claude Code from Anthropic's npm package, installed unmodified. Renovate moves
 # it to the version Anthropic's `stable` channel names.
 # renovate: datasource=npm depName=@anthropic-ai/claude-code
-ARG CLAUDE_CODE_VERSION=2.1.332
+ARG CLAUDE_CODE_VERSION=2.1.352
 
 # git and ripgrep are what the assistant uses to read and search a repository.
 # Nothing else is installed: building and testing the code is a later task's
@@ -20,10 +20,10 @@ RUN apt-get update \
  && useradd --create-home --uid 1000 swale
 
 # A task runs the version this image pins, so the assistant never updates
-# itself, and it sends Anthropic no usage telemetry or error reports.
-ENV DISABLE_AUTOUPDATER=1 \
-    DISABLE_TELEMETRY=1 \
-    DISABLE_ERROR_REPORTING=1
+# itself. This one switch turns that off along with usage telemetry, error
+# reports and the availability checks Claude Code otherwise makes to Anthropic,
+# also when a gateway serves the model.
+ENV CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1
 
 COPY entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod +x /usr/local/bin/entrypoint.sh

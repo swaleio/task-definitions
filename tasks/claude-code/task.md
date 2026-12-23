@@ -74,8 +74,8 @@ front what it may do. Anything else it asks for is refused.
 
 | `permission` | What the agent can do |
 |--------------|-----------------------|
-| `read` | Read files. No edits, no commands. |
-| `edit` | Also edit files. No commands. |
+| `read` | Read files, and run only the commands Claude Code recognizes as read-only, such as `ls` and `git log`. |
+| `edit` | Also edit files and run simple file commands, such as `mkdir`, `cp` and `rm`, inside `directory`. |
 | `full` | Everything Claude Code can do, commands included, with no approval. |
 
 ## Signing in
@@ -86,7 +86,9 @@ Microsoft Foundry, set `base_url` to your own gateway to it and `api_key` to tha
 gateway's key; that provider bills you. A Claude subscription cannot be used:
 Anthropic does not allow other products to sign in with it. The agent sends your
 prompt and what it reads to Anthropic, or to your gateway, under your own
-account there.
+account there. With `full`, it can also fetch web pages, and Claude Code first
+sends each page's host name to Anthropic for a safety check, even when you set
+`base_url`.
 
 ## Security
 

@@ -20,10 +20,10 @@ RUN apt-get update \
  && useradd --create-home --uid 1000 swale
 
 # A task runs the version this image pins, so the assistant never updates
-# itself, and it sends Anthropic no usage telemetry or error reports.
-ENV DISABLE_AUTOUPDATER=1 \
-    DISABLE_TELEMETRY=1 \
-    DISABLE_ERROR_REPORTING=1
+# itself. This one switch turns that off along with usage telemetry, error
+# reports and the availability checks Claude Code otherwise makes to Anthropic,
+# also when a gateway serves the model.
+ENV CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1
 
 COPY entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod +x /usr/local/bin/entrypoint.sh

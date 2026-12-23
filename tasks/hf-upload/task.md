@@ -19,8 +19,8 @@ inputs:
     description: Hugging Face access token with write scope (pass a secret).
     required: true
 exec:
-  # docker.io/swaleio/hf-cli:2.6.0-r1
-  image: docker.io/swaleio/hf-cli@sha256:0e2c3cbbae16fbc8f77cca56151c4263ff24a9fc7d4eefdb85c6c1d06566225d
+  # docker.io/swaleio/hf-cli:2.8.0
+  image: docker.io/swaleio/hf-cli@sha256:3c7b8ed685b46b213c29941206a0bfc7108864666da6dc8c7ce7a1b1f4b595c9
   env:
     HF_TOKEN: ${{inputs.token}}
   args:

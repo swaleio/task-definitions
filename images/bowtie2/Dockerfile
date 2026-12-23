@@ -33,7 +33,7 @@ RUN for record in /opt/bowtie2/conda-meta/*.json; do \
  && test -n "$(ls -A /licenses/bowtie2)" \
  && test -n "$(ls -A /licenses/samtools)"
 
-FROM debian:13-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+FROM debian:13-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979
 
 COPY --from=build /opt/bowtie2 /opt/bowtie2
 COPY --from=build /licenses /usr/share/licenses

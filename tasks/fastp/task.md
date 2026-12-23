@@ -7,8 +7,8 @@ inputs:
     description: The Bash script to run; fastp is on PATH. Parameterize it by reading a variable the workflow sets under env, or by interpolating a trusted workflow expression into the script text.
     required: true
 exec:
-  # docker.io/swaleio/fastp:1.4.0
-  image: docker.io/swaleio/fastp@sha256:4b64783de62a1a6ae66b0f6d465b7ec931c6562618aace8314ba8d6dc28caf24
+  # docker.io/swaleio/fastp:1.4.0-r1
+  image: docker.io/swaleio/fastp@sha256:18cb57352f0d302d90e50e09587ac727134b7931f0cbd29ee8f470801f650640
   args:
     - bash
     - -c

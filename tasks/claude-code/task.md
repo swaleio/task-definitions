@@ -31,8 +31,8 @@ outputs:
   result:
     description: The agent's final answer, as a JSON string.
 exec:
-  # docker.io/swaleio/claude-code:2.1.332-r1
-  image: docker.io/swaleio/claude-code@sha256:b4f5709c2ebddec7cabb08e8af4d07f119ba77b634d6fb50150a84039a50dfd6
+  # docker.io/swaleio/claude-code:2.1.332-r2
+  image: docker.io/swaleio/claude-code@sha256:9038b473c8570d206362fed26dacb774360ed7d7893c450e058b137387f54a3f
   args: []
 ---
 
@@ -74,8 +74,8 @@ front what it may do. Anything else it asks for is refused.
 
 | `permission` | What the agent can do |
 |--------------|-----------------------|
-| `read` | Read files. No edits, no commands. |
-| `edit` | Also edit files. No commands. |
+| `read` | Read files, and run only the commands Claude Code recognizes as read-only, such as `ls` and `git log`. |
+| `edit` | Also edit files and run simple file commands, such as `mkdir`, `cp` and `rm`, inside `directory`. |
 | `full` | Everything Claude Code can do, commands included, with no approval. |
 
 ## Signing in
@@ -86,7 +86,9 @@ Microsoft Foundry, set `base_url` to your own gateway to it and `api_key` to tha
 gateway's key; that provider bills you. A Claude subscription cannot be used:
 Anthropic does not allow other products to sign in with it. The agent sends your
 prompt and what it reads to Anthropic, or to your gateway, under your own
-account there.
+account there. With `full`, it can also fetch web pages, and Claude Code first
+sends each page's host name to Anthropic for a safety check, even when you set
+`base_url`.
 
 ## Security
 

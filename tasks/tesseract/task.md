@@ -19,8 +19,8 @@ inputs:
     description: Output format — txt, pdf (the image with an invisible, searchable text layer), hocr, tsv (words with boxes and confidences), alto or page. Defaults to txt.
     default: "txt"
 exec:
-  # docker.io/swaleio/tesseract:5.5.0
-  image: docker.io/swaleio/tesseract@sha256:0462edfe8207ea58cb468c9454e38f7bf7853f53c5be069233ac681db08986ed
+  # docker.io/swaleio/tesseract:5.5.0-r1
+  image: docker.io/swaleio/tesseract@sha256:aff79814d3bd2d65175299e26b418ab6986e04116239644517fd9f74c1d86257
   args:
     - tesseract
     - ${{inputs.image}}

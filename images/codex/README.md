@@ -13,6 +13,9 @@ as a task output.
 - **User:** non-root `swale` (uid 1000)
 - **Telemetry:** off (`analytics.enabled=false`, `feedback.enabled=false`).
   Codex checks for updates only in its interactive mode.
+- **Feature flag lookups and plugins:** off (`--disable statsig_gates`,
+  `--disable plugins`), so with `INPUT_BASE_URL` Codex itself contacts only that
+  server
 - **`WORKDIR /mnt/workspace`**, **`ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]`**
 
 ## Invocation
@@ -29,7 +32,7 @@ and stdin closed:
 | `INPUT_MODEL` | The model, passed as `--model`. Required. |
 | `INPUT_API_KEY` | Exported as `CODEX_API_KEY` when set. Pass a secret. |
 | `INPUT_BASE_URL` | When set, a provider for a server that speaks OpenAI's Responses API, whose key is `INPUT_API_KEY`. |
-| `INPUT_PERMISSION` | `read`: no edits and no commands (`--sandbox read-only`). `edit` (default): file edits, and commands inside Codex's own sandbox, which keeps them to the directory and offline (`--sandbox workspace-write`). `full`: everything, with no sandbox (`--dangerously-bypass-approvals-and-sandbox`). |
+| `INPUT_PERMISSION` | `read`: no edits, and commands only inside Codex's own sandbox, which blocks file changes and the network (`--sandbox read-only`). `edit` (default): file edits, and commands inside Codex's own sandbox, which keeps them to the directory and offline (`--sandbox workspace-write`). `full`: everything, with no sandbox (`--dangerously-bypass-approvals-and-sandbox`). |
 | `INPUT_RESULT_PATH` | When set, the final answer is also written to this file. |
 | `INPUT_MAX_MINUTES` | The run stops after this many minutes (default 60) and the task fails. |
 

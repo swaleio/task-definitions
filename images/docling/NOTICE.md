@@ -11,6 +11,7 @@ file.
 | Table structure (TableFormer) | `docling-project/docling-models` on the Hugging Face Hub | CDLA-Permissive-2.0 AND Apache-2.0 |
 | Code and formula recognition | `docling-project/CodeFormulaV2` on the Hugging Face Hub | CDLA-Permissive-2.0 |
 | Picture classifier | `docling-project/DocumentFigureClassifier-v2.5` on the Hugging Face Hub | MIT |
+| Form field classifier | `docling-project/docling-form-field-classifier` on the Hugging Face Hub | Apache-2.0 |
 | Text detection and recognition (PP-OCR) | RapidOCR's model distribution of PaddleOCR's models | Apache-2.0 |
 
 - `Apache-2.0.txt`: the Apache License 2.0.

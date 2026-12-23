@@ -1,4 +1,4 @@
-FROM vllm/vllm-openai:v0.34.0@sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18df8ad1ce1
+FROM vllm/vllm-openai:v0.35.0@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56
 
 # The base image ships the vLLM engine; add the EleutherAI evaluation harness,
 # pinned in requirements.txt, which drives that engine as its inference backend.
@@ -13,6 +13,11 @@ RUN python3 -c "import importlib.metadata as m; print('\n'.join(f'{n}=={m.versio
 # Ubuntu 24.04 bases ship a default `ubuntu` user at uid 1000; replace it with
 # the non-root `swale` user the container runs as.
 RUN (userdel --remove ubuntu || true) && useradd --create-home --uid 1000 swale
+
+# vLLM reports usage to its stats server, and loading a model from the Hub
+# reports usage to huggingface.co, unless these are set.
+ENV VLLM_NO_USAGE_STATS=1 \
+    HF_HUB_DISABLE_TELEMETRY=1
 
 # The base image's ENTRYPOINT launches the OpenAI-compatible API server. Reset
 # it to empty so a task definition's exec.args form the full command line

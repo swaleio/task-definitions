@@ -7,8 +7,8 @@ inputs:
     description: The shell script to run. A JDK and Maven are on PATH; invoke Maven as `mvn -B`. Parameterize it by reading a variable the workflow sets under env, or by interpolating a trusted workflow expression into the script text.
     required: true
 exec:
-  # docker.io/library/maven:3.10.2-eclipse-temurin-17
-  image: docker.io/library/maven@sha256:57ea536092d3bfaa7c1889c544e2428f39b7b115cddecfe4fe2b401bded0fd58
+  # docker.io/library/maven:3.10.3-eclipse-temurin-17
+  image: docker.io/library/maven@sha256:82f665df438fc87e2e50e7d04c347f3574125fceb384b7864942ecfffd3113d1
   args:
     - bash
     - -lc

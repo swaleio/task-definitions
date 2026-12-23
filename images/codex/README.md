@@ -13,6 +13,9 @@ as a task output.
 - **User:** non-root `swale` (uid 1000)
 - **Telemetry:** off (`analytics.enabled=false`, `feedback.enabled=false`).
   Codex checks for updates only in its interactive mode.
+- **Feature flag lookups and plugins:** off (`--disable statsig_gates`,
+  `--disable plugins`), so with `INPUT_BASE_URL` Codex itself contacts only that
+  server
 - **`WORKDIR /mnt/workspace`**, **`ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]`**
 
 ## Invocation

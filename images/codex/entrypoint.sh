@@ -56,11 +56,13 @@ fi
 # stdin is closed: Codex would otherwise wait to read it as more context. The
 # final answer is written to a file; progress goes to the log. Nobody is there
 # to approve a request, so Codex never asks: the sandbox chosen above is what
-# limits it.
+# limits it. Feature flag lookups and plugins are off because both contact
+# OpenAI or GitHub on every run, even when base_url names another server.
 answer="$(mktemp)"
 status=0
 timeout --kill-after=30s "${minutes}m" \
   codex exec --ephemeral --skip-git-repo-check --color never \
+  --disable statsig_gates --disable plugins \
   -c analytics.enabled=false -c feedback.enabled=false -c approval_policy=never \
   --model "$INPUT_MODEL" --output-last-message "$answer" "$@" -- "$INPUT_PROMPT" \
   < /dev/null > /dev/null || status=$?

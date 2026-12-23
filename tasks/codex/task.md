@@ -78,6 +78,9 @@ front what it may do. Anything else it asks for is refused.
 | `edit` | Also edit files, and run commands inside Codex's own sandbox, which keeps them to `directory` and offline. Codex has no level that edits without running commands. |
 | `full` | Everything Codex can do, with no sandbox and no approval. |
 
+Codex plugins are off at every level: they contact GitHub and OpenAI even when
+you set `base_url`.
+
 ## Signing in
 
 Sign in with your own OpenAI API key, which OpenAI bills directly. A ChatGPT

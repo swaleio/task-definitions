@@ -12,8 +12,9 @@ run on its own.
   [`Dockerfile`](https://github.com/swaleio/task-definitions/blob/main/images/claude-code/Dockerfile),
   plus `git` and `ripgrep`
 - **User:** non-root `swale` (uid 1000)
-- **Updates and telemetry:** off (`DISABLE_AUTOUPDATER`, `DISABLE_TELEMETRY`,
-  `DISABLE_ERROR_REPORTING`), so a task runs the version the image pins
+- **Updates, telemetry and availability checks:** off
+  (`CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC`), so a task runs the version the
+  image pins
 - **`WORKDIR /mnt/workspace`**, **`ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]`**
 
 ## Invocation
@@ -29,7 +30,7 @@ The entrypoint takes no arguments. It reads the task's inputs from the platform'
 | `INPUT_MODEL` | The model, passed as `--model`. Required. |
 | `INPUT_API_KEY` | Exported as `ANTHROPIC_API_KEY` when set. Pass a secret. |
 | `INPUT_BASE_URL` | Exported as `ANTHROPIC_BASE_URL` when set: your own gateway to Claude. |
-| `INPUT_PERMISSION` | `read`: no edits and no commands (`--permission-mode manual`). `edit` (default): file edits, no commands (`acceptEdits`). `full`: everything (`bypassPermissions`). Anything that would ask for approval is refused. |
+| `INPUT_PERMISSION` | `read`: no edits, and only commands Claude Code recognizes as read-only (`--permission-mode manual`). `edit` (default): file edits too, and simple file commands such as `mkdir` and `cp`, inside `INPUT_DIRECTORY` (`acceptEdits`). `full`: everything (`bypassPermissions`). Anything that would ask for approval is refused. |
 | `INPUT_RESULT_PATH` | When set, the final answer is also written to this file. |
 | `INPUT_MAX_MINUTES` | The run stops after this many minutes (default 60) and the task fails. |
 

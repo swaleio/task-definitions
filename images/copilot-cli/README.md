@@ -29,7 +29,7 @@ closed:
 | `INPUT_DIRECTORY` | The full path the agent works in. Required. |
 | `INPUT_MODEL` | The model, passed as `--model`. Required. |
 | `INPUT_GITHUB_TOKEN` | Exported as `COPILOT_GITHUB_TOKEN`: the caller's own GitHub token, for GitHub Copilot's models. Pass a secret. |
-| `INPUT_BASE_URL` | Exported as `COPILOT_PROVIDER_BASE_URL`, with `COPILOT_OFFLINE=true`: a server that speaks OpenAI's chat completions API, used instead of GitHub Copilot. |
+| `INPUT_BASE_URL` | Exported as `COPILOT_PROVIDER_BASE_URL`, with `COPILOT_OFFLINE=true`: a server that speaks OpenAI's chat completions API, used instead of GitHub Copilot. For a model named `gpt-oss...`, `COPILOT_PROVIDER_MODEL_ID=custom` is set too, so Copilot uses its standard edit tools. |
 | `INPUT_API_KEY` | Exported as `COPILOT_PROVIDER_API_KEY`: the key for `INPUT_BASE_URL`'s server. Refused without `INPUT_BASE_URL`. Pass a secret. |
 | `INPUT_PERMISSION` | `read`: no edits, and only commands Copilot recognizes as read-only. `edit` (default): file edits too (`--allow-tool=write`). `full`: everything (`--allow-all`). Anything that would ask for approval is refused. |
 | `INPUT_RESULT_PATH` | When set, the final answer is also written to this file. |

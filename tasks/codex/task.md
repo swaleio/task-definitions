@@ -74,7 +74,7 @@ front what it may do. Anything else it asks for is refused.
 
 | `permission` | What the agent can do |
 |--------------|-----------------------|
-| `read` | Read files. No edits, no commands. |
+| `read` | Read files, and run commands inside Codex's own sandbox, which blocks file changes and the network. |
 | `edit` | Also edit files, and run commands inside Codex's own sandbox, which keeps them to `directory` and offline. Codex has no level that edits without running commands. |
 | `full` | Everything Codex can do, with no sandbox and no approval. |
 

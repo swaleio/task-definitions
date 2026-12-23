@@ -2,7 +2,7 @@ FROM node:24-trixie-slim@sha256:fc3d17e5f2086c620cceb5410af6a7b1e44e6e3079865fbd
 
 # Gemini CLI from Google's npm package.
 # renovate: datasource=npm depName=@google/gemini-cli
-ARG GEMINI_CLI_VERSION=0.72.0
+ARG GEMINI_CLI_VERSION=0.74.1
 
 # git and ripgrep are what the assistant uses to read and search a repository.
 # Nothing else is installed: building and testing the code is a later task's

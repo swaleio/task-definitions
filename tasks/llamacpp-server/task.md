@@ -31,9 +31,9 @@ exec:
 
 Starts `llama-server` from [llama.cpp](https://github.com/ggml-org/llama.cpp)
 for a GGUF model. It answers OpenAI-compatible requests
-(`/v1/chat/completions`, `/v1/completions`, `/v1/embeddings`, `/v1/models`),
-llama.cpp's own `/completion` and `/tokenize`, and `GET /health`, which returns
-`200` once the model is loaded.
+(`/v1/chat/completions`, `/v1/completions`, `/v1/models`), llama.cpp's own
+`/completion` and `/tokenize`, and `GET /health`, which returns `200` once the
+model is loaded.
 
 The image is llama.cpp's CUDA 13 build, used as-is: its entrypoint is
 llama.cpp's `/app/tools.sh` dispatcher, and the leading `--server` argument runs

@@ -19,8 +19,8 @@ inputs:
     description: Extra vLLM engine flags, added after the task's own and split on whitespace (e.g. "--max-model-len 16384 --trust-remote-code"). Omit to run the engine on vLLM's defaults.
     default: ""
 exec:
-  # docker.io/swaleio/vllm:0.35.0
-  image: docker.io/swaleio/vllm@sha256:21170ac70527902dc3afaffc5a911b65e8da6b1af014bd5cfe6e2bb529efed30
+  # docker.io/swaleio/vllm:0.36.0
+  image: docker.io/swaleio/vllm@sha256:98f20e78f0a1f48d9adc286ccac8383fe5e67bffd57e0a413c8348bb1e278692
   env:
     HF_TOKEN: ${{inputs.token}}
   args:

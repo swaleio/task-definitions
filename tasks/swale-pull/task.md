@@ -19,8 +19,8 @@ inputs:
     description: '"true" to succeed without pulling anything when the repository or tag does not exist. dest is still created, and nothing is written to it. A missing project, a refused token and every other failure still fail. Delivered to the CLI as --ignore-not-found.'
     default: "false"
 exec:
-  # docker.io/swaleio/swale-cli:1.5.0
-  image: docker.io/swaleio/swale-cli@sha256:3744cafd03764577ed146e667cfe46cbbbb07f095ae7b577a832c222fb7bce85
+  # docker.io/swaleio/swale-cli:1.6.0
+  image: docker.io/swaleio/swale-cli@sha256:6f36a1b5bc4e9cee20b107cf6147ebafad689fc99b500bc0538acda28707c268
   # The CLI reads its credentials from the environment. exec.env is how they get
   # there without appearing in the container's argv, and so its pod spec.
   env:

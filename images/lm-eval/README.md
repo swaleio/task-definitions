@@ -69,8 +69,8 @@ directory of each Python package. Source code for its GPL and LGPL components:
 - Python packages: `https://pypi.org/project/<name>/<version>/#files`. The
   compiler runtime libraries inside some wheels (libgfortran, libgomp,
   libquadmath) are part of [GCC](https://gcc.gnu.org/).
-- FFmpeg 9.0.1, which PyNvVideoCodec bundles: in the image, at
-  `/usr/local/external/ffmpeg/src`
+- FFmpeg 9.1, which PyNvVideoCodec bundles:
+  <https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz>
 - FFmpeg, which OpenCV's Python package bundles:
   <https://ffmpeg.org/releases/>, in the release OpenCV's build files name for
   that wheel

@@ -1,4 +1,4 @@
-FROM vllm/vllm-openai:v0.35.0@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56
+FROM vllm/vllm-openai:v0.36.0@sha256:690e6f539ad5745f0637f6eb0aff180733778e80c3a15fbed66952b131456aa2
 
 # Ubuntu 24.04 bases ship a default `ubuntu` user at uid 1000; replace it with
 # the non-root `swale` user the container runs as.

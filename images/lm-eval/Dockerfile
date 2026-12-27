@@ -1,4 +1,4 @@
-FROM vllm/vllm-openai:v0.35.0@sha256:626d4b152473e627bf5e90e91e4e37a654e9e3701c27926e89acec55a6cc3c56
+FROM vllm/vllm-openai:v0.36.0@sha256:690e6f539ad5745f0637f6eb0aff180733778e80c3a15fbed66952b131456aa2
 
 # The base image ships the vLLM engine; add the EleutherAI evaluation harness,
 # pinned in requirements.txt, which drives that engine as its inference backend.

@@ -19,8 +19,8 @@ inputs:
     description: Where Docling's models run — auto, cpu or cuda. Defaults to auto, as Docling does, which uses the GPU when there is one.
     default: "auto"
 exec:
-  # docker.io/swaleio/docling:2.159.1
-  image: docker.io/swaleio/docling@sha256:eb8dbfe2739a053124c2a0d32df9c90099b0372f1be7fb82c265719b9af3df19
+  # docker.io/swaleio/docling:2.159.2
+  image: docker.io/swaleio/docling@sha256:62b3893fdeaa40bf3fddd46b8f742f94ac278c3860ecb9eeea021d90af8db76b
   args:
     - docling
     - convert

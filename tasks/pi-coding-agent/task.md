@@ -31,8 +31,8 @@ outputs:
   result:
     description: The agent's final answer, as a JSON string.
 exec:
-  # docker.io/swaleio/pi-coding-agent:1.11.0
-  image: docker.io/swaleio/pi-coding-agent@sha256:dc9ffa49aa4c722abc450d7115a2991a8f6a9f76685ea8f0d2e0ab0084ebf033
+  # docker.io/swaleio/pi-coding-agent:1.12.0
+  image: docker.io/swaleio/pi-coding-agent@sha256:6d5224d1533b8573057bf2dd5d2a309e7146a0667d581775f90d6f92e3155387
   args: []
 ---
 

@@ -19,8 +19,8 @@ inputs:
     description: Whether vLLM reuses the prompt text it already processed across requests. "false" keeps repeated runs' scores close to identical; "true" can be faster on multiple-choice tasks, but scores can vary slightly between runs.
     default: "false"
 exec:
-  # docker.io/swaleio/lm-eval:0.4.13-r2
-  image: docker.io/swaleio/lm-eval@sha256:a4254baeb5e0e9290dca4b029621e9daa4cdd6713e727cc24ec9397fd6781954
+  # docker.io/swaleio/lm-eval:0.4.13-r3
+  image: docker.io/swaleio/lm-eval@sha256:f53f4933c0d2ae170684d1ec9799fc9ed56c5db90bbe407894e136576bc36510
   env:
     HF_TOKEN: ${{inputs.token}}
   args:

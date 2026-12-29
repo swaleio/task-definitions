@@ -16,8 +16,8 @@ inputs:
     description: Tokens per chunk the text is split into. Defaults to 512, as llama-perplexity does; compare models only at the same value.
     default: "512"
 exec:
-  # ghcr.io/ggml-org/llama.cpp:full-cuda13-b13728
-  image: ghcr.io/ggml-org/llama.cpp@sha256:cf21ac9baad0a95ad4877e467146758ba0395a8f2ac3d02a405e933cc25c18d0
+  # ghcr.io/ggml-org/llama.cpp:full-cuda13-b13741
+  image: ghcr.io/ggml-org/llama.cpp@sha256:e11c1b246bc096dfc84bb550f98e13cc55ff34b6f507ce14f1f1ea3499baf903
   args:
     - "--perplexity"
     - "--model"

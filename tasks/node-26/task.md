@@ -7,8 +7,8 @@ inputs:
     description: The shell script to run. node, npm, and npx are on PATH. Parameterize it by reading a variable the workflow sets under env, or by interpolating a trusted workflow expression into the script text.
     required: true
 exec:
-  # docker.io/library/node:26.15.1-trixie-slim
-  image: docker.io/library/node@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e
+  # docker.io/library/node:26.15.1-trixie
+  image: docker.io/library/node@sha256:92161bd46fb90ae229ff170d73c37f231bb152f52d2264b72b8ac5d00c760f21
   args:
     - bash
     - -lc
@@ -18,10 +18,13 @@ exec:
 # Node.js 26
 
 Writes your `script` to a file and executes it with `bash` on the
-`node:26-trixie-slim` image, so `node`, `npm`, and `npx` are on `PATH` and you
+`node:26-trixie` image, so `node`, `npm`, and `npx` are on `PATH` and you
 can run JavaScript/TypeScript build tooling — installs, builds, tests, bundlers,
 and codegen. `script` is a **shell** script (not raw JavaScript): call the Node
 toolchain from it the way you would in a terminal.
+
+The image is the full one, not slim, so it has `git` for packages that come from
+a repository, and the Python and C++ compiler that native addons build with.
 
 Node.js stopped bundling `corepack` in version 25, so it is not on `PATH`
 here. Run `pnpm` or `yarn` through `npx` instead, pinning the version your

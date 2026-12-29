@@ -16,7 +16,7 @@ A task definition is a Markdown file with a YAML frontmatter block:
   version must begin and end with a letter or digit, must not contain `..`, and
   cannot be `latest` — the platform reserves it.
 - **A definition's version is the version of the tool it runs**, read from the
-  tag of the image it pins: `# docker.io/library/node:24.22.3-trixie-slim`
+  tag of the image it pins: `# docker.io/library/node:24.22.3-trixie`
   makes `node-24` version `24.22.3`. Releasing it again on the same tool
   version, for a fixed wrapper or a rebuilt image, adds `-r1`, `-r2`, and so on.
   The release workflow refuses any other version.
@@ -123,7 +123,7 @@ exec:
 - **Images are digest-pinned** (`repo@sha256:…`). Keep the tag in a comment on
   the line **directly above** `image:` (`# <full ref>:<tag>`), so a reader knows
   what the digest points to. The tag must name the tool's exact version
-  (`24.22.3-trixie-slim`, not `24-trixie-slim`), because the definition's
+  (`24.22.3-trixie`, not `24-trixie`), because the definition's
   version is read from it; lint refuses a tag it cannot read a version from.
   When no vendor image is tagged by the tool's version, the definition gets a
   swale-built one that is (see [Swale-built images](#swale-built-images)).

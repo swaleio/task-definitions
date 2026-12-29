@@ -7,8 +7,8 @@ inputs:
     description: The shell script to run. cargo and rustc are on PATH. Parameterize it by reading a variable the workflow sets under env, or by interpolating a trusted workflow expression into the script text.
     required: true
 exec:
-  # docker.io/library/rust:1.101.0-slim-trixie
-  image: docker.io/library/rust@sha256:dd77d35fe86fff5409f650e7af7a216f5d9aa7b13ce1f28d2c964335b6aacb4c
+  # docker.io/library/rust:1.101.0-trixie
+  image: docker.io/library/rust@sha256:5acc77a1b13f4770295cabb9bec92ad15fea1f773af2e468a26af954b2fb31be
   args:
     - bash
     - -c
@@ -18,9 +18,13 @@ exec:
 # Rust
 
 Writes your `script` to a file and executes it with `bash` on the
-`rust:1-slim-trixie` image, so `cargo` and `rustc` are on `PATH` for builds,
+`rust:1-trixie` image, so `cargo` and `rustc` are on `PATH` for builds,
 tests, and `cargo` subcommands. `script` is a **shell** script (not Rust
 source): call the toolchain from it the way you would in a terminal.
+
+The image is the full one, not slim, so it has `git` for dependencies that come
+from a repository, and the OpenSSL and other development files that some crates
+build against.
 
 This task follows the current stable Rust rather than offering one definition
 per Rust version. Rust supports only its latest stable release, ships a new one

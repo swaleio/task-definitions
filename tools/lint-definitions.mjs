@@ -149,7 +149,7 @@ function lintFile(root, path) {
       } else if (!toolVersion(pinned.tag)) {
         errors.push(
           `${rel}: the image tag '${pinned.tag}' names no version. Pin the tag that names the tool's exact ` +
-            "version (24.22.3-trixie-slim, not 24-trixie-slim): the definition's version is read from it",
+            "version (24.22.3-trixie, not 24-trixie): the definition's version is read from it",
         );
       }
     }

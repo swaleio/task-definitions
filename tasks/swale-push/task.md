@@ -42,6 +42,10 @@ This is how a run publishes its results back to Swale once the work is done.
 and is part of the target rather than a separate input; omit it and the push is
 tagged latest.
 
+The push goes over the internet. In a workflow that turns the internet off for
+its tasks, leave it on for this one: tasks that have it off can write their
+results to the workspace for it to push.
+
 Authentication uses `account` and `token`, delivered to the CLI as
 `SWALE_ACCOUNT_NAME` and `SWALE_ACCOUNT_TOKEN`. Pass `token` as a secret so it
 never appears in the container's argv, pod spec, or run logs.

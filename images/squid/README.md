@@ -15,13 +15,9 @@ refuses every other one.
 
 ## Invocation
 
-The entrypoint takes **no arguments** and reads one variable:
-
-| Input env | Required | Purpose |
-|-----------|----------|---------|
-| `INPUT_ALLOW` | yes | The hosts to let requests through to, separated by newlines or spaces. |
-
-Each entry is one of:
+The container's arguments are the hosts to let requests through to, such as
+`pypi.org files.pythonhosted.org`. One argument can also hold several, on lines of
+their own or separated by spaces. Each entry is one of:
 
 | Entry | Lets through |
 |-------|--------------|

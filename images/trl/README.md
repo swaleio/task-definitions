@@ -8,8 +8,8 @@ run any of TRL's trainers from a config file without a build step.
 - **Base:** the official PyTorch CUDA runtime image (`pytorch/pytorch`, CUDA
   13.0, cuDNN 9)
 - **Installed:** TRL, Transformers, Accelerate, Datasets, PEFT, SentencePiece,
-  the Hugging Face Hub client, and math-verify for TRL's accuracy rewards, at
-  the versions pinned in
+  bitsandbytes for 4-bit and 8-bit models, the Hugging Face Hub client, and
+  math-verify for TRL's accuracy rewards, at the versions pinned in
   [`requirements.txt`](https://github.com/swaleio/task-definitions/blob/main/images/trl/requirements.txt)
 - **User:** non-root `swale` (uid 1000)
 - **`WORKDIR /mnt/workspace`**, **no `ENTRYPOINT`**

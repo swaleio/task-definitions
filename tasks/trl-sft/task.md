@@ -52,6 +52,19 @@ fits on 16–24 GB-class GPUs; full-parameter fine-tunes of 7–8B models want
 `compute_type`; on a CPU compute type the task fails at runtime with CUDA
 errors.
 
+## 4-bit training (QLoRA)
+
+Loading the base model in 4-bit leaves room for a larger model on the same GPU.
+With `use_peft: true`, add to the config:
+
+```yaml
+load_in_4bit: true
+learning_rate: 2.0e-4
+```
+
+Keep the learning rate near `2.0e-4`. At a rate like `2.0e-5`, many updates are
+too small for the adapter's 16-bit numbers to store, and the model learns less.
+
 ## Example
 
 A `bash` task writes the config onto the shared workspace, then `trl-sft`

@@ -7,8 +7,9 @@ without a build step.
 
 - **Base:** the official PyTorch CUDA runtime image (`pytorch/pytorch`, CUDA
   13.0, cuDNN 9)
-- **Installed:** Transformers, Accelerate, Datasets, TRL, PEFT, SentencePiece
-  and the Hugging Face Hub client, at the versions pinned in
+- **Installed:** Transformers, Accelerate, Datasets, TRL, PEFT, SentencePiece,
+  bitsandbytes for 4-bit and 8-bit models, and the Hugging Face Hub client, at
+  the versions pinned in
   [`requirements.txt`](https://github.com/swaleio/task-definitions/blob/main/images/transformers-gpu/requirements.txt)
 - **User:** non-root `swale` (uid 1000)
 - **Hub cache** — defaults to the Hugging Face location under the home

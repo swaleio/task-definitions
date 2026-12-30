@@ -58,7 +58,9 @@ The config names its rewards in `reward_funcs`, a reward model in
 - **TRL's built-ins**: `accuracy_reward` compares the final answer with the
   dataset's `solution` column, checking math with `math-verify`, and
   `reasoning_accuracy_reward` does the same for the answer after a reasoning
-  block; `think_format_reward` rewards an answer that reasons inside
+  block. For both, put a LaTeX solution inside `$…$`, such as `$24\sqrt{3}$`,
+  or right answers can score 0; a plain number works as it is.
+  `think_format_reward` rewards an answer that reasons inside
   `<think>…</think>` first; `get_soft_overlong_punishment` penalizes answers
   that run long. The first three read chat-format completions, so the
   dataset's `prompt` must be a list of messages.

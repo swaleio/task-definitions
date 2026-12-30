@@ -89,7 +89,10 @@ is published at:
 - Debian packages:
   `https://snapshot.debian.org/package/<source-package>/<version>/`
 - Ubuntu packages:
-  `https://launchpad.net/ubuntu/+source/<source-package>/<version>`
+  `https://launchpad.net/ubuntu/+source/<source-package>/<version>`. The Squid
+  image has no `dpkg-query`: `/usr/share/rocks/dpkg.query` lists its packages, and
+  `https://launchpad.net/ubuntu/resolute/amd64/<package>/<version>` links to each
+  one's source package.
 - Alpine packages: build files at
   <https://gitlab.alpinelinux.org/alpine/aports>, mirrored at
   <https://github.com/alpinelinux/aports>, and upstream sources at
@@ -111,6 +114,10 @@ is published at:
 - rclone: `https://github.com/rclone/rclone/tree/v<version>`. It builds in
   sddl, a Go module under LGPL-3.0: <https://github.com/cloudsoda/sddl>, at the
   version rclone's `go.mod` names.
+- Pebble, in the Squid image:
+  `https://github.com/canonical/pebble/tree/v<version>`. It builds in x-go, a Go
+  module under GPL-3.0: <https://github.com/canonical/x-go>, at the version
+  Pebble's `go.mod` names.
 - The libraries the Codex CLI package bundles: GStreamer, GLib and libintl from
   the source archives its `codex-resources/voice/sources.json` lists, and
   bubblewrap from

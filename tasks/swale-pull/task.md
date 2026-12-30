@@ -47,6 +47,10 @@ is an existing file is refused.
 `<project>/<repository>[:<tag>]`. The tag selects the version and is part of the
 target rather than a separate input; omit it and the latest is pulled.
 
+The pull goes over the internet. In a workflow that turns the internet off for
+its tasks, leave it on for this one: tasks that have it off can read the pulled
+files from the workspace.
+
 Authentication uses `account` and `token`, delivered to the CLI as
 `SWALE_ACCOUNT_NAME` and `SWALE_ACCOUNT_TOKEN`. Pass `token` as a secret so it
 never appears in the container's argv, pod spec, or run logs.

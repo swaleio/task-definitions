@@ -6,7 +6,7 @@ peft==0.22.0
 # Loads models in 4-bit and 8-bit.
 bitsandbytes==0.51.0
 sentencepiece==0.2.3
-huggingface_hub[hf_xet]==2.8.0
+huggingface_hub[hf_xet]==2.9.0
 # datasets reads http(s) files through fsspec, which needs aiohttp.
 aiohttp==3.14.5
 # The accuracy rewards of trl grpo and trl rloo check answers with math-verify.

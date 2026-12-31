@@ -38,6 +38,10 @@ model's weight, and the output dtype. A merge trains nothing: it combines
 fine-tunes of one base model, such as an instruction-tuned model with a
 domain fine-tune, in minutes.
 
+Set `base_model` in the config: the merged model takes its settings, tokenizer
+and chat template from that model. Without it, mergekit picks one of the models
+at random, so two runs of the same config can give different results.
+
 The models in the config can be Hub repo ids, downloaded at the start of the
 merge, or local directories, such as ones `swaleio/hf-download` fetched or a
 training task wrote. The merged model, its tokenizer and a model card that
@@ -90,6 +94,7 @@ blocks:
           script: |
             cat > ${{env.WORKFLOW_STORAGE}}/merge.yaml <<'EOF'
             merge_method: linear
+            base_model: Qwen/Qwen2.5-0.5B-Instruct
             models:
               - model: Qwen/Qwen2.5-0.5B-Instruct
                 parameters:

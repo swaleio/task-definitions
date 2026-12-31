@@ -16,7 +16,7 @@ const DIGEST_RE = /@sha256:[0-9a-f]{64}$/;
 const ENV_NAME_RE = /^[A-Za-z_][A-Za-z0-9_]*$/;
 const ENV_RESERVED_PREFIXES = ["WORKFLOW_", "INPUT_"];
 const DESCRIPTION_MAX_LENGTH = 100;
-const MAX_FILE_BYTES = 1024 * 1024;
+const MAX_FILE_BYTES = 64 * 1024;
 const CATEGORIES = [
   "machine-learning",
   "coding-assistants",
@@ -78,7 +78,7 @@ function lintFile(root, path) {
 
   const text = readFileSync(path, "utf8");
   if (Buffer.byteLength(text, "utf8") > MAX_FILE_BYTES) {
-    errors.push(`${rel}: file exceeds 1 MiB`);
+    errors.push(`${rel}: file exceeds 64 KiB`);
   }
 
   const [frontmatter, body] = splitFrontmatter(text);

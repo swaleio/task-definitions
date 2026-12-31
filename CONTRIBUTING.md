@@ -5,7 +5,7 @@
 A task definition is a Markdown file with a YAML frontmatter block:
 
 - Path: `tasks/<name>/task.md` — one file per task, edited in place on `main`.
-- Extension `.md`, size ≤ 1 MiB, frontmatter starting at byte 0, **non-empty body**.
+- Extension `.md`, size ≤ 64 KiB, frontmatter starting at byte 0, **non-empty body**.
 - The body is the task's rendered documentation page — write it for the person
   who will use the task.
 

@@ -3,7 +3,7 @@ FROM ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5
 # Canonical names this image after the Squid its Ubuntu release first shipped,
 # and keeps the name when it updates Squid. The version recorded below is the one
 # inside.
-FROM ubuntu/squid:7.2-26.04@sha256:804e006966ccaf619cc08a95f1a87a4baad89bf653c0b4737311d3d33e25b6e3
+FROM ubuntu/squid:7.2-26.04@sha256:65ccfec8d159c3b2b2403aa9bb9ff8c011755c4d4a27049e7c56ffda5c9a5c65
 
 # The base keeps its packages' copyright files but not the license texts those
 # files point to.

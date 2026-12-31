@@ -7,8 +7,8 @@ inputs:
     description: 'Hosts to let requests through to, one per line. example.com is that host alone, .example.com is it and every subdomain, and * is every host. Everything else is refused.'
     required: true
 exec:
-  # docker.io/swaleio/squid:7.7-r1
-  image: docker.io/swaleio/squid@sha256:9d982490e1d62da2cbc2ff26ee050c4e925aad588465c813920872079fe47730
+  # docker.io/swaleio/squid:7.7-r2
+  image: docker.io/swaleio/squid@sha256:65048d486be6fa03c48fdde8c332b0bf671018a4d85714d92c326cf4fdee5e67
   args:
     - ${{inputs.allow}}
 ---

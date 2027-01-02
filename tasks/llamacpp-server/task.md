@@ -13,8 +13,8 @@ inputs:
     description: Context size in tokens, shared by the server's parallel slots. Defaults to 0, which takes the model's own training context, as llama-server does; set a smaller value to save memory on long-context models.
     default: "0"
 exec:
-  # ghcr.io/ggml-org/llama.cpp:full-cuda13-b13810
-  image: ghcr.io/ggml-org/llama.cpp@sha256:f6199b4659d805e1e5d9fa506e355c491537e319e3a46276c2a1f907c81ce663
+  # ghcr.io/ggml-org/llama.cpp:full-cuda13-b13897
+  image: ghcr.io/ggml-org/llama.cpp@sha256:13333f3f25e32fba13e1286a116ebe04b538504c3c38f3485a560cf50c97f0cf
   args:
     - "--server"
     - "--model"
